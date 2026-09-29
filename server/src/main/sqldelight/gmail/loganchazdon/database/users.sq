@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS users (
     'id' TEXT PRIMARY KEY,
-    'name' TEXT
+    'name' TEXT,
+    'email' TEXT
 );
 
 CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
@@ -16,4 +17,4 @@ ON users FOR EACH ROW BEGIN
 END;
 
 insertUsers:
-INSERT OR IGNORE INTO users (id, name) VALUES (?, ?);
+INSERT OR IGNORE INTO users (id, name, email) VALUES (?, ?, ?);

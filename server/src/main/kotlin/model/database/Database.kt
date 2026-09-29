@@ -254,7 +254,8 @@ fun Application.configureDatabases() {
 
             db.usersQueries.insertUsers(
                 id = payload.subject,
-                name = payload["name"] as String
+                name = payload["name"] as String,
+                email = payload["email"] as String?
             )
 
             call.respond(HttpStatusCode.OK)

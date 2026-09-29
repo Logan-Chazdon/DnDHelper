@@ -1,6 +1,7 @@
 package model.database.daos
 
 import androidx.room.*
+import androidx.room.OnConflictStrategy.Companion.REPLACE
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
@@ -310,7 +311,7 @@ WHERE FeatureChoiceChoiceEntity.characterId IS :characterId AND FeatureChoiceCho
         )
     }
 
-    @Insert
+    @Insert(onConflict = REPLACE)
     abstract fun insertSubraceChoiceEntity(subraceChoiceEntity: SubraceChoiceEntityTable)
     actual suspend fun insertSubraceChoiceEntity(subraceChoiceEntity: SubraceChoiceEntity) {
         insertSubraceChoiceEntity(subraceChoiceEntity.toTable())

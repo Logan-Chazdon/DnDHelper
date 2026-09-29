@@ -234,12 +234,6 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
         }
     }
 
-    //TODO this ignores owners and is only for testing remove for prod.
-    get("character/getAllCharacters") {
-        val list = db.characterQueries.selectAll().executeAsList()
-        call.respondText(gson.toJson(list).clean())
-    }
-
     get("character/raceChoiceData") {
         withUserInfo {
             val value = db.raceChoiceEntityQueries.select(

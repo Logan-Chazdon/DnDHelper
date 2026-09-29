@@ -68,9 +68,17 @@ class NewCharacterConfirmBackgroundViewModel constructor(
                         backgroundCurrencyMap[it.abbreviatedName]!!.amount += it.amount
                     }
                 }
+
+
                 characterRepository.setBackgroundCurrency(
                     backgroundCurrencyMap,
                     id.value
+                )
+
+                characterRepository.insertCharacterBackgroundEquipment(
+                    equipmentChoices = value.equipmentChoices,
+                    equipment = value.equipment,
+                    characterId = id.value
                 )
 
                 characterRepository.insertBackgroundChoiceEntity(

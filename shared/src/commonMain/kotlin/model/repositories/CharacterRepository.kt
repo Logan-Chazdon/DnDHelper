@@ -185,6 +185,24 @@ class CharacterRepository {
         characterDao.insertCharacterBackPack(backpack, characterId)
     }
 
+    suspend fun insertCharacterBackgroundEquipment(
+        equipmentChoices: List<ItemChoice>,
+        equipment: List<ItemInterface>,
+        characterId: Int
+    ) {
+        val backpack = characterDao.getCharacterBackPack(characterId)
+        backpack.backgroundItems.clear()
+
+        backpack.addBackgroundItems(equipment)
+        equipmentChoices.forEach {
+            backpack.addBackgroundItems(it.chosen?.flatten() ?: emptyList())
+        }
+
+
+        characterSyncManager.postCharacterBackPack(backpack, characterId)
+        characterDao.insertCharacterBackPack(backpack, characterId)
+    }
+
     suspend fun setClassGold(gold: Int, characterId: Int) {
         val backpack = characterDao.getCharacterBackPack(characterId)
         backpack.classCurrency["gp"]!!.amount = gold

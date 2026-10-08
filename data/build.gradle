@@ -1,5 +1,5 @@
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '2.0.20'
+    id 'org.jetbrains.kotlin.jvm' version '2.4.20'
 }
 
 group = 'gmail.loganchazdon.dndhelper'
@@ -10,12 +10,12 @@ repositories {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 dependencies {
-    implementation('org.json:json:20231013')
+    implementation('org.json:json:20260814')
     implementation project(':sharedModel')
     testImplementation 'org.jetbrains.kotlin:kotlin-test'
 }
@@ -24,5 +24,5 @@ test {
     useJUnitPlatform()
 }
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(25)
 }

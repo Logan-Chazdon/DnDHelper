@@ -15,7 +15,7 @@ import model.pojos.NameAndIdPojo
 import model.repositories.ClassRepository
 import model.repositories.FeatureRepository
 import model.repositories.SpellRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.utils.allNames
 
 

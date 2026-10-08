@@ -9,7 +9,7 @@ import model.ItemInterface
 import model.repositories.BackgroundRepository
 import model.repositories.FeatureRepository
 import model.repositories.ItemRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 
 
 @KoinViewModel

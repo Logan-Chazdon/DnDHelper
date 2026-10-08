@@ -9,7 +9,7 @@ import model.Spell
 import model.allSpellLevels
 import model.repositories.CharacterRepository
 import model.utils.getAllSpellSlots
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 
 
 @KoinViewModel

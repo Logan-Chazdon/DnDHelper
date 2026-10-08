@@ -17,7 +17,7 @@ fun Routing.pullSyncService(db: Database) {
      * Creates a get route for the given path that responds with a serialized execution of the provided query.
      * Passes authenticated userId as input to provided query.
      */
-    fun <T : (String) -> Query<E>, E> Routing.getTable(path: String, query: T) {
+    fun <T : (String) -> Query<E>, E : Any> Routing.getTable(path: String, query: T) {
         db.classesQueries.getAllClasses()
         get("$PATH/$path") {
             withUserInfo { user ->

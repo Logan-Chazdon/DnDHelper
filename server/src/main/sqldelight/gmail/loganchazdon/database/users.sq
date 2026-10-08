@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
     'email' TEXT
 );
 
-CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
+CREATE TRIGGER IF NOT EXISTS cascade_delete_users AFTER DELETE
 ON users FOR EACH ROW BEGIN
     DELETE FROM backgrounds WHERE backgrounds.owner IS old.id;
     DELETE FROM characters WHERE characters.characterOwner IS old.id;
@@ -18,3 +18,7 @@ END;
 
 insertUsers:
 INSERT OR IGNORE INTO users (id, name, email) VALUES (?, ?, ?);
+
+
+deleteUser:
+DELETE FROM users WHERE id = :id;

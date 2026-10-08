@@ -23,7 +23,7 @@ import services.ApiUrl
 
 private const val webClientId = "257942461839-fta2f7lbg6tcmuvm0ofq5fkct2d3ql5g.apps.googleusercontent.com"
 
-class SignInManager : KoinComponent {
+actual class SignInManager : KoinComponent {
     private val googleIdOption: GetGoogleIdOption = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(true)
         .setServerClientId(webClientId)
@@ -35,7 +35,7 @@ class SignInManager : KoinComponent {
     private val syncManager: PullSyncManager by inject()
 
     @OptIn(DelicateCoroutinesApi::class)
-    fun requestSignIn() {
+    actual fun requestSignIn() {
         val authReq = AuthorizationRequest.Builder()
             .requestOfflineAccess(webClientId)
             .setRequestedScopes(

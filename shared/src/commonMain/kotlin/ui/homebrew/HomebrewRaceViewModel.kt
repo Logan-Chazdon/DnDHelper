@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.lastOrNull
 import model.*
 import model.repositories.FeatureRepository
 import model.repositories.RaceRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.platformSpecific.IO
 import kotlin.properties.Delegates
 

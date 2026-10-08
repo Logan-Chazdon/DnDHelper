@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS classes (
     FOREIGN KEY (owner) REFERENCES users(id)
 );
 
-CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
+CREATE TRIGGER IF NOT EXISTS cascade_delete_classes AFTER DELETE
 ON classes FOR EACH ROW BEGIN
     DELETE FROM CharacterClassCrossRef WHERE CharacterClassCrossRef.characterId = old.id AND CharacterClassCrossRef.owner IS old.owner;
     DELETE FROM ClassChoiceEntity WHERE ClassChoiceEntity.characterId = old.id AND ClassChoiceEntity.owner IS old.owner;

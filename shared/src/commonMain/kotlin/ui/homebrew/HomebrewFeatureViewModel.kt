@@ -13,7 +13,7 @@ import model.*
 import model.repositories.FeatureRepository
 import model.repositories.ProficiencyRepository
 import model.repositories.SpellRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import kotlin.properties.Delegates
 
 

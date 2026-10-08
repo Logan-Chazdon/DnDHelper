@@ -22,7 +22,7 @@ import ui.preferences.PreferencesView
 fun Navigation(navController: NavHostController) {
     NavHost(navController = navController, startDestination = "allCharactersView") {
         composable("preferences") {
-            PreferencesView()
+            PreferencesView(koinViewModel(), koinViewModel(), navController)
         }
 
         composable("homebrewView") {
@@ -45,7 +45,7 @@ fun Navigation(navController: NavHostController) {
 
         composable("characterView/MainView/{characterId}") {
             val viewModel = koinViewModel<CharacterMainViewModel>()
-            CharacterMainView(viewModel)
+            CharacterMainView(viewModel, koinViewModel())
         }
 
 
@@ -77,20 +77,26 @@ fun Navigation(navController: NavHostController) {
 
         }
         composable("newCharacterView/ClassView/ConfirmClassView/{classId}") {
-            ConfirmClassView(viewModel = koinViewModel(), navController = navController)
+            ConfirmClassView(
+                viewModel = koinViewModel(),
+                navController = navController,
+                settingsViewModel = koinViewModel()
+            )
         }
 
         composable("newCharacterView/BackgroundView/ConfirmBackGroundView/{backgroundId}") {
             ConfirmBackgroundView(
                 navController = navController,
                 viewModel = koinViewModel(),
+                settingsViewModel = koinViewModel(),
             )
         }
 
         composable("newCharacterView/RaceView/ConfirmRaceView/{raceId}") {
             ConfirmRaceView(
                 viewModel = koinViewModel(),
-                navController = navController
+                navController = navController,
+                settingsViewModel = koinViewModel()
             )
         }
         composable("newCharacterView/RaceView") {

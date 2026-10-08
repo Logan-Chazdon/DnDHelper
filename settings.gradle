@@ -2,7 +2,6 @@ pluginManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter()
         maven { url "https://plugins.gradle.org/m2/" }
         maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev"}
         maven { url "https://maven.pkg.jetbrains.space/kotlin/p/wasm/experimental" }
@@ -10,9 +9,9 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        def kotlinVersion = '2.0.20' //extra["kotlin.version"] as String
+        def kotlinVersion = '2.4.20' //extra["kotlin.version"] as String
         //def agpVersion = //extra["agp.version"] as String
-        def composeVersion = '1.6.11'//extra["compose.wasm.version"] as String
+        def composeVersion = '1.12.1'//extra["compose.wasm.version"] as String
         id("jvm").version(kotlinVersion)
         id("multiplatform").version(kotlinVersion)
         id("plugin.serialization").version(kotlinVersion)
@@ -24,7 +23,7 @@ pluginManagement {
     }
 }
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 dependencyResolutionManagement {
     defaultLibrariesExtensionName = 'projectLibs'
@@ -32,7 +31,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        jcenter()
         maven { url "https://plugins.gradle.org/m2/" }
         maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev"}
         maven { url "https://maven.pkg.jetbrains.space/kotlin/p/wasm/experimental" }
@@ -40,7 +38,7 @@ dependencyResolutionManagement {
         gradlePluginPortal()
     }
 }
-include('plugin')
+
 rootProject.name = "DnDHelper"
 include (':app')
 include(':shared')

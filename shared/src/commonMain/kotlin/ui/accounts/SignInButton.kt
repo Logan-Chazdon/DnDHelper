@@ -19,14 +19,15 @@ import androidx.compose.ui.unit.sp
 import gmail.loganchazdon.dndhelper.shared.generated.resources.Res
 import gmail.loganchazdon.dndhelper.shared.generated.resources.ic_google
 import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.koinInject
 
 @Composable
 fun GoogleSignInButton(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    signInManager: SignInManager = koinInject()
 ) {
     Button(
-        onClick = onClick,
+        onClick = { signInManager.requestSignIn() },
         elevation = ButtonDefaults.elevation(defaultElevation = 2.dp),
         modifier = modifier
     ) {

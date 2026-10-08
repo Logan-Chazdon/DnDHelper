@@ -1,3 +1,6 @@
+import android.content.Context
+import androidx.datastore.core.FileStorage
+import androidx.datastore.preferences.core.PreferencesFileSerializer
 import androidx.room.Room
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -20,7 +23,8 @@ import org.koin.core.annotation.Module
 import org.koin.dsl.module
 import services.PreferenceCookiesStorage
 import services.PullSyncService
-import ui.accounts.SignInManager
+import ui.preferences.createDataStore
+import ui.preferences.dataStoreFileName
 
 
 @Module
@@ -80,6 +84,18 @@ class AppModule {
         single<SubraceDao> {
             val db: RoomDataBase = get()
             db.subraceDao()
+        }
+
+        single {
+            createDataStore(
+                storage = FileStorage(
+                    serializer = PreferencesFileSerializer,
+                    produceFile = {
+                        val context : Context = get()
+                        context.filesDir.resolve(dataStoreFileName)
+                    }
+                )
+            )
         }
 
 
@@ -201,13 +217,9 @@ class AppModule {
         single<HttpClient> {
             HttpClient {
                 install(HttpCookies) {
-                    storage = PreferenceCookiesStorage(androidApplication())
+                    storage = PreferenceCookiesStorage(get())
                 }
             }
-        }
-
-        single<SignInManager> {
-            SignInManager()
         }
 
         single<Gson> {

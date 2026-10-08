@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 import model.*
 import model.repositories.BackgroundRepository
 import model.repositories.CharacterRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateFeatureImpl
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateImpl
 import ui.platformSpecific.IO

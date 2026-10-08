@@ -3,11 +3,11 @@ import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 plugins {
     id 'org.jetbrains.kotlin.multiplatform'
     id("com.android.library")
-    id "org.jetbrains.compose" version "1.7.0-rc01"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.0.20"
-    id("androidx.room") version "2.6.1"
-    id "org.jetbrains.kotlin.kapt" version "2.0.20"
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.0.20'
+    id "org.jetbrains.compose" version "1.12.1"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20"
+    id("androidx.room") version "2.8.5"
+    id "org.jetbrains.kotlin.kapt" version "2.4.20"
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.20'
     //id("com.google.devtools.ksp") version "2.1.21-2.0.1"
     //alias(libs.plugins.jetbrainsCompose)
     //alias(libs.plugins.compose.compiler)
@@ -20,7 +20,6 @@ version = '1.0.0'
 repositories {
     google()
     mavenCentral()
-    jcenter()
     maven { url "https://plugins.gradle.org/m2/" }
     maven { url = uri("https://jitpack.io") }
     maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev" }
@@ -30,7 +29,7 @@ repositories {
 }
 
 android {
-    compileSdk = 35
+    compileSdk = 37
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     sourceSets["main"].res.srcDirs("src/androidMain/res")
     sourceSets["main"].resources.srcDirs("src/commonMain/res")
@@ -39,25 +38,30 @@ android {
     }
     defaultConfig {
         minSdk = 24
-        targetSdk = 35
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
     namespace 'gmail.loganchazdon.dndhelper'
     packagingOptions {
-        exclude("META-INF/DEPENDENCIES")
-        exclude("META-INF/LICENSE")
-        exclude("META-INF/LICENSE.txt")
-        exclude("META-INF/license.txt")
-        exclude("META-INF/NOTICE")
-        exclude("META-INF/NOTICE.txt")
-        exclude("META-INF/notice.txt")
-        exclude("META-INF/ASL2.0")
-        exclude("META-INF/*.kotlin_module")
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/license.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt', 'META-INF/notice.txt', 'META-INF/ASL2.0', 'META-INF/*.kotlin_module']
+        }
+    }
+    lint {
+        targetSdk 37
+    }
+    testOptions {
+        targetSdk 37
     }
 }
+
+
+kotlin {
+    jvmToolchain(25)
+}
+
 
 kapt {
     arguments {
@@ -65,9 +69,6 @@ kapt {
     }
 }
 
-room {
-    schemaDirectory("$projectDir/schemas")
-}
 
 dependencies {
     testImplementation 'org.jetbrains.kotlin:kotlin-test'
@@ -90,8 +91,6 @@ kotlin {
 */
 
     wasmJs {
-        moduleName = "shared"
-
         browser {
             def projectDirPath = project.projectDir.path
             commonWebpackConfig {
@@ -117,7 +116,7 @@ kotlin {
     def ktorVersion = '3.0.0'
     sourceSets {
         commonMain.dependencies {
-            implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3"
+            implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0"
 
             implementation(compose.runtime)
             implementation(compose.foundation)
@@ -130,10 +129,10 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(projectLibs.androidx.lifecycle.viewmodel)
             implementation(projectLibs.androidx.lifecycle.runtime.compose)
-            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.7.0")
+            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.9.2")
 
-            api "io.insert-koin:koin-annotations:1.4.0-RC4"
-            implementation "io.insert-koin:koin-annotations:1.4.0-RC4"
+            api "io.insert-koin:koin-annotations:4.2.2"
+            implementation "io.insert-koin:koin-annotations:4.2.2"
             api(projectLibs.koin.core)
 
 
@@ -146,13 +145,20 @@ kotlin {
 
 
 
-            def koin_version = "4.0.0"
+            def koin_version = "4.2.2"
             implementation("io.insert-koin:koin-core:$koin_version")
             implementation("io.insert-koin:koin-compose:$koin_version")
             implementation("io.insert-koin:koin-compose-viewmodel:$koin_version")
             implementation("io.insert-koin:koin-compose-viewmodel-navigation:$koin_version")
 
             implementation(project(':sharedModel'))
+
+
+            implementation("androidx.datastore:datastore-core:1.3.0-alpha11")
+            implementation("androidx.datastore:datastore-preferences-core:1.3.0-alpha11")
+
+            implementation(compose.materialIconsExtended)
+
         }
 
 
@@ -197,7 +203,7 @@ kotlin {
                 implementation projectLibs.google.googleid
                 implementation projectLibs.androidx.credentials
                 implementation projectLibs.androidx.credentials.play.services.auth
-                api 'com.google.api-client:google-api-client:1.32.1'
+                api 'com.google.api-client:google-api-client:2.9.1'
             }
         }
 
@@ -228,24 +234,17 @@ dependencies {
     implementation(projectLibs.androidx.navigation.compose)
 
     //koin
-    implementation "io.insert-koin:koin-androidx-workmanager:3.5.6"
-    implementation "io.insert-koin:koin-annotations-jvm:1.3.1"
-    implementation "io.insert-koin:koin-ksp-compiler:1.3.1"
-    implementation 'io.insert-koin:koin-androidx-compose:3.4.1'
+    implementation "io.insert-koin:koin-androidx-workmanager:4.2.2"
+    implementation "io.insert-koin:koin-annotations-jvm:4.2.2"
+    implementation "io.insert-koin:koin-ksp-compiler:2.3.1"
+    implementation 'io.insert-koin:koin-androidx-compose:4.2.2'
 
-            
-    //Preferences
-    implementation "com.github.Sh4dowSoul.ComposePreferences:compose-preferences:0.1.1"
-    implementation "com.github.Sh4dowSoul.ComposePreferences:datastore-manager:0.1.1"
-    implementation "androidx.datastore:datastore-preferences:1.1.1"
-    implementation "com.github.JamalMulla:ComposePrefs:1.0.0"
-    implementation "androidx.datastore:datastore-preferences:1.1.1"
+
     //Gson
-    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.code.gson:gson:2.14.0'
     implementation projectLibs.androidx.activity.compose
     implementation projectLibs.androidx.annotation.experimental
     // implementation projectLibs.androidx.material3.jvmstubs
-    implementation projectLibs.androidx.datastore.preferences.core.jvm
     //implementation 'androidx.activity:activity-compose:1.9.2'
 
     //Room
@@ -260,7 +259,5 @@ dependencies {
     //kapt "androidx.room:room-compiler:2.6.1"
     //implementation "android.arch.persistence.room:compiler:1.1.1"
     //kapt "androidx.room:room-runtime:2.7.0-alpha08"
-
-    implementation "androidx.datastore:datastore-preferences:1.1.1"
 }
 

@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS subraces (
     FOREIGN KEY (owner) REFERENCES users(id)
 );
 
-CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
+CREATE TRIGGER IF NOT EXISTS cascade_delete_subraces AFTER DELETE
 ON subraces FOR EACH ROW BEGIN
     DELETE FROM CharacterSubraceCrossRef WHERE CharacterSubraceCrossRef.subraceId = old.id AND CharacterSubraceCrossRef.owner IS old.owner;
     DELETE FROM RaceSubraceCrossRef WHERE RaceSubraceCrossRef.subraceId = old.id AND RaceSubraceCrossRef.owner IS old.owner;

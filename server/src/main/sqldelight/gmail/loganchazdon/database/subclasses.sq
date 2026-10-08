@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS subclasses (
 );
 
 
-CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
+CREATE TRIGGER IF NOT EXISTS cascade_delete_subclasses AFTER DELETE
 ON subclasses FOR EACH ROW BEGIN
     DELETE FROM CharacterSubclassCrossRef WHERE CharacterSubclassCrossRef.subClassId = old.subclassId AND CharacterSubclassCrossRef.owner IS old.owner;
     DELETE FROM ClassSubclassCrossRef WHERE ClassSubclassCrossRef.subclassId = old.subclassId AND ClassSubclassCrossRef.owner IS old.owner;

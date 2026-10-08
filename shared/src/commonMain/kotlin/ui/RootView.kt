@@ -16,6 +16,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.savedstate.read
 import gmail.loganchazdon.dndhelper.shared.generated.resources.*
 import kotlinx.coroutines.flow.count
 import org.jetbrains.compose.resources.painterResource
@@ -120,7 +121,7 @@ fun RootView(allCharactersViewModel: AllCharactersViewModel = koinViewModel()) {
                     )
                 }
                 "characterView" -> {
-                    val id : Int = navBackStackEntry?.arguments?.getString("characterId")?.toInt() ?: -1
+                    val id : Int = navBackStackEntry?.arguments?.read { this.getString("characterId") }?.toInt() ?: -1
                     BottomNavigationBar(
                         items = listOf(
                             NavItem(

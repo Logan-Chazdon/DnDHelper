@@ -6,20 +6,23 @@ package gmail.loganchazdon.dndhelper
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import model.sync.PullSyncManager
+import org.koin.androidx.compose.koinViewModel
 import ui.RootView
 import ui.theme.DnDHelperTheme
 
 
 @ExperimentalComposeUiApi
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalFoundationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContent {
-            DnDHelperTheme {
+            DnDHelperTheme(settingsViewModel = koinViewModel()) {
                 RootView()
             }
         }
@@ -30,6 +33,7 @@ class MainActivity : ComponentActivity() {
 
 
 
+@OptIn(ExperimentalFoundationApi::class)
 @ExperimentalComposeUiApi
 @Composable
 fun DefaultPreview() {

@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS backgrounds (
  );
 
 
-CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
+CREATE TRIGGER IF NOT EXISTS cascade_delete_backgrounds AFTER DELETE
 ON backgrounds FOR EACH ROW BEGIN
     DELETE FROM BackgroundChoiceEntity WHERE BackgroundChoiceEntity.backgroundId = old.id AND BackgroundChoiceEntity.owner IS old.owner;
     DELETE FROM BackgroundFeatureCrossRef WHERE BackgroundFeatureCrossRef.backgroundId = old.id AND BackgroundFeatureCrossRef.owner IS old.owner;

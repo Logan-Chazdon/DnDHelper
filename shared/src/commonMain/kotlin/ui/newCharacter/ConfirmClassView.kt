@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavController
-import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
@@ -35,16 +34,16 @@ import ui.SpellDetailsView
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateImpl
 import ui.newCharacter.utils.getDropDownState
 import ui.platformSpecific.IO
-import ui.preferences.DataStore
+import ui.preferences.SettingsViewModel
 import ui.theme.noActionNeeded
 import ui.utils.allNames
 
 
-@OptIn(DelicateCoroutinesApi::class)
 @ExperimentalComposeUiApi
 @Composable
 fun ConfirmClassView(
     viewModel: NewCharacterConfirmClassViewModel,
+    settingsViewModel: SettingsViewModel,
     navController: NavController
 ) {
     val clazz = viewModel.clazz.collectAsState(null)
@@ -137,12 +136,12 @@ fun ConfirmClassView(
             }
 
             //Add Class Button
-            val autosaveEnabled = DataStore.autoSave().collectAsState(true)
+
             Button(
                 enabled = canAfford.value,
                 onClick = {
                     scope.launch {
-                        if(!autosaveEnabled.value) viewModel.addClassLevels()
+                        if(!settingsViewModel.userSettings.value.autoSave) viewModel.addClassLevels()
                     }
                     //Navigate to the next step
                     navController.navigate("newCharacterView/RaceView")

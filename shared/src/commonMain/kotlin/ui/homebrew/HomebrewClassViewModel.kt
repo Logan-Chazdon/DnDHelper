@@ -18,9 +18,8 @@ import model.*
 import model.repositories.ClassRepository
 import model.repositories.FeatureRepository
 import model.repositories.SpellRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.platformSpecific.IO
-import kotlin.collections.set
 
 @KoinViewModel
 class HomebrewClassViewModel constructor(

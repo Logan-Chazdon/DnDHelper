@@ -20,7 +20,7 @@ import model.*
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateFeatureImpl
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateImpl
 import ui.newCharacter.utils.getDropDownState
-import ui.preferences.DataStore
+import ui.preferences.SettingsViewModel
 import ui.theme.noActionNeeded
 
 
@@ -28,6 +28,7 @@ import ui.theme.noActionNeeded
 @Composable
 fun ConfirmRaceView(
     viewModel: NewCharacterConfirmRaceViewModel,
+    settingsViewModel: SettingsViewModel,
     navController: NavController,
 ) {
     val scope = rememberCoroutineScope()
@@ -82,7 +83,7 @@ fun ConfirmRaceView(
                 text = race.value?.size ?: "",
                 fontSize = 16.sp
             )
-            val autosaveEnabled = DataStore.autoSave().collectAsState(true)
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
@@ -90,7 +91,7 @@ fun ConfirmRaceView(
                 Button(onClick = {
                     //Change the race
                     scope.launch {
-                        if (!autosaveEnabled.value) viewModel.setRace()
+                        if (!settingsViewModel.userSettings.value.autoSave) viewModel.setRace()
                     }
                     navController.navigate("newCharacterView/BackgroundView")
                 }) {

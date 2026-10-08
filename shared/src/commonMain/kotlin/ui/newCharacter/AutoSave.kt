@@ -1,14 +1,18 @@
 package ui.newCharacter
 
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.navigation.NavController
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import org.koin.compose.viewmodel.koinViewModel
 import ui.platformSpecific.IO
-import ui.preferences.DataStore
+import ui.preferences.SettingsViewModel
+
 
 @OptIn(DelicateCoroutinesApi::class)
 @Composable
@@ -16,10 +20,10 @@ fun AutoSave(
     name: String,
     onSave: suspend (MutableState<Int>) -> Unit,
     navController: NavController,
-    saveRegardless: Boolean = false
+    saveRegardless: Boolean = false,
+    settingsViewModel: SettingsViewModel = koinViewModel<SettingsViewModel>()
 ) {
-    val autoSaveFlow: Flow<Boolean> = DataStore.autoSave()
-    if (autoSaveFlow.collectAsState(initial = true).value || saveRegardless) {
+    if (settingsViewModel.userSettings.value.autoSave || saveRegardless) {
         DisposableEffect(true) {
             val id = mutableStateOf(-1)
             val listener =

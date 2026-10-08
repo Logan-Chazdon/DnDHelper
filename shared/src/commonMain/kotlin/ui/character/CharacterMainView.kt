@@ -17,12 +17,12 @@ import kotlinx.coroutines.launch
 import platform
 import ui.platformSpecific.IO
 import ui.platformSpecific.isVertical
-import ui.preferences.DataStore
+import ui.preferences.SettingsViewModel
 import ui.subcomposables.MultipageView
 
 
 @Composable
-fun CharacterMainView(viewModel: CharacterMainViewModel) {
+fun CharacterMainView(viewModel: CharacterMainViewModel, settingsViewModel: SettingsViewModel) {
     val scope = rememberCoroutineScope()
     val isVertical = isVertical()
 
@@ -53,9 +53,9 @@ fun CharacterMainView(viewModel: CharacterMainViewModel) {
                             )
                             if (!isVertical) RestButton(viewModel = viewModel)
                         }
-                        val gridNotRowFlow = DataStore.gridNotRow()
 
-                        if (!gridNotRowFlow.collectAsState(false).value) {
+
+                        if (!settingsViewModel.userSettings.collectAsState().value.fullSizeCharacteristics) {
                             val topModifier = if (isVertical) {
                                 Modifier
                             } else {

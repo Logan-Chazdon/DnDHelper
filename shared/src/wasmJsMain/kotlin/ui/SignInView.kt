@@ -26,7 +26,6 @@ import gmail.loganchazdon.dndhelper.shared.generated.resources.transparent_icon
 import kotlinx.browser.window
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
-import services.ApiUrl
 import ui.accounts.GoogleSignInButton
 import ui.character.VariableOrientationView
 import ui.platformSpecific.getScreenHeight
@@ -105,9 +104,7 @@ fun SignInView() {
             horizontalAlignment = Alignment.Start,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            GoogleSignInButton {
-                window.location.href = "https://$ApiUrl:8080/login"
-            }
+            GoogleSignInButton()
 
             Button(
                 onClick = {

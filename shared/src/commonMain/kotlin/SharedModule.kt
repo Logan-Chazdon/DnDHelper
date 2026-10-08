@@ -4,9 +4,12 @@ import org.koin.core.annotation.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import services.*
+import ui.accounts.SignInManager
 import ui.character.*
 import ui.homebrew.*
 import ui.newCharacter.*
+import ui.preferences.AccountViewModel
+import ui.preferences.SettingsViewModel
 
 @Module
 class SharedModule {
@@ -36,6 +39,10 @@ class SharedModule {
         viewModel { NewCharacterRaceViewModel(get(), get(), newCharacterId) }
 
 
+        viewModel { SettingsViewModel(get()) }
+        viewModel { AccountViewModel(get()) }
+
+
 
 
         single<CharacterRepository> {
@@ -60,6 +67,8 @@ class SharedModule {
         single<RaceRepository> { RaceRepository(get(), get(), get(), get()) }
         single<SpellRepository> { SpellRepository(get(), get()) }
 
+        single { SettingsRepository(get()) }
+
         single { BackgroundService(get()) }
         single { CharacterService(get()) }
         single { ClassService(get()) }
@@ -69,5 +78,8 @@ class SharedModule {
         single { SpellService(get()) }
         single { SubclassService(get()) }
         single { SubraceService(get()) }
+
+        single { AccountService(get()) }
+        single { SignInManager() }
     }
 }

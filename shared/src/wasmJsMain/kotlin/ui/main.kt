@@ -15,7 +15,6 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import kotlinx.browser.document
 import kotlinx.coroutines.launch
-import org.koin.compose.KoinContext
 import org.koin.core.context.GlobalContext.startKoin
 import services.ApiUrl
 import ui.theme.DnDHelperTheme
@@ -49,15 +48,12 @@ fun main() {
             text.value = response.bodyAsText()
         }
 
-
+        initKoin()
         DnDHelperTheme {
             when (text.value) {
                 "0" -> SignInView()
                 "1" -> {
-                    initKoin()
-                    KoinContext {
-                        RootView()
-                    }
+                    RootView()
                 }
             }
         }

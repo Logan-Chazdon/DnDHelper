@@ -17,7 +17,7 @@ import model.repositories.CharacterRepository.Companion.shortStatNames
 import model.repositories.ClassRepository
 import model.repositories.FeatRepository
 import model.utils.addClass
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateFeatureImpl
 import ui.newCharacter.stateHolders.MultipleChoiceDropdownStateImpl
 import ui.newCharacter.utils.getDropDownState

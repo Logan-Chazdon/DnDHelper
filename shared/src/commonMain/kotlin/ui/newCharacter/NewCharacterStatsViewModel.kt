@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import model.Character
 import model.repositories.CharacterRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.newCharacter.utils.indexOf
 import ui.platformSpecific.IO
 import kotlin.random.Random

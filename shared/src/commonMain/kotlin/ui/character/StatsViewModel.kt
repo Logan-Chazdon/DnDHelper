@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import model.Character
 import model.repositories.CharacterRepository
 import model.repositories.ProficiencyRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 
 @KoinViewModel
 public class StatsViewModel constructor(

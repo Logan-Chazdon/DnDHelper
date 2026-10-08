@@ -17,7 +17,7 @@ import model.Feature
 import model.Infusion
 import model.ItemInterface
 import model.repositories.CharacterRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 import ui.platformSpecific.IO
 
 

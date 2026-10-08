@@ -11,7 +11,6 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,15 +21,15 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import ui.SpellDetailsView
 import ui.newCharacter.utils.getDropDownState
-import ui.preferences.DataStore
+import ui.preferences.SettingsViewModel
 import ui.theme.noActionNeeded
 import ui.utils.allNames
 
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ConfirmBackgroundView(
     viewModel: NewCharacterConfirmBackgroundViewModel,
+    settingsViewModel: SettingsViewModel,
     navController: NavHostController,
 ) {
     val scrollState = rememberScrollState(0)
@@ -61,7 +60,7 @@ fun ConfirmBackgroundView(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(text = background.value?.name ?: "", style = MaterialTheme.typography.h4)
-                    val autosaveEnabled = DataStore.autoSave().collectAsState(true)
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
@@ -69,7 +68,7 @@ fun ConfirmBackgroundView(
                         Button(
                             onClick = {
                                 GlobalScope.launch {
-                                    if(!autosaveEnabled.value) viewModel.setBackGround()
+                                    if(!settingsViewModel.userSettings.value.autoSave) viewModel.setBackGround()
                                 }
                                 navController.navigate("newCharacterView/StatsView")
                             }

@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `characters` (
 );
 
 
-CREATE TRIGGER IF NOT EXISTS cascade_delete AFTER DELETE
+CREATE TRIGGER IF NOT EXISTS cascade_delete_characters AFTER DELETE
 ON characters FOR EACH ROW BEGIN
     DELETE FROM CharacterBackgroundCrossRef WHERE CharacterBackgroundCrossRef.characterId = old.id AND owner = old.characterOwner;
     DELETE FROM BackgroundChoiceEntity WHERE BackgroundChoiceEntity.characterId = old.id AND owner = old.characterOwner;

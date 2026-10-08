@@ -1,22 +1,18 @@
 plugins {
     id 'org.jetbrains.kotlin.jvm'
-    id "app.cash.sqldelight" version "2.0.2"
-    id 'io.ktor.plugin' version '3.0.0-rc-2'
-    id 'org.jetbrains.kotlin.plugin.serialization' version '1.6.21'
+    id "app.cash.sqldelight" version "2.4.1"
+    id 'io.ktor.plugin' version '3.6.0'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.20'
 }
 
 
 group = 'gmail.loganchazdon.dndhelper'
 version = '1.0.0'
-mainClassName = "io.ktor.server.netty.EngineMain"
-def isDevelopment = project.ext.has("development")
-applicationDefaultJvmArgs = ["-Dio.ktor.development=$isDevelopment"]
 
 
 repositories {
     google()
     mavenCentral()
-    jcenter()
     maven { url "https://plugins.gradle.org/m2/" }
     maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev"}
     maven { url "https://maven.pkg.jetbrains.space/kotlin/p/wasm/experimental" }
@@ -39,14 +35,14 @@ dependencies {
     //implementation "org.jetbrains.exposed:exposed-jdbc:$exposed_version"
     //implementation "com.h2database:h2:$h2_version"
     implementation "io.ktor:ktor-server-netty-jvm"
-    implementation "ch.qos.logback:logback-classic:$logback_version"
+    implementation "ch.qos.logback:logback-classic:1.6.5"
     implementation "io.ktor:ktor-server-config-yaml"
     implementation project(':sharedModel')
     testImplementation "io.ktor:ktor-server-test-host-jvm"
     testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version"
 
-    implementation "app.cash.sqldelight:sqlite-driver:2.0.2"
-    implementation("app.cash.sqldelight:coroutines-extensions:2.0.2")
+    implementation "app.cash.sqldelight:sqlite-driver:2.4.1"
+    implementation("app.cash.sqldelight:coroutines-extensions:2.4.1")
     implementation 'app.cash.sqldelight:primitive-adapters:2.0.2'
 
     implementation "io.ktor:ktor-server-auth-jvm"
@@ -66,7 +62,7 @@ dependencies {
     implementation('org.json:json:20231013')
     implementation project(':data')
 
-    api 'com.google.api-client:google-api-client:1.32.1'
+    api 'com.google.api-client:google-api-client:2.9.1'
     //testImplementation project(':shared')
 }
 
@@ -81,7 +77,7 @@ test {
     useJUnitPlatform()
 }
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(25)
 }
 
 tasks.register("prepareKotlinIdeaImport") {

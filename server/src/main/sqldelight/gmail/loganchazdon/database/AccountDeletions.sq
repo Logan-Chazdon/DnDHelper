@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS  AccountDeletions (
+    dateTime TEXT NOT NULL,
+    PRIMARY KEY(dateTime)
+);
+
+insertEvent:
+INSERT INTO AccountDeletions (dateTime) VALUES (?);

@@ -10,7 +10,7 @@ import model.ItemInterface
 import model.Shield
 import model.repositories.CharacterRepository
 import model.repositories.ItemRepository
-import org.koin.android.annotation.KoinViewModel
+import org.koin.core.annotation.KoinViewModel
 
 
 @KoinViewModel

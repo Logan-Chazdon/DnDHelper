@@ -9,11 +9,13 @@ import io.ktor.http.*
 import kotlinx.coroutines.flow.first
 
 
+private const val cookieName = "USER_SESSION"
+
 /**
  * This only stores our user session for access to the backend.
  * */
 class PreferenceCookiesStorage(private val dataStore: DataStore<Preferences>) : CookiesStorage {
-    private val key = stringPreferencesKey("USER_SESSION")
+    private val key = stringPreferencesKey(cookieName)
 
     override suspend fun addCookie(requestUrl: Url, cookie: Cookie) {
         dataStore.edit { data ->
@@ -25,10 +27,15 @@ class PreferenceCookiesStorage(private val dataStore: DataStore<Preferences>) : 
 
     }
 
+    /**Ignores requestUrl as this class is designed to only hold our backend auth cookie.*/
     override suspend fun get(requestUrl: Url): List<Cookie> {
         val cookie = dataStore.data.first()[key]
         return listOf(
-            Cookie(name = "USER_SESSION", value = cookie ?: "")
+            Cookie(name = cookieName, value = cookie ?: "")
         )
+    }
+
+    suspend fun hasUserSession(): Boolean {
+        return get(buildUrl { }).any { it.name == cookieName && it.value.isNotEmpty() }
     }
 }

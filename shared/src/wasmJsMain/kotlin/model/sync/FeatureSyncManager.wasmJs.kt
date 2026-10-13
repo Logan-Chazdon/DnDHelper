@@ -4,25 +4,25 @@ import model.Feature
 import model.FeatureChoiceEntity
 
 actual class FeatureSyncManager {
-    actual fun postFeature(newFeature: Feature) {
+    actual suspend fun postFeature(newFeature: Feature) {
     }
 
-    actual fun postOptionsFeatureCrossRef(featureId: Int, choiceId: Int) {
+    actual suspend fun postOptionsFeatureCrossRef(featureId: Int, choiceId: Int) {
     }
 
-    actual fun postFeatureChoice(apply: FeatureChoiceEntity) {
+    actual suspend fun postFeatureChoice(apply: FeatureChoiceEntity) {
     }
 
-    actual fun deleteFeatureOptionsCrossRef(featureId: Int, id: Int) {
+    actual suspend fun deleteFeatureOptionsCrossRef(featureId: Int, id: Int) {
     }
 
-    actual fun deleteOptionsFeatureCrossRef(featureId: Int, choiceId: Int) {
+    actual suspend fun deleteOptionsFeatureCrossRef(featureId: Int, choiceId: Int) {
     }
 
-    actual fun clearFeatureChoiceIndexRefs(id: Int) {
+    actual suspend fun clearFeatureChoiceIndexRefs(id: Int) {
     }
 
-    actual fun postFeatureChoiceIndexCrossRef(
+    actual suspend fun postFeatureChoiceIndexCrossRef(
         choiceId: Int,
         index: String,
         levels: List<Int>?,
@@ -31,15 +31,15 @@ actual class FeatureSyncManager {
     ) {
     }
 
-    actual fun postIndexRef(index: String, ids: List<Int>) {
+    actual suspend fun postIndexRef(index: String, ids: List<Int>) {
     }
 
-    actual fun deleteIdFromRef(id: Int, ref: String) {
+    actual suspend fun deleteIdFromRef(id: Int, ref: String) {
     }
 
-    actual fun postFeatureSpellCrossRef(spellId: Int, featureId: Int) {
+    actual suspend fun postFeatureSpellCrossRef(spellId: Int, featureId: Int) {
     }
 
-    actual fun deleteFeatureSpellCrossRef(spellId: Int, featureId: Int) {
+    actual suspend fun deleteFeatureSpellCrossRef(spellId: Int, featureId: Int) {
     }
 }

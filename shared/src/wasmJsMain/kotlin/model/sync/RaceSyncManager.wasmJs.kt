@@ -4,33 +4,33 @@ import model.RaceEntity
 import model.SubraceEntity
 
 actual class RaceSyncManager {
-    actual fun postRace(race: RaceEntity) {
+    actual suspend fun postRace(race: RaceEntity) {
     }
 
-    actual fun deleteRace(id: Int) {
+    actual suspend fun deleteRace(id: Int) {
     }
 
-    actual fun postRaceFeatureCrossRef(featureId: Int, raceId: Int) {
+    actual suspend fun postRaceFeatureCrossRef(featureId: Int, raceId: Int) {
     }
 
-    actual fun deleteRaceFeatureCrossRef(featureId: Int, raceId: Int) {
+    actual suspend fun deleteRaceFeatureCrossRef(featureId: Int, raceId: Int) {
     }
 
-    actual fun postSubraceFeatureCrossRef(subraceId: Int, featureId: Int) {
+    actual suspend fun postSubraceFeatureCrossRef(subraceId: Int, featureId: Int) {
     }
 
-    actual fun deleteSubraceFeatureCrossRef(subraceId: Int, featureId: Int) {
+    actual suspend fun deleteSubraceFeatureCrossRef(subraceId: Int, featureId: Int) {
     }
 
-    actual fun postRaceSubraceCrossRef(subraceId: Int, raceId: Int) {
+    actual suspend fun postRaceSubraceCrossRef(subraceId: Int, raceId: Int) {
     }
 
-    actual fun postSubrace(subrace: SubraceEntity) {
+    actual suspend fun postSubrace(subrace: SubraceEntity) {
     }
 
-    actual fun deleteRaceSubraceCrossRef(raceId: Int, subraceId: Int) {
+    actual suspend fun deleteRaceSubraceCrossRef(raceId: Int, subraceId: Int) {
     }
 
-    actual fun deleteSubrace(id: Int) {
+    actual suspend fun deleteSubrace(id: Int) {
     }
 }

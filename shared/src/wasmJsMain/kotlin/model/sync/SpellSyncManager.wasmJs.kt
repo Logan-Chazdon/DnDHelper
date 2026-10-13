@@ -3,15 +3,15 @@ package model.sync
 import model.Spell
 
 actual class SpellSyncManager {
-    actual fun postSpell(spell: Spell) {
+    actual suspend fun postSpell(spell: Spell) {
     }
 
-    actual fun deleteClassSpellCrossRef(classId: Int, spellId: Int) {
+    actual suspend fun deleteClassSpellCrossRef(classId: Int, spellId: Int) {
     }
 
-    actual fun postClassSpellCrossRef(classId: Int, spellId: Int) {
+    actual suspend fun postClassSpellCrossRef(classId: Int, spellId: Int) {
     }
 
-    actual fun deleteSpellById(id: Int) {
+    actual suspend fun deleteSpellById(id: Int) {
     }
 }

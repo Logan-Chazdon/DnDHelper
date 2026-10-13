@@ -8,9 +8,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import model.sync.PullSyncManager
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import ui.RootView
 import ui.theme.DnDHelperTheme
 
@@ -25,9 +27,13 @@ class MainActivity : ComponentActivity() {
             DnDHelperTheme(settingsViewModel = koinViewModel()) {
                 RootView()
             }
-        }
 
-        PullSyncManager(this).sync()
+            // Start the pull sync.
+            val pullSyncManager = koinInject<PullSyncManager>()
+            LaunchedEffect(null) {
+                pullSyncManager.sync()
+            }
+        }
     }
 }
 

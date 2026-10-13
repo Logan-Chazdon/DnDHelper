@@ -4,14 +4,14 @@ import model.RaceEntity
 import model.SubraceEntity
 
 expect class RaceSyncManager {
-    fun postRace(race: RaceEntity)
-    fun deleteRace(id: Int)
-    fun postRaceFeatureCrossRef(featureId: Int, raceId: Int)
-    fun deleteRaceFeatureCrossRef(featureId: Int, raceId: Int)
-    fun postSubraceFeatureCrossRef(subraceId: Int, featureId: Int)
-    fun deleteSubraceFeatureCrossRef(subraceId: Int, featureId: Int)
-    fun postRaceSubraceCrossRef(subraceId: Int, raceId: Int)
-    fun postSubrace(subrace: SubraceEntity)
-    fun deleteRaceSubraceCrossRef(raceId: Int, subraceId: Int)
-    fun deleteSubrace(id: Int)
+    suspend fun postRace(race: RaceEntity)
+    suspend fun deleteRace(id: Int)
+    suspend fun postRaceFeatureCrossRef(featureId: Int, raceId: Int)
+    suspend fun deleteRaceFeatureCrossRef(featureId: Int, raceId: Int)
+    suspend fun postSubraceFeatureCrossRef(subraceId: Int, featureId: Int)
+    suspend fun deleteSubraceFeatureCrossRef(subraceId: Int, featureId: Int)
+    suspend fun postRaceSubraceCrossRef(subraceId: Int, raceId: Int)
+    suspend fun postSubrace(subrace: SubraceEntity)
+    suspend fun deleteRaceSubraceCrossRef(raceId: Int, subraceId: Int)
+    suspend fun deleteSubrace(id: Int)
 }

@@ -3,9 +3,15 @@ package model.sync
 import android.content.Context
 import androidx.work.*
 import com.google.gson.Gson
+import services.PreferenceCookiesStorage
 
-
-abstract class SyncManager(val context: Context) {
+/**Handles enqueuing push sync jobs.
+ * @param cookieStorage Used to check the user is signed in.
+ *  */
+abstract class SyncManager(
+    val context: Context,
+    protected val cookieStorage: PreferenceCookiesStorage
+) {
     protected val workManager =  WorkManager.getInstance(context)
     protected val gson = Gson()
 
@@ -15,14 +21,17 @@ abstract class SyncManager(val context: Context) {
             .build()
 
 
-    protected inline fun <reified W: ListenableWorker> pushSync(json: String) {
-        workManager.enqueue(
-            OneTimeWorkRequestBuilder<W>()
-                .setInputData(
-                    Data.Builder().putString("json", json).build()
-                )
-                .setConstraints(syncConstraints)
-                .build()
-        )
+    protected suspend inline fun <reified W: ListenableWorker> pushSync(json: String) {
+        // If the user has at authenticated on the server.
+        if(cookieStorage.hasUserSession()) {
+            workManager.enqueue(
+                OneTimeWorkRequestBuilder<W>()
+                    .setInputData(
+                        Data.Builder().putString("json", json).build()
+                    )
+                    .setConstraints(syncConstraints)
+                    .build()
+            )
+        }
     }
 }

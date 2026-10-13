@@ -3,8 +3,8 @@ package model.sync
 import model.Spell
 
 expect class SpellSyncManager {
-    fun postSpell(spell: Spell)
-    fun deleteClassSpellCrossRef(classId: Int, spellId: Int)
-    fun postClassSpellCrossRef(classId: Int, spellId: Int)
-    fun deleteSpellById(id: Int)
+    suspend fun postSpell(spell: Spell)
+    suspend fun deleteClassSpellCrossRef(classId: Int, spellId: Int)
+    suspend fun postClassSpellCrossRef(classId: Int, spellId: Int)
+    suspend fun deleteSpellById(id: Int)
 }

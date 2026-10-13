@@ -3,8 +3,12 @@ package model.sync
 import android.content.Context
 import androidx.work.*
 import model.sync.workers.PullSyncWorker
+import services.PreferenceCookiesStorage
 
-class PullSyncManager(context: Context) {
+class PullSyncManager(
+    context: Context,
+    private val cookieStorage: PreferenceCookiesStorage
+) {
     private val workManager =  WorkManager.getInstance(context)
 
     private val syncConstraints
@@ -12,14 +16,16 @@ class PullSyncManager(context: Context) {
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
 
-    fun sync(pushLocal: Boolean = false) {
-        workManager.enqueueUniqueWork(
-            "PullSync",
-            ExistingWorkPolicy.REPLACE,
-            OneTimeWorkRequestBuilder<PullSyncWorker>()
-                .setInputData(Data.Builder().putBoolean("pushLocal", pushLocal).build())
-                .setConstraints(syncConstraints)
-                .build()
-        )
+    suspend fun sync(pushLocal: Boolean = false) {
+        if(cookieStorage.hasUserSession()) {
+            workManager.enqueueUniqueWork(
+                "PullSync",
+                ExistingWorkPolicy.REPLACE,
+                OneTimeWorkRequestBuilder<PullSyncWorker>()
+                    .setInputData(Data.Builder().putBoolean("pushLocal", pushLocal).build())
+                    .setConstraints(syncConstraints)
+                    .build()
+            )
+        }
     }
 }

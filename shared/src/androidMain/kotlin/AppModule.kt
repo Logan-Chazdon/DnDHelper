@@ -114,7 +114,10 @@ class AppModule {
 
         // Character Sync
         single<CharacterSyncManager> {
-            CharacterSyncManager(androidApplication())
+            CharacterSyncManager(
+                androidApplication(),
+                cookieStorage = get()
+            )
         }
 
         worker { PostCharacterWorker() }
@@ -155,7 +158,10 @@ class AppModule {
 
 
         // Class Sync
-        single { ClassSyncManager(androidApplication()) }
+        single { ClassSyncManager(
+            androidApplication(),
+            cookieStorage = get()
+        ) }
 
         worker { PostClassWorker() }
         worker { DeleteClassWorker() }
@@ -168,7 +174,10 @@ class AppModule {
         worker { DeleteSubclassWorker() }
 
         // Feature Sync
-        single { FeatureSyncManager(androidApplication()) }
+        single { FeatureSyncManager(
+            androidApplication(),
+            cookieStorage = get()
+        ) }
 
         worker { PostFeatureWorker() }
         worker { PostOptionsFeatureCrossRefWorker() }
@@ -183,7 +192,10 @@ class AppModule {
         worker { DeleteFeatureSpellCrossRefWorker() }
 
         // Race Sync
-        single { RaceSyncManager(androidApplication()) }
+        single { RaceSyncManager(
+            androidApplication(),
+            cookieStorage = get()
+        ) }
 
         worker { PostRaceWorker() }
         worker { DeleteRaceWorker() }
@@ -197,7 +209,10 @@ class AppModule {
         worker { DeleteRaceSubraceCrossRefWorker() }
 
         // Spell Sync
-        single { SpellSyncManager(androidApplication()) }
+        single { SpellSyncManager(
+            androidApplication(),
+            cookieStorage = get()
+        ) }
 
         worker { PostSpellWorker() }
         worker { DeleteClassSpellCrossRefWorker() }
@@ -206,21 +221,27 @@ class AppModule {
 
 
         // Background Sync
-        single { BackgroundSyncManager(androidApplication()) }
+        single { BackgroundSyncManager(
+            androidApplication(),
+            cookieStorage = get()
+        ) }
 
         worker { PostBackgroundWorker() }
         worker { PostBackgroundFeatureCrossRefWorker() }
         worker { DeleteBackgroundWorker() }
 
-        single { PullSyncManager(androidApplication()) }
+        single { PullSyncManager(androidApplication(), get()) }
 
         single<HttpClient> {
+            val cookieStorage : PreferenceCookiesStorage = get()
             HttpClient {
                 install(HttpCookies) {
-                    storage = PreferenceCookiesStorage(get())
+                    storage = cookieStorage
                 }
             }
         }
+
+        single { PreferenceCookiesStorage(get()) }
 
         single<Gson> {
             val converter = ItemConverter("type")

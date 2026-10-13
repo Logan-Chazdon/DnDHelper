@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.work.*
 import com.google.gson.Gson
 import services.PreferenceCookiesStorage
+import java.util.concurrent.TimeUnit
 
 /**Handles enqueuing push sync jobs.
  * @param cookieStorage Used to check the user is signed in.
@@ -26,6 +27,11 @@ abstract class SyncManager(
         if(cookieStorage.hasUserSession()) {
             workManager.enqueue(
                 OneTimeWorkRequestBuilder<W>()
+                    .setBackoffCriteria(
+                        BackoffPolicy.EXPONENTIAL,
+                        60,
+                        TimeUnit.SECONDS
+                    )
                     .setInputData(
                         Data.Builder().putString("json", json).build()
                     )

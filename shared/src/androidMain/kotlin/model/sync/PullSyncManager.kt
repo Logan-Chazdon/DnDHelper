@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.work.*
 import model.sync.workers.PullSyncWorker
 import services.PreferenceCookiesStorage
+import java.util.concurrent.TimeUnit
 
 class PullSyncManager(
     context: Context,
@@ -14,6 +15,7 @@ class PullSyncManager(
     private val syncConstraints
         get() = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
+
             .build()
 
     suspend fun sync(pushLocal: Boolean = false) {
@@ -24,6 +26,11 @@ class PullSyncManager(
                 OneTimeWorkRequestBuilder<PullSyncWorker>()
                     .setInputData(Data.Builder().putBoolean("pushLocal", pushLocal).build())
                     .setConstraints(syncConstraints)
+                    .setBackoffCriteria(
+                        BackoffPolicy.EXPONENTIAL,
+                        60,
+                        TimeUnit.SECONDS
+                    )
                     .build()
             )
         }

@@ -45,17 +45,6 @@ val applicationHttpClient = HttpClient {
 
 }
 
-suspend fun RoutingContext.withUserInfo(
-    autoRespond : Boolean= true,
-    block: suspend RoutingContext.(userInfo: UserInfo) -> Unit
-) {
-    getSession(call)?.let { session ->
-        val userInfo = getUserInfo(applicationHttpClient, session, call)
-        block(userInfo)
-        if(autoRespond) call.respond(HttpStatusCode.OK)
-    }
-}
-
 
 fun Application.configureDatabases() {
     install(Sessions) {
@@ -195,82 +184,89 @@ fun Application.configureDatabases() {
 
                     val id = claims["sub"]?.asString()
                     val name = claims["given_name"]?.asString()
-                    id?.let { db.usersQueries.insertUsers(id, name) }
+                    val email = claims["email"]?.asString()
+                    id?.let { db.usersQueries.insertUsers(id, name, email) }
+
+                    // Cache the token locally.
+                    tokenCache[principal.accessToken] = principal.extraParameters["id_token"]
                 }
 
                 //We redirect to the same location because our app uses jetpack navigation and not separate web pages.
                 //Change if needed.
                 call.respondRedirect("https://${System.getenv("domain")}:8081")
             }
-        }
 
-        backgroundService(db, applicationHttpClient)
-        characterService(db, applicationHttpClient)
-        classService(db, applicationHttpClient)
-        featService(db, applicationHttpClient)
-        featureService(db, applicationHttpClient)
-        raceService(db, applicationHttpClient)
-        subraceService(db, applicationHttpClient)
-        subclassService(db, applicationHttpClient)
-        spellService(db, applicationHttpClient)
-        pullSyncService(db)
+            accountService(db)
 
-
-        dataSourceService(dataSource, applicationHttpClient)
+            backgroundService(db, applicationHttpClient)
+            characterService(db, applicationHttpClient)
+            classService(db, applicationHttpClient)
+            featService(db, applicationHttpClient)
+            featureService(db, applicationHttpClient)
+            raceService(db, applicationHttpClient)
+            subraceService(db, applicationHttpClient)
+            subclassService(db, applicationHttpClient)
+            spellService(db, applicationHttpClient)
+            pullSyncService(db)
 
 
-        post("/session") {
-            val authCode = call.receiveText()
+            dataSourceService(dataSource, applicationHttpClient)
 
-            val response = applicationHttpClient.post("https://oauth2.googleapis.com/token") {
-                setBody(buildJsonObject {
-                    put("code", authCode)
-                    put("client_id", System.getenv("webClientId"))
-                    put("client_secret", System.getenv("webClientSecret"))
-                    put("grant_type", "authorization_code")
-                }.toString())
-            }.bodyAsText()
 
-            val tokens = JSONObject(response)
+            post("/session") {
+                val authCode = call.receiveText()
 
-            call.sessions.set(
-                name = "USER_SESSION",
-                value = UserSession(
-                    accessToken = tokens.getString("access_token"),
-                    refreshToken = tokens.optString("refresh_token")
+                val response = applicationHttpClient.post("https://oauth2.googleapis.com/token") {
+                    setBody(buildJsonObject {
+                        put("code", authCode)
+                        put("client_id", System.getenv("webClientId"))
+                        put("client_secret", System.getenv("webClientSecret"))
+                        put("grant_type", "authorization_code")
+                    }.toString())
+                }.bodyAsText()
+
+                val tokens = JSONObject(response)
+
+                call.sessions.set(
+                    name = "USER_SESSION",
+                    value = UserSession(
+                        accessToken = tokens.getString("access_token"),
+                        refreshToken = tokens.optString("refresh_token")
+                    )
                 )
-            )
 
-            val verifier = GoogleIdTokenVerifier.Builder(
-                ApacheHttpTransport(),
-                GsonFactory()
-            ).setAudience(listOf("257942461839-fta2f7lbg6tcmuvm0ofq5fkct2d3ql5g.apps.googleusercontent.com"))
-                .build()
-
-
-            val idToken: GoogleIdToken = verifier.verify(tokens.getString("id_token"))
-            val payload = idToken.payload
+                val verifier = GoogleIdTokenVerifier.Builder(
+                    ApacheHttpTransport(),
+                    GsonFactory()
+                ).setAudience(listOf("257942461839-fta2f7lbg6tcmuvm0ofq5fkct2d3ql5g.apps.googleusercontent.com"))
+                    .build()
 
 
-            db.usersQueries.insertUsers(
-                id = payload.subject,
-                name = payload["name"] as String,
-                email = payload["email"] as String?
-            )
+                val idToken: GoogleIdToken = verifier.verify(tokens.getString("id_token"))
+                val payload = idToken.payload
 
-            call.respond(HttpStatusCode.OK)
+
+                db.usersQueries.insertUsers(
+                    id = payload.subject,
+                    name = payload["name"] as String,
+                    email = payload["email"] as String?
+                )
+
+                call.respond(HttpStatusCode.OK)
+            }
+
         }
 
-
+        // Checks for valid log in.
         get("/") {
-            val userSession: UserSession? = call.sessions.get()
-            if (userSession != null) {
-                //Logged in
-                call.respondText("1")
-            } else {
-                //Failed
-                call.respondText("0")
+            try {
+                withUserInfo(autoRespond = false) {
+                    call.respondText("1")
+                }
+            } catch (_: Exception) {
             }
+
+            call.respondText("0")
         }
     }
 }

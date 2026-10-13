@@ -7,15 +7,17 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.websocket.*
+import kotlinx.coroutines.channels.ClosedReceiveChannelException
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import model.*
 import model.choiceEntities.BackgroundChoiceEntity
 import model.choiceEntities.ClassChoiceEntity
 import model.choiceEntities.RaceChoiceEntity
 import model.choiceEntities.SubraceChoiceEntity
+import ui.preferences.navigateToRoot
 
 class CharacterService(client: HttpClient) : Service(client = client) {
     private enum class Paths(val path: String) {
@@ -120,6 +122,13 @@ class CharacterService(client: HttpClient) : Service(client = client) {
 
                     emit(characters)
                 }
+            }
+        }.catch { exception ->
+            when(exception) {
+                is ClosedReceiveChannelException -> {
+                    navigateToRoot(null)
+                }
+                else -> { throw exception}
             }
         }
     }

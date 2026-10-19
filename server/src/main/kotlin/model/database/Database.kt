@@ -27,6 +27,8 @@ import io.ktor.server.websocket.*
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.json.JSONObject
+import java.io.File
+import kotlin.time.Duration
 
 
 val gsonInstance = GsonBuilder()
@@ -48,10 +50,18 @@ val applicationHttpClient = HttpClient {
 
 fun Application.configureDatabases() {
     install(Sessions) {
-        //TODO Prod change sessionStorage
-        //TODO Prod look at encryption
-        cookie<UserSession>("USER_SESSION" /*,directorySessionStorage(File("build/.sessions"))*/) {
+        val secretEncryptKey = System.getenv("secretEncryptKey").hexToByteArray()
+        val secretSignKey = System.getenv("secretSignKey").hexToByteArray()
 
+        cookie<UserSession>("USER_SESSION", directorySessionStorage(File("build/.sessions"))) {
+            cookie.httpOnly = true
+            cookie.maxAge = Duration.INFINITE
+            cookie.secure = true
+            cookie.extensions["SameSite"] = "lax"
+            transform(SessionTransportTransformerEncrypt(
+                secretEncryptKey,
+                secretSignKey,
+            ))
         }
     }
     install(Authentication) {

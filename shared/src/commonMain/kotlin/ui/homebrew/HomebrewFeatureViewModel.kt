@@ -143,7 +143,7 @@ class HomebrewFeatureViewModel(
     val wisMax = mutableStateOf("0")
     val conMax = mutableStateOf("0")
     val acBonus = mutableStateOf("0")
-    val featureChoices = featureRepository.getFeatureChoiceEntities(id)
+    val featureChoices = MutableStateFlow(listOf<FeatureChoiceEntity>())
 
     init {
         viewModelScope.launch {
@@ -165,6 +165,10 @@ class HomebrewFeatureViewModel(
                 if (it != null) {
                     spells.value = it
                 }
+            }
+
+            featureRepository.getFeatureChoiceEntities(id).collect {
+                featureChoices.emit(it)
             }
         }
     }

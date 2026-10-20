@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import ui.newCharacter.AutoSave
@@ -40,10 +41,12 @@ fun HomebrewSubclassView(
         floatingActionButton = {
             FloatingActionButton(onClick = {
                 var id = 0
-                scope.launch(/*Dispatchers.IO*/) {
+                scope.launch {
                      id = viewModel.createDefaultFeature()
                 }.invokeOnCompletion {
-                    navController.navigate("homebrewView/homebrewFeature/$id")
+                    CoroutineScope(Dispatchers.Main).launch {
+                        navController.navigate("homebrewView/homebrewFeature/$id")
+                    }
                 }
             }) {
                 Icon(Icons.Default.Add, "New Feature")

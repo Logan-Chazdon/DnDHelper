@@ -15,6 +15,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
@@ -26,7 +27,7 @@ fun HomebrewClassView(
     viewModel: HomebrewClassViewModel,
     navController: NavController
 ) {
-    val scope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope { Dispatchers.IO }
     val clazz = viewModel.clazz?.collectAsState()
 
     AutoSave(
@@ -46,7 +47,9 @@ fun HomebrewClassView(
                 scope.launch {
                     id = viewModel.createDefaultFeature()
                 }.invokeOnCompletion {
-                    navController.navigate("homebrewView/homebrewFeature/$id")
+                    CoroutineScope(Dispatchers.Main).launch {
+                        navController.navigate("homebrewView/homebrewFeature/$id")
+                    }
                 }
             }) {
                 Icon(Icons.Default.Add, "New Feature")
@@ -444,7 +447,9 @@ fun HomebrewClassView(
                                     scope.launch(Dispatchers.IO) {
                                         id = viewModel.createDefaultSubclass()
                                     }.invokeOnCompletion {
-                                        navController.navigate("homebrewView/homebrewSubclassView/$id")
+                                        CoroutineScope(Dispatchers.Main).launch {
+                                            navController.navigate("homebrewView/homebrewSubclassView/$id")
+                                        }
                                     }
                                 },
                             )

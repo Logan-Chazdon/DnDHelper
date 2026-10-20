@@ -6,6 +6,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
@@ -14,6 +15,7 @@ import model.repositories.FeatureRepository
 import model.repositories.ProficiencyRepository
 import model.repositories.SpellRepository
 import org.koin.core.annotation.KoinViewModel
+import ui.platformSpecific.IO
 import kotlin.properties.Delegates
 
 
@@ -25,7 +27,7 @@ class HomebrewFeatureViewModel(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     fun saveFeature() {
-        viewModelScope.launch {
+        viewModelScope.launch(Dispatchers.IO) {
             val newFeature = Feature(
                 name = featureName.value,
                 description = featureDesc.value,

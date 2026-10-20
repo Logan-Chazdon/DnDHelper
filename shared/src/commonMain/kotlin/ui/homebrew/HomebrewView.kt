@@ -34,6 +34,7 @@ import ui.platformSpecific.IO
 @Composable
 fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
     val scope = rememberCoroutineScope()
+    val mainScope = rememberCoroutineScope { Dispatchers.Main }
     Scaffold(
         floatingActionButton = {
             MultipleFABView(
@@ -118,7 +119,11 @@ fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
 
                                     Icon(
                                         Icons.Default.ArrowDropDown,
-                                        if (expanded) { "collapse filters" } else { "expand filters" },
+                                        if (expanded) {
+                                            "collapse filters"
+                                        } else {
+                                            "expand filters"
+                                        },
                                         Modifier
                                             .clickable { expanded = !expanded }
                                             .rotate(rotationDegrees)
@@ -138,8 +143,14 @@ fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
 
                             AnimatedVisibility(
                                 visible = expanded,
-                                enter = slideInVertically(initialOffsetY = { it / 2  }, animationSpec = tween(durationMillis = 100)) + fadeIn(),
-                                exit = slideOutVertically(targetOffsetY = { it / 2 }, animationSpec = tween(durationMillis = 100)) + fadeOut()
+                                enter = slideInVertically(
+                                    initialOffsetY = { it / 2 },
+                                    animationSpec = tween(durationMillis = 100)
+                                ) + fadeIn(),
+                                exit = slideOutVertically(
+                                    targetOffsetY = { it / 2 },
+                                    animationSpec = tween(durationMillis = 100)
+                                ) + fadeOut()
                             ) {
                                 //Filters
                                 Column(
@@ -157,10 +168,12 @@ fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
                                         showSubclasses,
                                         onClick = {
                                             var id = 0
-                                            scope.launch(Dispatchers.IO){
+                                            scope.launch(Dispatchers.IO) {
                                                 id = viewModel.createDefaultSubclass()
                                             }.invokeOnCompletion {
-                                                navController.navigate("homebrewView/homebrewSubclassView/$id")
+                                                mainScope.launch {
+                                                    navController.navigate("homebrewView/homebrewSubclassView/$id")
+                                                }
                                             }
                                         }
                                     )
@@ -176,10 +189,12 @@ fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
                                         showSubraces,
                                         onClick = {
                                             var id = 0
-                                            scope.launch(Dispatchers.IO){
+                                            scope.launch(Dispatchers.IO) {
                                                 id = viewModel.createDefaultSubrace()
                                             }.invokeOnCompletion {
-                                                navController.navigate("homebrewView/homebrewSubraceView/$id")
+                                                mainScope.launch {
+                                                    navController.navigate("homebrewView/homebrewSubraceView/$id")
+                                                }
                                             }
                                         }
                                     )
@@ -189,10 +204,12 @@ fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
                                         showBackgrounds,
                                         onClick = {
                                             var id = 0
-                                            scope.launch(Dispatchers.IO){
+                                            scope.launch(Dispatchers.IO) {
                                                 id = viewModel.createDefaultBackground()
                                             }.invokeOnCompletion {
-                                                navController.navigate("homebrewView/homebrewBackgroundView/$id")
+                                                mainScope.launch {
+                                                    navController.navigate("homebrewView/homebrewBackgroundView/$id")
+                                                }
                                             }
                                         }
                                     )
@@ -202,10 +219,12 @@ fun HomebrewView(navController: NavController, viewModel: HomebrewViewModel) {
                                         showSpells,
                                         onClick = {
                                             var id = 0
-                                            scope.launch(Dispatchers.IO){
+                                            scope.launch(Dispatchers.IO) {
                                                 id = viewModel.createDefaultSpell()
                                             }.invokeOnCompletion {
-                                                navController.navigate("homebrewView/homebrewSpellView/$id")
+                                                mainScope.launch {
+                                                    navController.navigate("homebrewView/homebrewSpellView/$id")
+                                                }
                                             }
                                         }
                                     )

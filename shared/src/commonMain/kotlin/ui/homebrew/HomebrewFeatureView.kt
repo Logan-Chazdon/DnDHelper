@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavController
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -345,7 +346,9 @@ fun HomebrewFeatureView(
                                             scope.launch {
                                                 id = viewModel.createDefaultFeature(choice.id)
                                             }.invokeOnCompletion {
-                                                navController?.navigate("homebrewView/homebrewFeature/${id}")
+                                                CoroutineScope(Dispatchers.Main).launch {
+                                                    navController?.navigate("homebrewView/homebrewFeature/${id}")
+                                                }
                                             }
                                         },
                                         onNavigate = { id ->

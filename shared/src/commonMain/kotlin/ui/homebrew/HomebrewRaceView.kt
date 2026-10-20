@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.last
@@ -24,7 +25,7 @@ fun HomebrewRaceView(
     navController: NavController?,
     viewModel: HomebrewRaceViewModel
 ) {
-    val scope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope { Dispatchers.IO }
     val race = viewModel.race.collectAsState()
 
     navController?.let {
@@ -46,7 +47,9 @@ fun HomebrewRaceView(
                 scope.launch(Dispatchers.IO) {
                     id = viewModel.createDefaultFeature()
                 }.invokeOnCompletion {
-                    navController?.navigate("homebrewView/homebrewFeature/$id")
+                    CoroutineScope(Dispatchers.Main).launch {
+                        navController?.navigate("homebrewView/homebrewFeature/$id")
+                    }
                 }
             }) {
                 Icon(Icons.Default.Add, "New Feature")
@@ -119,12 +122,12 @@ fun HomebrewRaceView(
                 item {
                     GenericSelectionView(
                         onClick = {
-                           var id = 0
-                           scope.async {
-                               id =  viewModel.subraces!!.last()[it].id
+                            var id = 0
+                            scope.async {
+                                id = viewModel.subraces!!.last()[it].id
                             }.invokeOnCompletion {
-                               navController!!.navigate("homebrewView/homebrewSubraceView/${id}")
-                           }
+                                navController!!.navigate("homebrewView/homebrewSubraceView/${id}")
+                            }
                         },
                         chosen = viewModel.subraces?.collectAsState(emptyList())?.value.let {
                             val result = mutableListOf<String>()
@@ -133,13 +136,13 @@ fun HomebrewRaceView(
                             }
                             result
                         },
-                        onDelete =  {
+                        onDelete = {
                             scope.launch {
                                 viewModel.deleteSubraceAt(it)
                             }
                         },
                         onExpanded = {
-                            var id =0
+                            var id = 0
                             scope.launch {
                                 id = viewModel.createDefaultSubrace()
                             }.invokeOnCompletion {

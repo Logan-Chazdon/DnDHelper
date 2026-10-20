@@ -40,7 +40,9 @@ fun HomebrewSubraceView(
                 scope.launch(Dispatchers.IO) {
                     id = viewModel.createDefaultFeature()
                 }.invokeOnCompletion {
-                    navController.navigate("homebrewView/homebrewFeature/$id")
+                    scope.launch(Dispatchers.Main) {
+                        navController.navigate("homebrewView/homebrewFeature/$id")
+                    }
                 }
             }) {
                 Icon(Icons.Default.Add, "New Feature")

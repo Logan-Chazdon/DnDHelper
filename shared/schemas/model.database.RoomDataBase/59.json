@@ -2,18 +2,12 @@
   "formatVersion": 1,
   "database": {
     "version": 59,
-    "identityHash": "bb56ca42a9f768580892aae2c2bbdec0",
+    "identityHash": "ce57f9a31119b4ebd25f9bc1e9bc9a83",
     "entities": [
       {
         "tableName": "characters",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `personalityTraits` TEXT NOT NULL, `ideals` TEXT NOT NULL, `bonds` TEXT NOT NULL, `flaws` TEXT NOT NULL, `notes` TEXT NOT NULL, `currentHp` INTEGER NOT NULL, `tempHp` INTEGER NOT NULL, `conditions` TEXT NOT NULL, `resistances` TEXT NOT NULL, `statGenerationMethodIndex` INTEGER NOT NULL, `baseStats` TEXT NOT NULL, `backpack` TEXT NOT NULL, `inspiration` INTEGER NOT NULL, `positiveDeathSaves` INTEGER NOT NULL, `negativeDeathSaves` INTEGER NOT NULL, `spellSlots` TEXT NOT NULL, `addedLanguages` TEXT NOT NULL, `addedProficiencies` TEXT NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `personalityTraits` TEXT NOT NULL, `ideals` TEXT NOT NULL, `bonds` TEXT NOT NULL, `flaws` TEXT NOT NULL, `notes` TEXT NOT NULL, `currentHp` INTEGER NOT NULL, `tempHp` INTEGER NOT NULL, `conditions` TEXT NOT NULL, `resistances` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `statGenerationMethodIndex` INTEGER NOT NULL, `baseStats` TEXT NOT NULL, `backpack` TEXT NOT NULL, `inspiration` INTEGER NOT NULL, `positiveDeathSaves` INTEGER NOT NULL, `negativeDeathSaves` INTEGER NOT NULL, `spellSlots` TEXT NOT NULL, `addedLanguages` TEXT NOT NULL, `addedProficiencies` TEXT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -72,6 +66,12 @@
             "fieldPath": "resistances",
             "columnName": "resistances",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
             "notNull": true
           },
           {
@@ -134,18 +134,14 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "classes",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `hitDie` INTEGER NOT NULL, `subclassLevel` INTEGER NOT NULL, `proficiencyChoices` TEXT NOT NULL, `proficiencies` TEXT NOT NULL, `equipmentChoices` TEXT NOT NULL, `equipment` TEXT NOT NULL, `spellCasting` TEXT, `pactMagic` TEXT, `startingGoldD4s` INTEGER NOT NULL, `startingGoldMultiplier` INTEGER NOT NULL, `isHomebrew` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `hitDie` INTEGER NOT NULL, `subclassLevel` INTEGER NOT NULL, `proficiencyChoices` TEXT NOT NULL, `proficiencies` TEXT NOT NULL, `equipmentChoices` TEXT NOT NULL, `equipment` TEXT NOT NULL, `spellCasting` TEXT, `pactMagic` TEXT, `startingGoldD4s` INTEGER NOT NULL, `startingGoldMultiplier` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `isHomebrew` INTEGER NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -191,12 +187,14 @@
           {
             "fieldPath": "spellCasting",
             "columnName": "spellCasting",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "pactMagic",
             "columnName": "pactMagic",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "startingGoldD4s",
@@ -207,6 +205,12 @@
           {
             "fieldPath": "startingGoldMultiplier",
             "columnName": "startingGoldMultiplier",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -222,7 +226,9 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "races",
@@ -249,12 +255,14 @@
           {
             "fieldPath": "abilityBonuses",
             "columnName": "abilityBonuses",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "alignment",
             "columnName": "alignment",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "age",
@@ -313,22 +321,26 @@
           {
             "fieldPath": "abilityBonusChoice.choose",
             "columnName": "abcchoose",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "abilityBonusChoice.from",
             "columnName": "abcfrom",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "abilityBonusChoice.maxOccurrencesOfAbility",
             "columnName": "abcmaxOccurrencesOfAbility",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "abilityBonusChoice.chosenByString",
             "columnName": "abcchosenByString",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -336,24 +348,19 @@
           "columnNames": [
             "raceId"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "features",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`featureId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `isHomebrew` INTEGER NOT NULL DEFAULT false, `name` TEXT NOT NULL, `description` TEXT NOT NULL, `index` TEXT, `grantedAtLevel` INTEGER NOT NULL, `maxTimesChosen` INTEGER, `prerequisite` TEXT, `activationRequirement` TEXT NOT NULL, `speedBoost` TEXT, `spells` TEXT, `infusion` TEXT, `maxActive` TEXT NOT NULL, `hpBonusPerLevel` INTEGER, `armorContingentAcBonus` INTEGER, `acBonus` INTEGER, `ac` TEXT, `proficiencies` TEXT, `expertises` TEXT, `languages` TEXT, `extraAttackAndDamageRollStat` TEXT, `rangedAttackBonus` INTEGER)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`featureId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `description` TEXT NOT NULL, `index` TEXT, `grantedAtLevel` INTEGER NOT NULL, `maxTimesChosen` INTEGER, `prerequisite` TEXT, `activationRequirement` TEXT NOT NULL, `speedBoost` TEXT, `spells` TEXT, `infusion` TEXT, `maxActive` TEXT NOT NULL, `hpBonusPerLevel` INTEGER, `armorContingentAcBonus` INTEGER, `acBonus` INTEGER, `ac` TEXT, `proficiencies` TEXT, `expertises` TEXT, `languages` TEXT, `extraAttackAndDamageRollStat` TEXT, `rangedAttackBonus` INTEGER)",
         "fields": [
           {
             "fieldPath": "featureId",
             "columnName": "featureId",
             "affinity": "INTEGER",
             "notNull": true
-          },
-          {
-            "fieldPath": "isHomebrew",
-            "columnName": "isHomebrew",
-            "affinity": "INTEGER",
-            "notNull": true,
-            "defaultValue": "false"
           },
           {
             "fieldPath": "name",
@@ -370,7 +377,8 @@
           {
             "fieldPath": "index",
             "columnName": "index",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "grantedAtLevel",
@@ -381,12 +389,14 @@
           {
             "fieldPath": "maxTimesChosen",
             "columnName": "maxTimesChosen",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "prerequisite",
             "columnName": "prerequisite",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "activationRequirement",
@@ -397,17 +407,20 @@
           {
             "fieldPath": "speedBoost",
             "columnName": "speedBoost",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "spells",
             "columnName": "spells",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "infusion",
             "columnName": "infusion",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "maxActive",
@@ -418,47 +431,56 @@
           {
             "fieldPath": "hpBonusPerLevel",
             "columnName": "hpBonusPerLevel",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "armorContingentAcBonus",
             "columnName": "armorContingentAcBonus",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "acBonus",
             "columnName": "acBonus",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "ac",
             "columnName": "ac",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "proficiencies",
             "columnName": "proficiencies",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "expertises",
             "columnName": "expertises",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "languages",
             "columnName": "languages",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "extraAttackAndDamageRollStat",
             "columnName": "extraAttackAndDamageRollStat",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "rangedAttackBonus",
             "columnName": "rangedAttackBonus",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -477,22 +499,23 @@
             "orders": [],
             "createSql": "CREATE INDEX IF NOT EXISTS `index_features_featureId` ON `${TABLE_NAME}` (`featureId`)"
           }
-        ]
+        ],
+        "foreignKeys": []
       },
       {
         "tableName": "FeatureChoiceEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `choose` TEXT NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`choose` TEXT NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "choose",
             "columnName": "choose",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
             "notNull": true
           }
         ],
@@ -501,11 +524,13 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "subclasses",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`subclass_name` TEXT NOT NULL, `subclass_spell_casting` TEXT, `subclass_isHomebrew` INTEGER NOT NULL, `subclassId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `spellAreFree` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`subclass_name` TEXT NOT NULL, `spellAreFree` INTEGER NOT NULL, `subclass_spell_casting` TEXT, `subclass_isHomebrew` INTEGER NOT NULL, `subclassId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
           {
             "fieldPath": "name",
@@ -514,9 +539,16 @@
             "notNull": true
           },
           {
+            "fieldPath": "spellAreFree",
+            "columnName": "spellAreFree",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
             "fieldPath": "spellCasting",
             "columnName": "subclass_spell_casting",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "isHomebrew",
@@ -529,12 +561,6 @@
             "columnName": "subclassId",
             "affinity": "INTEGER",
             "notNull": true
-          },
-          {
-            "fieldPath": "spellAreFree",
-            "columnName": "spellAreFree",
-            "affinity": "INTEGER",
-            "notNull": true
           }
         ],
         "primaryKey": {
@@ -542,18 +568,14 @@
           "columnNames": [
             "subclassId"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "backgrounds",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `desc` TEXT NOT NULL, `spells` TEXT, `proficiencies` TEXT NOT NULL, `proficiencyChoices` TEXT, `languages` TEXT NOT NULL, `languageChoices` TEXT, `equipment` TEXT NOT NULL, `equipmentChoices` TEXT NOT NULL, `isHomebrew` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `desc` TEXT NOT NULL, `spells` TEXT, `proficiencies` TEXT NOT NULL, `proficiencyChoices` TEXT, `languages` TEXT NOT NULL, `languageChoices` TEXT, `equipment` TEXT NOT NULL, `equipmentChoices` TEXT NOT NULL, `isHomebrew` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -569,7 +591,8 @@
           {
             "fieldPath": "spells",
             "columnName": "spells",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "proficiencies",
@@ -580,7 +603,8 @@
           {
             "fieldPath": "proficiencyChoices",
             "columnName": "proficiencyChoices",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "languages",
@@ -591,7 +615,8 @@
           {
             "fieldPath": "languageChoices",
             "columnName": "languageChoices",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "equipment",
@@ -610,6 +635,12 @@
             "columnName": "isHomebrew",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -617,18 +648,14 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "subraces",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `abilityBonuses` TEXT, `abilityBonusChoice` TEXT, `startingProficiencies` TEXT, `languages` TEXT NOT NULL, `languageChoices` TEXT NOT NULL, `size` TEXT, `groundSpeed` INTEGER, `isHomebrew` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `abilityBonuses` TEXT, `abilityBonusChoice` TEXT, `startingProficiencies` TEXT, `languages` TEXT NOT NULL, `languageChoices` TEXT NOT NULL, `size` TEXT, `groundSpeed` INTEGER, `isHomebrew` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -638,17 +665,20 @@
           {
             "fieldPath": "abilityBonuses",
             "columnName": "abilityBonuses",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "abilityBonusChoice",
             "columnName": "abilityBonusChoice",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "startingProficiencies",
             "columnName": "startingProficiencies",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "languages",
@@ -665,16 +695,24 @@
           {
             "fieldPath": "size",
             "columnName": "size",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "groundSpeed",
             "columnName": "groundSpeed",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "isHomebrew",
             "columnName": "isHomebrew",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -684,18 +722,14 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "feats",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `desc` TEXT NOT NULL, `prerequisite` TEXT, `abilityBonuses` TEXT, `abilityBonusChoice` TEXT)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `desc` TEXT NOT NULL, `prerequisite` TEXT, `abilityBonuses` TEXT, `abilityBonusChoice` TEXT, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -711,17 +745,26 @@
           {
             "fieldPath": "prerequisite",
             "columnName": "prerequisite",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "abilityBonuses",
             "columnName": "abilityBonuses",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "abilityBonusChoice",
             "columnName": "abilityBonusChoice",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -729,18 +772,14 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "featChoices",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `choose` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `choose` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -752,6 +791,12 @@
             "columnName": "choose",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -759,7 +804,9 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "FeatChoiceChoiceEntity",
@@ -792,6 +839,7 @@
             "featId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -859,7 +907,8 @@
           {
             "fieldPath": "totalNumOnGoldDie",
             "columnName": "totalNumOnGoldDie",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           },
           {
             "fieldPath": "abilityImprovementsGranted",
@@ -887,6 +936,7 @@
             "classId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -914,14 +964,8 @@
       },
       {
         "tableName": "spells",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `level` INTEGER NOT NULL, `components` TEXT NOT NULL, `itemComponents` TEXT NOT NULL, `school` TEXT NOT NULL, `desc` TEXT NOT NULL, `range` TEXT NOT NULL, `area` TEXT NOT NULL, `castingTime` TEXT NOT NULL, `duration` TEXT NOT NULL, `classes` TEXT NOT NULL, `damage` TEXT NOT NULL, `isRitual` INTEGER NOT NULL, `isHomebrew` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`name` TEXT NOT NULL, `level` INTEGER NOT NULL, `components` TEXT NOT NULL, `itemComponents` TEXT NOT NULL, `school` TEXT NOT NULL, `desc` TEXT NOT NULL, `range` TEXT NOT NULL, `area` TEXT NOT NULL, `castingTime` TEXT NOT NULL, `duration` TEXT NOT NULL, `classes` TEXT NOT NULL, `damage` TEXT NOT NULL, `isRitual` INTEGER NOT NULL, `isHomebrew` INTEGER NOT NULL, `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)",
         "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
           {
             "fieldPath": "name",
             "columnName": "name",
@@ -1005,6 +1049,12 @@
             "columnName": "isHomebrew",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -1012,7 +1062,9 @@
           "columnNames": [
             "id"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "RaceFeatureCrossRef",
@@ -1038,6 +1090,7 @@
             "raceId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "features",
@@ -1087,6 +1140,7 @@
             "id"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "races",
@@ -1136,6 +1190,7 @@
             "featureId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "FeatureChoiceEntity",
@@ -1185,6 +1240,7 @@
             "featureId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subraces",
@@ -1234,6 +1290,7 @@
             "raceId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subraces",
@@ -1283,6 +1340,7 @@
             "featChoiceId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subraces",
@@ -1332,6 +1390,7 @@
             "featId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "featChoices",
@@ -1381,6 +1440,7 @@
             "featureId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "backgrounds",
@@ -1430,6 +1490,7 @@
             "classId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -1479,6 +1540,7 @@
             "choiceId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "features",
@@ -1528,6 +1590,7 @@
             "id"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "features",
@@ -1584,6 +1647,7 @@
             "classId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subclasses",
@@ -1644,6 +1708,7 @@
             "backgroundId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -1693,6 +1758,7 @@
             "characterId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subraces",
@@ -1749,6 +1815,7 @@
             "featId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -1809,6 +1876,7 @@
             "featureId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "spells",
@@ -1858,6 +1926,7 @@
             "spellId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "backgrounds",
@@ -1907,6 +1976,7 @@
             "spellId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subclasses",
@@ -1956,6 +2026,7 @@
             "spellId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "classes",
@@ -2006,7 +2077,8 @@
           {
             "fieldPath": "isPrepared",
             "columnName": "isPrepared",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -2017,6 +2089,7 @@
             "spellId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -2078,7 +2151,8 @@
           {
             "fieldPath": "isPrepared",
             "columnName": "isPrepared",
-            "affinity": "INTEGER"
+            "affinity": "INTEGER",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -2089,6 +2163,7 @@
             "characterId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subclasses",
@@ -2149,6 +2224,7 @@
             "subclassId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "classes",
@@ -2198,6 +2274,7 @@
             "featureId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subclasses",
@@ -2225,14 +2302,8 @@
       },
       {
         "tableName": "RaceChoiceEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`abcchosenByString` TEXT NOT NULL, `raceId` INTEGER NOT NULL, `characterId` INTEGER NOT NULL, `proficiencyChoice` TEXT NOT NULL, `languageChoice` TEXT NOT NULL, `abilityBonusOverrides` TEXT, PRIMARY KEY(`raceId`, `characterId`), FOREIGN KEY(`raceId`) REFERENCES `races`(`raceId`) ON UPDATE CASCADE ON DELETE CASCADE , FOREIGN KEY(`characterId`) REFERENCES `characters`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`raceId` INTEGER NOT NULL, `characterId` INTEGER NOT NULL, `abcchosenByString` TEXT NOT NULL, `proficiencyChoice` TEXT NOT NULL, `languageChoice` TEXT NOT NULL, `abilityBonusOverrides` TEXT, PRIMARY KEY(`raceId`, `characterId`), FOREIGN KEY(`raceId`) REFERENCES `races`(`raceId`) ON UPDATE CASCADE ON DELETE CASCADE , FOREIGN KEY(`characterId`) REFERENCES `characters`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
-          {
-            "fieldPath": "abilityBonusChoice",
-            "columnName": "abcchosenByString",
-            "affinity": "TEXT",
-            "notNull": true
-          },
           {
             "fieldPath": "raceId",
             "columnName": "raceId",
@@ -2243,6 +2314,12 @@
             "fieldPath": "characterId",
             "columnName": "characterId",
             "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "abilityBonusChoice",
+            "columnName": "abcchosenByString",
+            "affinity": "TEXT",
             "notNull": true
           },
           {
@@ -2260,7 +2337,8 @@
           {
             "fieldPath": "abilityBonusOverrides",
             "columnName": "abilityBonusOverrides",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -2270,6 +2348,7 @@
             "characterId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "races",
@@ -2326,6 +2405,7 @@
             "choiceId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "features",
@@ -2364,14 +2444,8 @@
       },
       {
         "tableName": "SubraceChoiceEntity",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`abcchosenByString` TEXT NOT NULL, `subraceId` INTEGER NOT NULL, `characterId` INTEGER NOT NULL, `languageChoice` TEXT NOT NULL, `abilityBonusOverrides` TEXT, PRIMARY KEY(`subraceId`, `characterId`), FOREIGN KEY(`subraceId`) REFERENCES `subraces`(`id`) ON UPDATE CASCADE ON DELETE CASCADE , FOREIGN KEY(`characterId`) REFERENCES `characters`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`subraceId` INTEGER NOT NULL, `characterId` INTEGER NOT NULL, `languageChoice` TEXT NOT NULL, `abcchosenByString` TEXT NOT NULL, `abilityBonusOverrides` TEXT, PRIMARY KEY(`subraceId`, `characterId`), FOREIGN KEY(`subraceId`) REFERENCES `subraces`(`id`) ON UPDATE CASCADE ON DELETE CASCADE , FOREIGN KEY(`characterId`) REFERENCES `characters`(`id`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
-          {
-            "fieldPath": "abilityBonusChoice",
-            "columnName": "abcchosenByString",
-            "affinity": "TEXT",
-            "notNull": true
-          },
           {
             "fieldPath": "subraceId",
             "columnName": "subraceId",
@@ -2391,9 +2465,16 @@
             "notNull": true
           },
           {
+            "fieldPath": "abilityBonusChoice",
+            "columnName": "abcchosenByString",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
             "fieldPath": "abilityBonusOverrides",
             "columnName": "abilityBonusOverrides",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -2403,6 +2484,7 @@
             "characterId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "subraces",
@@ -2458,6 +2540,7 @@
             "backgroundId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -2505,7 +2588,9 @@
           "columnNames": [
             "index"
           ]
-        }
+        },
+        "indices": [],
+        "foreignKeys": []
       },
       {
         "tableName": "FeatureChoiceIndexCrossRef",
@@ -2526,17 +2611,20 @@
           {
             "fieldPath": "levels",
             "columnName": "levels",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "classes",
             "columnName": "classes",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           },
           {
             "fieldPath": "schools",
             "columnName": "schools",
-            "affinity": "TEXT"
+            "affinity": "TEXT",
+            "notNull": false
           }
         ],
         "primaryKey": {
@@ -2546,6 +2634,7 @@
             "index"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "FeatureChoiceEntity",
@@ -2590,6 +2679,7 @@
             "featureId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -2639,6 +2729,7 @@
             "featId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "features",
@@ -2694,6 +2785,7 @@
             "classId"
           ]
         },
+        "indices": [],
         "foreignKeys": [
           {
             "table": "characters",
@@ -2720,9 +2812,10 @@
         ]
       }
     ],
+    "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'bb56ca42a9f768580892aae2c2bbdec0')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ce57f9a31119b4ebd25f9bc1e9bc9a83')"
     ]
   }
 }

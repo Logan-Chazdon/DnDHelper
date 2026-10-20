@@ -31,6 +31,8 @@ playServicesAuthVersion = "22.0.0"
 roomExternalAntlr = "2.7.1"
 foundationJvmstubs = "1.12.1"
 foundationAndroidVersion = "1.12.1"
+roomTesting = "2.8.5"
+junitKtx = "1.3.0"
 
 
 
@@ -71,6 +73,8 @@ gms-play-services-auth = { group = "com.google.android.gms", name = "play-servic
 androidx-room-external-antlr = { group = "androidx.room", name = "room-external-antlr", version.ref = "roomExternalAntlr" }
 androidx-foundation-jvmstubs = { group = "androidx.compose.foundation", name = "foundation-jvmstubs", version.ref = "foundationJvmstubs" }
 foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundationAndroidVersion" }
+androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "roomTesting" }
+androidx-junit-ktx = { group = "androidx.test.ext", name = "junit-ktx", version.ref = "junitKtx" }
 
 
 [plugins]

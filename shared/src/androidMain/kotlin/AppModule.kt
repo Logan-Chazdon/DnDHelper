@@ -101,10 +101,10 @@ class AppModule {
 
         single<RoomDataBase> {
             Room.databaseBuilder(
-                get(),
-                RoomDataBase::class.java,
-                "database"
-            ).addMigrations(MIGRATION_56_57, MIGRATION_57_58).fallbackToDestructiveMigration().build()
+                        get(),
+                        RoomDataBase::class.java,
+                        "database"
+                    ).addMigrations(MIGRATION_56_57, MIGRATION_57_58).fallbackToDestructiveMigration(false).build()
         }
 
 

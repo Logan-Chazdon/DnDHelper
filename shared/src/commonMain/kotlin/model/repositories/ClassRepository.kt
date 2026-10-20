@@ -198,7 +198,7 @@ class ClassRepository {
     companion object {
         val getMulticlassSpellSlots = fun(levels: Int): MutableList<Resource> {
             val result = mutableListOf<Resource>()
-            multiclassSpellSlots[levels - 1].forEachIndexed { index, i ->
+            multiclassSpellSlots[(levels - 1).coerceIn(0, 19)].forEachIndexed { index, i ->
                 result.add(
                     Resource(allSpellLevels[index].second, i, i.toString(), i.toString())
                 )

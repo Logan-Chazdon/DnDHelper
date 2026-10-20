@@ -465,7 +465,7 @@ class CharacterRepository {
                     listsToCheck.addAll(it)
                 }
                 val maxSpellLevel = allSpellLevels.first {
-                    spellCasting.spellSlotsByLevel?.get(level)?.last()?.name == it.second
+                    spellCasting.spellSlotsByLevel?.get(level - 1)?.last()?.name == it.second
                 }.first
 
                 listsToCheck.forEach {

@@ -658,9 +658,17 @@ open class Character (
     val maxHitDice: String
     get() {
         var result = ""
+        val hitDice = mutableMapOf<Int, Int>()
         classes.forEach { entry: Map.Entry<String, Class> ->
-            result += "${entry.value.level}d${entry.value.hitDie}"
+            hitDice[entry.value.hitDie] = hitDice.getOrElse(entry.value.hitDie) { 0 } +
+            entry.value.level
         }
+
+        hitDice.entries.sortedBy { it.key }.forEachIndexed { index, entry ->
+            result += "${entry.value}d${entry.key}"
+            if (index != hitDice.size - 1) result += " + "
+        }
+
         return result
     }
 }

@@ -25,6 +25,7 @@ class SharedModule {
         viewModel { HomebrewRaceViewModel(get(), get(), get()) }
         viewModel { HomebrewSpellViewModel(get(), get(), get(), get()) }
         viewModel { HomebrewViewModel(get(), get(), get(), get(), get()) }
+        viewModel { HomebrewFeatureViewModel(get(), get(), get(), get()) }
         viewModel { SubclassViewModel(get(), get(), get()) }
         viewModel { SubraceViewModel(get(), get(), get()) }
 

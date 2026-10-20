@@ -200,7 +200,7 @@ class NewCharacterConfirmClassViewModel constructor(
 
                     if (!takeGold.value) {
                         value.equipmentChoices.forEach {
-                            it.chosen = dropDownStates[it.name]?.getSelected(it.from) as List<List<ItemInterface>>
+                            it.chosen = dropDownStates[it.name]?.getSelected(it.from)
                         }
 
                         //Store equipment choices

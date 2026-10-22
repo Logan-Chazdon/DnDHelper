@@ -6,7 +6,6 @@ import io.ktor.client.statement.*
 import io.ktor.http.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.put
 import model.Class
 import model.ClassEntity
@@ -34,7 +33,7 @@ class ClassService(client: HttpClient) : Service(client = client) {
         ClassSpells("$PATH/classSpells"),
         GetFilledLevelPath("$PATH/getFilledLevelPath"),
         GetNamesAndIds("$PATH/getNamesAndIds"),
-        GetSubclassNamesAndIds("$PATH/getSubclassNamesAndIds"),
+        GetSubclassClasses("$PATH/getSubclassClasses"),
     }
 
     fun getAllClasses() : Flow<List<Class>> {
@@ -176,19 +175,7 @@ class ClassService(client: HttpClient) : Service(client = client) {
     }
 
     fun getSubclassClasses(id: Int): Flow<List<NameAndIdPojo>> {
-        return flow {
-            val response = client.get {
-                url {
-                    protocol= URLProtocol.HTTPS
-                    host = apiUrl
-                    port = targetPort
-                    path(Paths.GetSubclassNamesAndIds.path)
-                    parameters.append("classId", id.toString())
-                }
-            }.call.response.bodyAsText()
-            val list = format.decodeFromString<List<NameAndIdPojo>>(response)
-            emit(list)
-        }
+        return getWebsocketFlow(id, Paths.GetSubclassClasses.path)
     }
 }
 

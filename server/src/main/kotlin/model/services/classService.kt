@@ -1,5 +1,6 @@
 package gmail.loganchazdon.dndhelper.model.services
 
+import app.cash.sqldelight.coroutines.asFlow
 import gmail.loganchazdon.database.Classes
 import gmail.loganchazdon.database.Database
 import gmail.loganchazdon.dndhelper.model.database.*
@@ -9,6 +10,8 @@ import io.ktor.http.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
+import io.ktor.server.websocket.*
+import io.ktor.websocket.*
 import org.json.JSONObject
 
 fun Routing.classService(db: Database, httpClient: HttpClient) {
@@ -96,16 +99,23 @@ fun Routing.classService(db: Database, httpClient: HttpClient) {
         }
     }
 
-    get("class/getSubclassNamesAndIds") {
-        withUserInfo { userInfo ->
-            call.respondText(
-                gson.toJson(
-                    db.classesQueries.selectNameAndIdBySubclass(
-                        userInfo.id,
-                        call.parameters["classId"]!!.toLong()
-                    ).executeAsList()
-                )
-            )
+    webSocket("class/getSubclassClasses") {
+        getSession(call)?.let { session ->
+            val userInfo = getUserInfo(httpClient, session, call)
+
+            for (frame in incoming) {
+                frame as Frame.Text
+                val id = frame.readText().toLong()
+
+                db.classesQueries.selectNameAndIdBySubclass(
+                    userInfo.id,
+                    id
+                ).asFlow().collect {
+                    send(
+                        gson.toJson(it.executeAsList())
+                    )
+                }
+            }
         }
     }
 

@@ -5,9 +5,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.launch
 import model.Feature
 import model.Subclass
 import model.SubclassEntity
@@ -82,7 +81,7 @@ class SubclassViewModel constructor(
     var id: Int = -1
 
     init {
-        viewModelScope.async(Dispatchers.IO) {
+        viewModelScope.launch(Dispatchers.IO) {
             savedStateHandle.get<String>("id")!!.toInt().let {
                 id = if (it == -1) {
                     classRepository.createDefaultSubclass()
@@ -91,20 +90,23 @@ class SubclassViewModel constructor(
                 }
             }
 
-            classRepository.getSubclass(id).firstOrNull {
-                name.value = it.name
-                subclass.value = it
-                true
+            viewModelScope.launch {
+                classRepository.getSubclass(id).collect {
+                    name.value = it.name
+                    subclass.value = it
+                }
             }
 
-            classRepository.getSubclassLiveFeaturesById(id).firstOrNull {
-                features.value = it
-                true
+            viewModelScope.launch {
+                classRepository.getSubclassLiveFeaturesById(id).collect {
+                    features.value = it
+                }
             }
 
-            classRepository.getSubclassClasses(id).firstOrNull {
-                classes.value = it
-                true
+            viewModelScope.launch {
+                classRepository.getSubclassClasses(id).collect {
+                    classes.value = it
+                }
             }
         }
     }

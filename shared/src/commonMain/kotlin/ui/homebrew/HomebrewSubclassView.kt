@@ -5,10 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -102,7 +99,7 @@ fun HomebrewSubclassView(
                 }
 
                 item {
-                    val expanded = mutableStateOf(false)
+                    val expanded = remember { mutableStateOf(false) }
                     GenericSelectionView(
                         chosen = viewModel.classes.collectAsState(emptyList()).value.map { it.name },
                         onDelete = {
@@ -113,6 +110,7 @@ fun HomebrewSubclassView(
                         onExpanded = { expanded.value = !expanded.value }
                     )
 
+                    val classes = viewModel.classes.collectAsState()
                     GenericSelectionPopupView(
                         items = viewModel.allClasses.collectAsState(emptyList()).value,
                         onItemClick = {
@@ -124,7 +122,7 @@ fun HomebrewSubclassView(
                         isExpanded = expanded,
                         getName = { it.name },
                         isSelected = {
-                            viewModel.classes.value?.firstOrNull { item -> item.id == it.id } != null
+                            classes.value.firstOrNull { item -> item.id == it.id } != null
                         }
                     )
                 }

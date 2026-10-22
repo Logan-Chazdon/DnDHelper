@@ -138,6 +138,9 @@ fun HomebrewFeatureView(
         },
         isSelected = {
             spells.value.contains(it)
+        },
+        checkFilter = { string, spell ->
+            spell.name.contains(string, true) || spell.desc.contains(string, true)
         }
     )
 
@@ -154,6 +157,9 @@ fun HomebrewFeatureView(
         },
         isSelected = {
             viewModel.infusion.value == it
+        },
+        checkFilter = { string, infusion ->
+            infusion.name.contains(string, true) || infusion.desc.contains(string, true)
         }
     )
 
@@ -174,6 +180,9 @@ fun HomebrewFeatureView(
         },
         isSelected = {
             viewModel.languages.contains(it)
+        },
+        checkFilter = { string, language ->
+            language.name?.contains(string, true) == true
         }
     )
 
@@ -726,6 +735,9 @@ private fun ProficiencySelectionView(
         },
         isSelected = { s ->
             chosenList.indexOfFirst { prof -> prof.name == s } != -1
+        },
+        checkFilter = { item, string ->
+            item.contains(string, true)
         }
     )
 }

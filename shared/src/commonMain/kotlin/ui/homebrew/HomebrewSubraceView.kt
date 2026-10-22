@@ -139,6 +139,9 @@ fun HomebrewSubraceView(
                         getName = { it.name },
                         isSelected = {
                             connectedRaces.value.lastOrNull { item -> item.id == it.id } != null
+                        },
+                        checkFilter = { string, pojo ->
+                            pojo.name.contains(string)
                         }
                     )
                 }

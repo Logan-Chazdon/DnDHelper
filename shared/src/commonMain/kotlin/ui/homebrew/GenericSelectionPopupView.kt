@@ -1,6 +1,5 @@
 package ui.homebrew
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,14 +12,12 @@ import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.*
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
-@OptIn(ExperimentalComposeUiApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun <T> GenericSelectionPopupView(
     items: List<T>,
@@ -28,7 +25,8 @@ fun <T> GenericSelectionPopupView(
     detailsView: @Composable ((T) -> Unit)?,
     isExpanded: MutableState<Boolean>,
     getName: (T) -> String,
-    isSelected: (T) -> Boolean
+    isSelected: (T) -> Boolean,
+    checkFilter: (String, T) -> Boolean
 ) {
     if (isExpanded.value) {
         Dialog(
@@ -69,7 +67,7 @@ fun <T> GenericSelectionPopupView(
                         items(items.let {
                             if (search.isNotBlank()) {
                                 it.filter { item ->
-                                    item.toString().contains(search, true)
+                                    checkFilter(search, item)
                                 }
                             } else {
                                 it

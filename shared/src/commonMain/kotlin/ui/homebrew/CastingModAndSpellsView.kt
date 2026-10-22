@@ -87,6 +87,9 @@ fun CastingModAndSpellsView(
         },
         isSelected = {
             spells.contains(it)
+        },
+        checkFilter = { string, spell ->
+            spell.name.contains(string, true) || spell.desc.contains(string, true)
         }
     )
 }

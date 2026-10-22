@@ -123,6 +123,9 @@ fun HomebrewSubclassView(
                         getName = { it.name },
                         isSelected = {
                             classes.value.firstOrNull { item -> item.id == it.id } != null
+                        },
+                        checkFilter = { string, pojo ->
+                            pojo.name.contains(string, true)
                         }
                     )
                 }

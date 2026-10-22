@@ -244,6 +244,9 @@ fun HomebrewSpellView(
                     getName = { it.name },
                     isSelected = {
                         allClasses.value.firstOrNull { item -> item.id == it.id } != null
+                    },
+                    checkFilter = { string, pojo ->
+                        pojo.name.contains(string, true)
                     }
                 )
             }

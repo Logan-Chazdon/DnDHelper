@@ -8,7 +8,6 @@ import io.ktor.http.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.put
 import model.Background
 import model.BackgroundEntity
@@ -60,6 +59,7 @@ class BackgroundService(client: HttpClient) : Service(client = client) {
                 host = apiUrl
                 port = targetPort
                 path(Paths.InsertBackground.path)
+                protocol= URLProtocol.HTTPS
             }
             contentType(ContentType.Application.Json)
             setBody(format.encodeToString(backgroundEntity))

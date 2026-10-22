@@ -8,11 +8,11 @@ import io.ktor.http.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.put
 import model.Feature
 import model.Subrace
 import model.SubraceEntity
+import model.pojos.NameAndIdPojo
 
 class SubraceService(client: HttpClient) : Service(client = client) {
     enum class Paths(val path: String) {
@@ -25,6 +25,7 @@ class SubraceService(client: HttpClient) : Service(client = client) {
         DeleteSubrace("$PATH/deleteSubrace"),
         LiveFilledSubraces("$PATH/liveFilledSubraces"),
         LiveSubraceFeatures("$PATH/liveSubraceFeatures"),
+        SubraceRaces("$PATH/suraceRaces"),
     }
 
     companion object {
@@ -130,5 +131,9 @@ class SubraceService(client: HttpClient) : Service(client = client) {
         deleteFrom(Paths.DeleteSubrace.path) {
             append("id", id.toString())
         }
+    }
+
+    fun getSubraceRaces(id: Int) : Flow<List<NameAndIdPojo>> {
+        return getWebsocketFlow(id, Paths.SubraceRaces.path)
     }
 }

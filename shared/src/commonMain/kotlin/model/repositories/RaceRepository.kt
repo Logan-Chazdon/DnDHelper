@@ -184,6 +184,10 @@ class RaceRepository {
         subraceDao.deleteSubrace(id)
     }
 
+    fun getSubraceRaces(id: Int) : Flow<List<NameAndIdPojo>> {
+        return subraceDao.getSubraceRaces(id)
+    }
+
     companion object {
         val sizeClasses = listOf(
             "Tiny",

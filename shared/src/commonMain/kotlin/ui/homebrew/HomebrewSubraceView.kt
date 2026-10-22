@@ -20,7 +20,7 @@ fun HomebrewSubraceView(
     viewModel: SubraceViewModel,
     navController: NavController
 ) {
-    val scope = rememberCoroutineScope()
+    val scope = rememberCoroutineScope { Dispatchers.IO  }
     val features = viewModel.features.collectAsState(emptyList())
 
     AutoSave(
@@ -126,6 +126,7 @@ fun HomebrewSubraceView(
                         onExpanded = { expanded.value = !expanded.value }
                     )
                     val allRaces =viewModel.allRaces.collectAsState(emptyList())
+                    val connectedRaces =viewModel.races.collectAsState(emptyList())
                     GenericSelectionPopupView(
                         items = allRaces.value,
                         onItemClick = {
@@ -137,7 +138,7 @@ fun HomebrewSubraceView(
                         isExpanded = expanded,
                         getName = { it.name },
                         isSelected = {
-                            allRaces.value.firstOrNull { item -> item.id == it.id } != null
+                            connectedRaces.value.lastOrNull { item -> item.id == it.id } != null
                         }
                     )
                 }

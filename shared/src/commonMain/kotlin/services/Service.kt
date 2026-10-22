@@ -1,9 +1,13 @@
 package services
 
 import io.ktor.client.*
+import io.ktor.client.plugins.websocket.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
+import io.ktor.websocket.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.buildJsonObject
@@ -24,6 +28,18 @@ abstract class Service(
         return format.decodeFromString<T>(getFrom(path, params).bodyAsText())
     }
 
+    protected inline fun <reified T> getWebsocketFlow(id: Int, path: String) : Flow<T> {
+        return flow {
+            client.wss(method = HttpMethod.Get, host = apiUrl, port = targetPort, path = path) {
+                while (true) {
+                    send(id.toString())
+                    val othersMessage = incoming.receive() as? Frame.Text
+                    val list = format.decodeFromString<T>(othersMessage!!.readText())
+                    emit(list)
+                }
+            }
+        }
+    }
 
     protected suspend fun postTo(path: String, json:  JsonObjectBuilder.() -> Unit) {
         client.post {

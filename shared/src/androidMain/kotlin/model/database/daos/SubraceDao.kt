@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.launch
 import model.*
+import model.pojos.NameAndIdPojo
 
 @Dao
 actual abstract class SubraceDao : FilledFeatureDao() {
@@ -174,4 +175,7 @@ WHERE subraceId IS :id"""
 
     @Query("SELECT * FROM subraces WHERE isHomebrew")
     abstract fun subraceTable(): List<SubraceEntity>
+
+    @Query("SELECT races.raceName AS name, races.raceId AS id FROM races JOIN RaceSubraceCrossRef ON RaceSubraceCrossRef.raceId IS races.raceId WHERE subraceId IS :id")
+    actual abstract fun getSubraceRaces(id: Int): Flow<List<NameAndIdPojo>>
 }

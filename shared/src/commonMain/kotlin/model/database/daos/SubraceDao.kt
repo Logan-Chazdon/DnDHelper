@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import model.Feature
 import model.Subrace
 import model.SubraceEntity
+import model.pojos.NameAndIdPojo
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")
 expect abstract class SubraceDao {
@@ -16,4 +17,7 @@ expect abstract class SubraceDao {
     abstract fun getHomebrewSubraces(): Flow<List<SubraceEntity>>
     abstract fun getSubraceLiveFeaturesById(id: Int): Flow<List<Feature>>
     abstract suspend fun deleteSubrace(id: Int)
+    /**@param id The id of the subrace
+     * @return all races that have a connection to a given subrace. */
+    abstract fun getSubraceRaces(id: Int): Flow<List<NameAndIdPojo>>
 }

@@ -4,7 +4,9 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.last
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
 import model.AbilityBonus
 import model.AbilityBonusChoice
 import model.SubraceEntity
@@ -53,12 +55,12 @@ class SubraceViewModel constructor(
     suspend fun removeRace(i: Int) {
         raceRepository.removeRaceSubraceCrossRef(
             subraceId = id,
-            raceId = races.last()[i].id
+            raceId = races.value[i].id
         )
     }
 
     suspend fun toggleRace(it: NameAndIdPojo) {
-        if (races.last().firstOrNull { item -> item.id == it.id } != null) {
+        if (races.value.firstOrNull { item -> item.id == it.id } != null) {
             raceRepository.removeRaceSubraceCrossRef(raceId = it.id, id)
         } else {
             raceRepository.insertRaceSubraceCrossRef(
@@ -68,7 +70,7 @@ class SubraceViewModel constructor(
         }
     }
 
-    val allRaces= raceRepository.getAllRaceIdsAndNames()
+    val allRaces = raceRepository.getAllRaceIdsAndNames()
     val abilityBonuses = mutableStateListOf<AbilityBonus>()
     val abilityBonusChoice = mutableStateOf<AbilityBonusChoice?>(null)
     val speed = mutableStateOf("")
@@ -77,6 +79,12 @@ class SubraceViewModel constructor(
     val id = savedStateHandle.get<String>("id")?.toInt()!!
     val subrace = raceRepository.getSubrace(id)
     val sizeClassOptions = RaceRepository.sizeClasses
-    val races = raceRepository.getRaceSubraces(id)
     val features = raceRepository.getSubraceLiveFeaturesById(id)
+
+    /**Hot flow of races that correspond to the subrace */
+    val races = raceRepository.getSubraceRaces(id).stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = emptyList()
+    )
 }

@@ -33,7 +33,7 @@ fun Routing.subraceService(db: Database, httpClient: HttpClient) {
         withUserInfo { userInfo ->
             val response = call.receiveText()
             val subraces = gson.fromJson(response, Subraces::class.java)
-            val newId = if(subraces.id <= 0) {
+            val newId = if (subraces.id <= 0) {
                 (db.subracesQueries.selectHighestIdForOwner(userInfo.id).executeAsOne().max ?: 0).orMinimum() + 1
             } else {
                 subraces.id
@@ -180,7 +180,7 @@ fun Routing.subraceService(db: Database, httpClient: HttpClient) {
                         jsonObject.put("name", choice.name)
                         jsonObject.put("choose", choice.choose)
                         jsonObject.put("from", JSONArray(gsonInstance.toJson(from)))
-                        jsonObject.put("id", choice.id  )
+                        jsonObject.put("id", choice.id)
                         filledFeatChoices.put(jsonObject)
                     }
 
@@ -191,6 +191,26 @@ fun Routing.subraceService(db: Database, httpClient: HttpClient) {
                 send(list.toString())
             }
 
+        }
+    }
+
+    webSocket("subrace/suraceRaces") {
+        getSession(call)?.let { session ->
+            val userInfo = getUserInfo(httpClient, session, call)
+
+            for (frame in incoming) {
+                frame as Frame.Text
+                val id = frame.readText().toLong()
+
+                db.racesQueries.selectRacesBySubrace(
+                    owner = userInfo.id,
+                    subraceId = id
+                ).asFlow().collect {
+                    send(
+                        gson.toJson(it.executeAsList())
+                    )
+                }
+            }
         }
     }
 }

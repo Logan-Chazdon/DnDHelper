@@ -62,3 +62,10 @@ WHERE raceId = :raceId AND (features.owner IS NULL OR features.owner IS :owner);
 selectHighestIdForOwner:
 SELECT max(raceId) FROM races
 WHERE owner IS :owner;
+
+selectRacesBySubrace:
+SELECT races.raceName AS name, races.raceId AS id FROM races
+JOIN RaceSubraceCrossRef ON RaceSubraceCrossRef.raceId IS races.raceId
+AND (RaceSubraceCrossRef.owner IS NULL OR RaceSubraceCrossRef.owner IS :owner)
+WHERE subraceId IS :subraceId
+AND (races.owner IS NULL OR races.owner IS :owner);

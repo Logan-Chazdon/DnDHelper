@@ -146,7 +146,9 @@ fun HomebrewRaceView(
                             scope.launch {
                                 id = viewModel.createDefaultSubrace()
                             }.invokeOnCompletion {
-                                navController?.navigate("homebrewView/homebrewSubraceView/$id")
+                                scope.launch(Dispatchers.Main) {
+                                    navController?.navigate("homebrewView/homebrewSubraceView/$id")
+                                }
                             }
                         }
                     )

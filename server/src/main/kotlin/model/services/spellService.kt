@@ -74,7 +74,7 @@ fun Routing.spellService(db: Database, httpClient: HttpClient) {
         getSession(call)?.let { session ->
             val userInfo = getUserInfo(httpClient, session, call)
             db.spellsQueries.selectAllFor(userInfo.id).asFlow().collect { x ->
-                send(gson.toJson(x.executeAsList()).clean())
+                send(gson.toJson(x.executeAsList()))
             }
         }
     }

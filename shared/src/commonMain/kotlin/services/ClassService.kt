@@ -121,23 +121,7 @@ class ClassService(client: HttpClient) : Service(client = client) {
     }
 
     fun getHomebrewClasses(): Flow<List<ClassEntity>> {
-        return flow {
-            val response = client.get {
-                url {
-                    protocol= URLProtocol.HTTPS
-                    host = apiUrl
-                    port = targetPort
-                    path(Paths.HomebrewClasses.path)
-                }
-            }.call.response.bodyAsText()
-            val list = format.decodeFromString<List<ClassEntity>>(response).map {
-                Class(
-                    it,
-                    mutableListOf()
-                )
-            }
-            emit(list)
-        }
+        return getWebsocketFlow(path = Paths.HomebrewClasses.path)
     }
 
     suspend fun deleteClass(id: Int) {

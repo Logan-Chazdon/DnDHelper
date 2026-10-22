@@ -8,7 +8,6 @@ import io.ktor.http.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.put
 import model.FeatChoiceEntity
@@ -113,18 +112,7 @@ class RaceService (client: HttpClient) : Service(client = client) {
     }
 
     fun getHomebrewRaces(): Flow<List<Race>> {
-        return flow {
-            val response = client.get {
-                url {
-                    protocol= URLProtocol.HTTPS
-                    host = apiUrl
-                    port = targetPort
-                    path(Paths.HomebrewRaces.path)
-                }
-            }.call.response.bodyAsText()
-            val list = format.decodeFromString<List<Race>>(response)
-            emit(list)
-        }
+        return getWebsocketFlow(path = Paths.HomebrewRaces.path)
     }
 
     fun findUnfilledLiveRaceById(id: Int): Flow<Race> {

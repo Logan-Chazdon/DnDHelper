@@ -5,6 +5,7 @@ import gmail.loganchazdon.database.Classes
 import gmail.loganchazdon.database.Database
 import gmail.loganchazdon.dndhelper.model.database.*
 import gmail.loganchazdon.dndhelper.model.database.utils.fillOutFeatureList
+import gmail.loganchazdon.dndhelper.model.services.utils.sendCollectedDatabaseConnection
 import io.ktor.client.*
 import io.ktor.http.*
 import io.ktor.server.request.*
@@ -23,15 +24,13 @@ fun Routing.classService(db: Database, httpClient: HttpClient) {
         call.respondText(gson.toJson(query).clean())
     }
 
-    get("class/homebrewClasses") {
-        withUserInfo {
-            call.respondText(
-                gson.toJson(
-                    db.classesQueries.getHomebrewClasses(it.id).executeAsList()
-                ).clean()
-            )
-        }
+    webSocket("class/homebrewClasses") {
+        sendCollectedDatabaseConnection(
+            query = { db.classesQueries.getHomebrewClasses(it.id) },
+            executionStrategy = { executeAsList() },
+        )
     }
+
     get("class/getUnfilledClass/{id}") {
         withUserInfo { userInfo: UserInfo ->
             try {

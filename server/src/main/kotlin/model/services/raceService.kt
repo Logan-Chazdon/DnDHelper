@@ -5,6 +5,7 @@ import gmail.loganchazdon.database.Database
 import gmail.loganchazdon.database.Races
 import gmail.loganchazdon.dndhelper.model.database.*
 import gmail.loganchazdon.dndhelper.model.database.utils.fillOutFeatureList
+import gmail.loganchazdon.dndhelper.model.services.utils.sendCollectedDatabaseConnection
 import io.ktor.client.*
 import io.ktor.http.*
 import io.ktor.http.cio.internals.*
@@ -138,16 +139,12 @@ fun Routing.raceService(db: Database, httpClient: HttpClient) {
         }
     }
 
-    get("race/homebrewRaces") {
-        withUserInfo {
-            call.respondText(
-                gson.toJson(
-                    db.racesQueries.selectHomebrewRaces(
-                        it.id
-                    ).executeAsList()
-                )
-            )
-        }
+
+    webSocket("race/homebrewRaces") {
+        sendCollectedDatabaseConnection(
+            query = { db.racesQueries.selectHomebrewRaces(it.id)},
+            executionStrategy = { executeAsList() },
+        )
     }
 
 

@@ -28,11 +28,12 @@ abstract class Service(
         return format.decodeFromString<T>(getFrom(path, params).bodyAsText())
     }
 
-    protected inline fun <reified T> getWebsocketFlow(id: Int, path: String) : Flow<T> {
+    protected inline fun <reified T> getWebsocketFlow(id: Int? = null, path: String) : Flow<T> {
         return flow {
             client.wss(method = HttpMethod.Get, host = apiUrl, port = targetPort, path = path) {
                 while (true) {
-                    send(id.toString())
+                    // Send the id if it is not null
+                    id?.let { send(it.toString())}
                     val othersMessage = incoming.receive() as? Frame.Text
                     val list = format.decodeFromString<T>(othersMessage!!.readText())
                     emit(list)

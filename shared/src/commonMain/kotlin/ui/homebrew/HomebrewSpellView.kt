@@ -221,7 +221,7 @@ fun HomebrewSpellView(
             }
 
             item {
-                val expanded = mutableStateOf(false)
+                val expanded = remember { mutableStateOf(false) }
                 GenericSelectionView(
                     chosen = viewModel.classes.collectAsState(emptyList()).value.map { it.name },
                     onDelete = {
@@ -232,6 +232,7 @@ fun HomebrewSpellView(
                     onExpanded = { expanded.value = !expanded.value }
                 )
                 val allClasses = viewModel.allClasses.collectAsState(emptyList())
+                val classes = viewModel.classes.collectAsState(emptyList())
                 GenericSelectionPopupView(
                     items = allClasses.value,
                     onItemClick = {
@@ -243,7 +244,7 @@ fun HomebrewSpellView(
                     isExpanded = expanded,
                     getName = { it.name },
                     isSelected = {
-                        allClasses.value.firstOrNull { item -> item.id == it.id } != null
+                        classes.value.firstOrNull { item -> item.id == it.id } != null
                     },
                     checkFilter = { string, pojo ->
                         pojo.name.contains(string, true)

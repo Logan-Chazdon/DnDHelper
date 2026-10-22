@@ -5,8 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.lastOrNull
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import model.Feature
 import model.Item
@@ -43,7 +44,7 @@ class HomebrewSpellViewModel(
     val hasMaterial = mutableStateOf(false)
     val materials = mutableStateOf("")
     val castingTime = mutableStateOf("")
-    val classes = spellRepository.getSpellClasses(id)
+    val classes = spellRepository.getSpellClasses(id).stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
     suspend fun saveSpell() {
         val components = mutableListOf<String>()
         val itemComponents = mutableListOf<Item>()
@@ -89,13 +90,13 @@ class HomebrewSpellViewModel(
 
     suspend fun removeClass(index: Int) {
         spellRepository.removeClassSpellCrossRef(
-            classId = classes.lastOrNull()!![index].id,
+            classId = classes.value[index].id,
             spellId = id
         )
     }
 
     suspend fun toggleClass(it: NameAndIdPojo) {
-        if (classes.lastOrNull()?.firstOrNull { item -> item.id == it.id } != null) {
+        if (classes.value.firstOrNull { item -> item.id == it.id } != null) {
             spellRepository.removeClassSpellCrossRef(
                 classId = it.id,
                 spellId = id

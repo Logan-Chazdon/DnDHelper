@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS ClassSubclassCrossRef (
 );
 
 insert:
-INSERT INTO ClassSubclassCrossRef (classId, subclassId, owner) VALUES (?, ?, ?);
+INSERT OR REPLACE INTO ClassSubclassCrossRef (classId, subclassId, owner) VALUES (?, ?, ?);
 
 deleteBy:
 DELETE FROM ClassSubclassCrossRef WHERE classId = :classId AND subclassId = :subclassId AND owner = :owner;

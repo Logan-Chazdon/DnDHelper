@@ -58,9 +58,9 @@ SELECT * FROM classes
 WHERE id = :id AND (owner = :owner OR owner IS NULL);
 
 getFeatures:
-SELECT * FROM features
-JOIN ClassFeatureCrossRef ON ClassFeatureCrossRef.featureId IS features.featureId AND features.owner IS NULL OR features.owner IS :owner
-WHERE ClassFeatureCrossRef.id IS :classId AND features.grantedAtLevel <= :maxLevel;
+SELECT features.* FROM features
+JOIN ClassFeatureCrossRef ON ClassFeatureCrossRef.featureId IS features.featureId AND (ClassFeatureCrossRef.owner IS NULL OR ClassFeatureCrossRef.owner IS :owner)
+WHERE ClassFeatureCrossRef.id IS :classId AND features.grantedAtLevel <= :maxLevel AND (features.owner IS NULL OR features.owner IS :owner);
 
 getClassIdsByName:
 SELECT id FROM classes WHERE name IS :name AND (owner = :owner OR owner IS NULL);

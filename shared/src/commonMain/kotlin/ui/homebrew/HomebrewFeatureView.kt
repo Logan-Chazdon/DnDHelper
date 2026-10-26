@@ -39,9 +39,9 @@ import ui.platformSpecific.IO
 @Composable
 fun HomebrewFeatureView(
     viewModel: HomebrewFeatureViewModel,
-    navController: NavController? = null
+    navController: NavController
 ) {
-    val scope = rememberCoroutineScope{ Dispatchers.IO }
+    val scope = rememberCoroutineScope { Dispatchers.IO }
     val feature = viewModel.feature.collectAsState()
     LaunchedEffect(feature.value?.featureId) {
         viewModel.run {
@@ -192,17 +192,24 @@ fun HomebrewFeatureView(
             .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        //Feature name
         item {
-            Card {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
                 TextField(
                     value = viewModel.featureName.value,
                     onValueChange = {
                         viewModel.featureName.value = it
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.weight(4f),
                     textStyle = MaterialTheme.typography.h6,
                     label = { Text("Feature name") }
+                )
+
+                Spacer(Modifier.weight(0.5f))
+
+                DoneButton(
+                    onClick = {
+                        navController.navigateUp()
+                    },
                 )
             }
         }
@@ -449,9 +456,9 @@ fun HomebrewFeatureView(
 class FeatureChoiceIndexCrossRef(
     val choiceId: Int,
     val index: String,
-    var levels:  List<Int>? = null,
-    val classes:  List<String>? = null,
-    val schools:  List<String>? = null,
+    var levels: List<Int>? = null,
+    val classes: List<String>? = null,
+    val schools: List<String>? = null,
 )
 
 
@@ -460,7 +467,7 @@ class FeatureChoiceIndexCrossRef(
 private fun FeatureChoiceView(
     choice: FeatureChoiceEntity,
     onDelete: (Int) -> Unit,
-    onNavigate : (Int) -> Unit,
+    onNavigate: (Int) -> Unit,
     onNew: () -> Unit,
     onRemove: (Int) -> Unit,
     getOptions: suspend (Int) -> List<Feature>,
@@ -560,7 +567,7 @@ private fun FeatureChoiceView(
             }
         }
 
-        if(expanded.value) {
+        if (expanded.value) {
             Dialog(
                 onDismissRequest = { expanded.value = false },
                 properties = DialogProperties(
@@ -612,7 +619,7 @@ private fun FeatureChoiceView(
 }
 
 @Composable
-fun IndexView(ref: FeatureChoiceIndexCrossRef, onDelete : () -> Unit) {
+fun IndexView(ref: FeatureChoiceIndexCrossRef, onDelete: () -> Unit) {
     val focusManager = LocalFocusManager.current
     Column {
         Row(
@@ -633,7 +640,7 @@ fun IndexView(ref: FeatureChoiceIndexCrossRef, onDelete : () -> Unit) {
             }
         }
 
-        if(ref.index == "Spells") {
+        if (ref.index == "Spells") {
             val minSpellLevel = remember { mutableStateOf((ref.levels?.first() ?: 0).toString()) }
             val maxSpellLevel = remember { mutableStateOf((ref.levels?.last() ?: 0).toString()) }
 
@@ -643,17 +650,17 @@ fun IndexView(ref: FeatureChoiceIndexCrossRef, onDelete : () -> Unit) {
                 val reCalcSpellLevels = fun() {
                     val min = try {
                         minSpellLevel.value.toInt()
-                    } catch(_: NumberFormatException) {
+                    } catch (_: NumberFormatException) {
                         ref.levels?.first() ?: 0
                     }
                     val max = try {
                         maxSpellLevel.value.toInt()
-                    } catch(_: NumberFormatException) {
+                    } catch (_: NumberFormatException) {
                         ref.levels?.last() ?: 9
                     }
                     val temp = mutableListOf<Int>()
-                    for(index in min..max) {
-                       temp.add(index)
+                    for (index in min..max) {
+                        temp.add(index)
                     }
                     ref.levels = temp
                 }

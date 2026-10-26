@@ -20,7 +20,7 @@ fun HomebrewSubraceView(
     viewModel: SubraceViewModel,
     navController: NavController
 ) {
-    val scope = rememberCoroutineScope { Dispatchers.IO  }
+    val scope = rememberCoroutineScope { Dispatchers.IO }
     val features = viewModel.features.collectAsState(emptyList())
 
     AutoSave(
@@ -62,16 +62,26 @@ fun HomebrewSubraceView(
             ) {
                 //Name
                 item {
-                    OutlinedTextField(
-                        value = viewModel.name.value,
-                        onValueChange = { viewModel.name.value = it },
-                        placeholder = {
-                            Text(text = "Homebrew subrace name")
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.h5
-                    )
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+                        OutlinedTextField(
+                            value = viewModel.name.value,
+                            onValueChange = { viewModel.name.value = it },
+                            placeholder = {
+                                Text(text = "Homebrew subrace name")
+                            },
+                            modifier = Modifier.weight(4f),
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.h5
+                        )
+
+                        Spacer(Modifier.weight(0.5f))
+
+                        DoneButton(
+                            onClick = {
+                                navController.navigateUp()
+                            }
+                        )
+                    }
                 }
 
                 //Speed and size
@@ -111,7 +121,7 @@ fun HomebrewSubraceView(
                 }
 
                 item {
-                    Text(text = "Races", style=  MaterialTheme.typography.h5)
+                    Text(text = "Races", style = MaterialTheme.typography.h5)
                 }
 
                 item {
@@ -125,8 +135,8 @@ fun HomebrewSubraceView(
                         },
                         onExpanded = { expanded.value = !expanded.value }
                     )
-                    val allRaces =viewModel.allRaces.collectAsState(emptyList())
-                    val connectedRaces =viewModel.races.collectAsState(emptyList())
+                    val allRaces = viewModel.allRaces.collectAsState(emptyList())
+                    val connectedRaces = viewModel.races.collectAsState(emptyList())
                     GenericSelectionPopupView(
                         items = allRaces.value,
                         onItemClick = {

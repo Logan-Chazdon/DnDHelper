@@ -1,15 +1,13 @@
 package ui.homebrew
 
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -22,7 +20,7 @@ import ui.platformSpecific.IO
 
 @Composable
 fun HomebrewBackgroundView(
-    viewModel : HomebrewBackgroundViewModel,
+    viewModel: HomebrewBackgroundViewModel,
     navController: NavController
 ) {
     val background = viewModel.background.collectAsState(null)
@@ -84,15 +82,23 @@ fun HomebrewBackgroundView(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             item {
-                Card {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
                     OutlinedTextField(
                         value = viewModel.name.value,
                         onValueChange = {
                             viewModel.name.value = it
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.weight(4f),
                         textStyle = MaterialTheme.typography.h6,
-                        label = { Text("Background name") }
+                        label = { Text("Background name") },
+                    )
+
+                    Spacer(Modifier.weight(0.5f))
+
+                    DoneButton(
+                        onClick = {
+                            navController.navigateUp()
+                        },
                     )
                 }
             }
@@ -117,9 +123,9 @@ fun HomebrewBackgroundView(
 
             item {
                 GenericSelectionView(
-                    chosen = viewModel.equipment.map { it.name ?: ""} ,
+                    chosen = viewModel.equipment.map { it.name ?: "" },
                     onDelete = { viewModel.equipment.removeAt(it) },
-                    onExpanded =  { itemsExpanded = true }
+                    onExpanded = { itemsExpanded = true }
                 )
             }
         }

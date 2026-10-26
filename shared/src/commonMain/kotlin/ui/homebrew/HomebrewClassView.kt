@@ -67,18 +67,27 @@ fun HomebrewClassView(
                     .padding(top = 2.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                //Name
                 item {
-                    OutlinedTextField(
-                        value = viewModel.name.value,
-                        onValueChange = { viewModel.name.value = it },
-                        placeholder = {
-                            Text(text = "Homebrew class name")
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.h5
-                    )
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+                        OutlinedTextField(
+                            value = viewModel.name.value,
+                            onValueChange = { viewModel.name.value = it },
+                            placeholder = {
+                                Text(text = "Homebrew class name")
+                            },
+                            modifier = Modifier.weight(4f),
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.h5
+                        )
+
+                        Spacer(Modifier.weight(0.5f))
+
+                        DoneButton(
+                            onClick = {
+                                navController.navigateUp()
+                            },
+                        )
+                    }
                 }
 
                 //Hit die

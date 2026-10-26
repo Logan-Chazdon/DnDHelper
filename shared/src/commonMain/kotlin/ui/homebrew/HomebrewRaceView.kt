@@ -22,23 +22,21 @@ import ui.platformSpecific.IO
 
 @Composable
 fun HomebrewRaceView(
-    navController: NavController?,
+    navController: NavController,
     viewModel: HomebrewRaceViewModel
 ) {
     val scope = rememberCoroutineScope { Dispatchers.IO }
     val race = viewModel.race.collectAsState()
 
-    navController?.let {
-        AutoSave(
-            "homebrewRaceView",
-            { id ->
-                viewModel.saveRace()
-                id.value = viewModel.id
-            },
-            it,
-            true
-        )
-    }
+    AutoSave(
+        "homebrewRaceView",
+        { id ->
+            viewModel.saveRace()
+            id.value = viewModel.id
+        },
+        navController,
+        true
+    )
 
     Scaffold(
         floatingActionButton = {
@@ -69,16 +67,26 @@ fun HomebrewRaceView(
             ) {
                 //Name
                 item {
-                    OutlinedTextField(
-                        value = viewModel.name.value,
-                        onValueChange = { viewModel.name.value = it },
-                        placeholder = {
-                            Text(text = "Homebrew race name")
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.h5
-                    )
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+                        OutlinedTextField(
+                            value = viewModel.name.value,
+                            onValueChange = { viewModel.name.value = it },
+                            placeholder = {
+                                Text(text = "Homebrew race name")
+                            },
+                            modifier = Modifier.weight(4f),
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.h5
+                        )
+
+                        Spacer(Modifier.weight(0.5f))
+
+                        DoneButton(
+                            onClick = {
+                                navController.navigateUp()
+                            },
+                        )
+                    }
                 }
 
                 //Speed and size

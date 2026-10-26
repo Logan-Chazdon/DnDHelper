@@ -8,10 +8,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.launch
 import model.*
@@ -269,7 +267,10 @@ class HomebrewClassViewModel constructor(
     val hitDie = mutableStateOf("8")
     var subclasses: Flow<List<Subclass>>? = null
     val name = mutableStateOf("")
-    var clazz: MutableStateFlow<Class?> = MutableStateFlow(null)
+    var clazz: MutableStateFlow<ClassEntity?> = MutableStateFlow(null)
+    val features = MutableStateFlow<List<Feature>>(
+        value = emptyList()
+    )
     var id: Int = -1
     val subclassLevel = mutableStateOf("1")
     val pactMagicAbility = mutableStateOf("Charisma")
@@ -335,7 +336,7 @@ class HomebrewClassViewModel constructor(
 
 
     init {
-        viewModelScope.async(Dispatchers.IO) {
+        viewModelScope.launch(Dispatchers.IO) {
             savedStateHandle.get<String>("id")!!.toInt().let {
                 id = if (it == -1) {
                     classRepository.createDefaultClass()
@@ -344,93 +345,99 @@ class HomebrewClassViewModel constructor(
                 }
             }
 
-            val source = classRepository.getClass(id)
-            source.first { newClazz ->
-                clazz.value = newClazz
-
-                //Set all data in the viewModel to match the class.
-                name.value = newClazz.name
-
-                if (!newClazz.pactMagic?.pactSlots.isNullOrEmpty()) {
-                    pactMagicSlots.clear()
-                    newClazz.pactMagic!!.pactSlots.forEach { resource ->
-                        pactMagicSlots.add(
-                            Pair(
-                                allSpellLevels.first { it.second == resource.name }.first.toString(),
-                                resource.maxAmountType
-                            )
-                        )
-                    }
-                }
-
-                if (newClazz.spellCasting?.spellsKnown != null || newClazz.spellCasting?.cantripsKnown != null) {
-                    spellCastingSpellsAndCantripsKnown.clear()
-                    var previousSpell = ""
-                    var previousCantrip = ""
-
-                    for (level in 1..20) {
-                        val spells = newClazz.spellCasting?.spellsKnown?.get(level - 1).toString()
-                        val cantrips =
-                            newClazz.spellCasting?.cantripsKnown?.get(level - 1).toString()
-
-                        if (spells != previousSpell || cantrips != previousCantrip) {
-                            spellCastingSpellsAndCantripsKnown[level.toString()] =
-                                Pair(cantrips, spells)
-                            previousSpell = spells
-                            previousCantrip = cantrips
-                        }
-                    }
-                }
-
-                spellCastingIsHalfCaster.value = newClazz.spellCasting?.type == 0.5
-                spellCastingCastingModMulti.value =
-                    newClazz.spellCasting?.preparationModMultiplier.toString()
-                spellCastingLearnsSpells.value = newClazz.spellCasting?.prepareFrom == "known"
-                spellCastingPrepares.value = newClazz.spellCasting?.prepareFrom != null
-                newClazz.spellCasting?.spellSlotsByLevel?.let { slots ->
-                    if (slots.isNotEmpty()) {
-                        spellCastingSlots.clear()
-                        slots.forEach { resources: List<Resource> ->
-                            val tempArray = emptyArray<String>()
-                            resources.forEach {
-                                tempArray.plus(it.maxAmountType)
-                            }
-                            spellCastingSlots.add(tempArray)
-                        }
-                    }
-                }
-
-                if (newClazz.spellCasting?.known?.isNotEmpty() == true) {
-                    spellCastingSpells.clear()
-                    spellCastingSpells.addAll(newClazz.spellCasting?.known!!.map { it.first })
-                }
-
-                newClazz.pactMagic?.known?.let { known -> pactMagicSpells.addAll(known) }
-
-                newClazz.pactMagic?.castingAbility?.let { pactMagicAbility.value = it }
-                newClazz.spellCasting?.castingAbility?.let { spellCastingAbility.value = it }
-
-                subclassLevel.value = newClazz.subclassLevel.toString()
-                hitDie.value = newClazz.hitDie.toString()
-                goldDie.value = newClazz.startingGoldD4s.toString()
-                goldMultiplier.value = newClazz.startingGoldMultiplier.toString()
-                hasSpellCasting.value = newClazz.spellCasting != null
-                hasPactMagic.value = newClazz.pactMagic != null
-
-                if(hasPactMagic.value) {
-                    pactMagicCantripsKnown.clear()
-                    pactMagicCantripsKnown.addAll(newClazz.pactMagic?.cantripsKnown?.map { it.toString() }
-                        ?: emptyList())
-
-                    pactMagicSpellsKnown.clear()
-                    pactMagicSpellsKnown.addAll(newClazz.pactMagic?.spellsKnown?.map { it.toString() }
-                        ?: emptyList())
-                }
-
-                true //TODO check this
-            }
             subclasses = classRepository.getSubclassesByClassId(id)
 
+
+            viewModelScope.launch(Dispatchers.IO) {
+                val source = classRepository.getUnfilledClass(id)
+                source.collect { newClazz ->
+                    clazz.value = newClazz
+
+                    //Set all data in the viewModel to match the class.
+                    name.value = newClazz.name
+
+                    if (!newClazz.pactMagic?.pactSlots.isNullOrEmpty()) {
+                        pactMagicSlots.clear()
+                        newClazz.pactMagic!!.pactSlots.forEach { resource ->
+                            pactMagicSlots.add(
+                                Pair(
+                                    allSpellLevels.first { it.second == resource.name }.first.toString(),
+                                    resource.maxAmountType
+                                )
+                            )
+                        }
+                    }
+
+                    if (newClazz.spellCasting?.spellsKnown != null || newClazz.spellCasting?.cantripsKnown != null) {
+                        spellCastingSpellsAndCantripsKnown.clear()
+                        var previousSpell = ""
+                        var previousCantrip = ""
+
+                        for (level in 1..20) {
+                            val spells = newClazz.spellCasting?.spellsKnown?.get(level - 1).toString()
+                            val cantrips =
+                                newClazz.spellCasting?.cantripsKnown?.get(level - 1).toString()
+
+                            if (spells != previousSpell || cantrips != previousCantrip) {
+                                spellCastingSpellsAndCantripsKnown[level.toString()] =
+                                    Pair(cantrips, spells)
+                                previousSpell = spells
+                                previousCantrip = cantrips
+                            }
+                        }
+                    }
+
+                    spellCastingIsHalfCaster.value = newClazz.spellCasting?.type == 0.5
+                    spellCastingCastingModMulti.value =
+                        newClazz.spellCasting?.preparationModMultiplier.toString()
+                    spellCastingLearnsSpells.value = newClazz.spellCasting?.prepareFrom == "known"
+                    spellCastingPrepares.value = newClazz.spellCasting?.prepareFrom != null
+                    newClazz.spellCasting?.spellSlotsByLevel?.let { slots ->
+                        if (slots.isNotEmpty()) {
+                            spellCastingSlots.clear()
+                            slots.forEach { resources: List<Resource> ->
+                                val tempArray = emptyArray<String>()
+                                resources.forEach {
+                                    tempArray.plus(it.maxAmountType)
+                                }
+                                spellCastingSlots.add(tempArray)
+                            }
+                        }
+                    }
+
+                    if (newClazz.spellCasting?.known?.isNotEmpty() == true) {
+                        spellCastingSpells.clear()
+                        spellCastingSpells.addAll(newClazz.spellCasting?.known!!.map { it.first })
+                    }
+
+                    newClazz.pactMagic?.known?.let { known -> pactMagicSpells.addAll(known) }
+
+                    newClazz.pactMagic?.castingAbility?.let { pactMagicAbility.value = it }
+                    newClazz.spellCasting?.castingAbility?.let { spellCastingAbility.value = it }
+
+                    subclassLevel.value = newClazz.subclassLevel.toString()
+                    hitDie.value = newClazz.hitDie.toString()
+                    goldDie.value = newClazz.startingGoldD4s.toString()
+                    goldMultiplier.value = newClazz.startingGoldMultiplier.toString()
+                    hasSpellCasting.value = newClazz.spellCasting != null
+                    hasPactMagic.value = newClazz.pactMagic != null
+
+                    if (hasPactMagic.value) {
+                        pactMagicCantripsKnown.clear()
+                        pactMagicCantripsKnown.addAll(newClazz.pactMagic?.cantripsKnown?.map { it.toString() }
+                            ?: emptyList())
+
+                        pactMagicSpellsKnown.clear()
+                        pactMagicSpellsKnown.addAll(newClazz.pactMagic?.spellsKnown?.map { it.toString() }
+                            ?: emptyList())
+                    }
+                }
+            }
+
+            classRepository.getClassFeaturesNameAndId(id).collect {
+                features.value = it.map { Feature(name = it.name, featureId = it.id, description = "") }
+            }
         }
+
     }
 }

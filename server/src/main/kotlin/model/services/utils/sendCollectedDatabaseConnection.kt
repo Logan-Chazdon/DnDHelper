@@ -25,3 +25,27 @@ public suspend fun <T : Any, R : Any> DefaultWebSocketServerSession.sendCollecte
         }
     }
 }
+
+// Overloaded function for websockets that need to wait for an id.
+public suspend fun <T : Any, R : Any> DefaultWebSocketServerSession.sendCollectedDatabaseConnection(
+    query: (userInfo: UserInfo, id: Long) -> Query<T>,
+    executionStrategy: Query<T>.() -> R,
+    serializer: (R) -> String = { gsonInstance.toJson(it) },
+) {
+    getSession(call)?.let { userSession ->
+        val userInfo = getUserInfo(
+            httpClient = applicationHttpClient,
+            userSession = userSession,
+            call = call
+        )
+        for (frame in incoming) {
+            frame as Frame.Text
+            val id = frame.readText().toLong()
+
+            query(userInfo, id).asFlow().collect { query ->
+                val data = executionStrategy(query)
+                send(serializer(data))
+            }
+        }
+    }
+}

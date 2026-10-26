@@ -34,6 +34,7 @@ class ClassService(client: HttpClient) : Service(client = client) {
         GetFilledLevelPath("$PATH/getFilledLevelPath"),
         GetNamesAndIds("$PATH/getNamesAndIds"),
         GetSubclassClasses("$PATH/getSubclassClasses"),
+        GetClassFeatures("$PATH/getClassFeatures"),
     }
 
     fun getAllClasses() : Flow<List<Class>> {
@@ -160,6 +161,10 @@ class ClassService(client: HttpClient) : Service(client = client) {
 
     fun getSubclassClasses(id: Int): Flow<List<NameAndIdPojo>> {
         return getWebsocketFlow(id, Paths.GetSubclassClasses.path)
+    }
+
+    fun getClassFeatureNameAndIds(id: Int) : Flow<List<NameAndIdPojo>> {
+        return getWebsocketFlow(id, Paths.GetClassFeatures.path)
     }
 }
 

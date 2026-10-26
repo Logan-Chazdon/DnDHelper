@@ -68,6 +68,12 @@ SELECT id FROM classes WHERE name IS :name AND (owner = :owner OR owner IS NULL)
 getHomebrewClasses:
 SELECT * FROM classes WHERE owner = :owner;
 
+selectNameIdFromFeaturesByClass:
+SELECT features.name, features.featureId AS id FROM features
+JOIN ClassFeatureCrossRef ON ClassFeatureCrossRef.featureId IS features.featureId
+AND (features.owner = ClassFeatureCrossRef.owner OR features.owner IS NULL)
+WHERE ClassFeatureCrossRef.id IS :id AND (features.owner IS NULL OR features.owner IS :owner);
+
 selectLevelPath:
 SELECT features.* FROM features
 JOIN ClassFeatureCrossRef ON ClassFeatureCrossRef.featureId IS features.featureId

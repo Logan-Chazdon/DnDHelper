@@ -21,4 +21,5 @@ expect abstract class ClassDao {
     abstract fun getUnfilledClass(id: Int): Flow<ClassEntity>
     abstract fun allClassesNamesAndIds() : Flow<List<NameAndIdPojo>>
     abstract fun getSubclassClasses(id: Int): Flow<List<NameAndIdPojo>>
+    abstract fun getClassFeaturesNameAndId(id: Int): Flow<List<NameAndIdPojo>>
 }

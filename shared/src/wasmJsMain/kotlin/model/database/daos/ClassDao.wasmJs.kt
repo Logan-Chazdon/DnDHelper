@@ -46,6 +46,7 @@ actual abstract class ClassDao {
     actual abstract fun getUnfilledClass(id: Int): Flow<ClassEntity>
     actual abstract fun allClassesNamesAndIds(): Flow<List<NameAndIdPojo>>
     actual abstract fun getSubclassClasses(id: Int): Flow<List<NameAndIdPojo>>
+    actual abstract fun getClassFeaturesNameAndId(id: Int): Flow<List<NameAndIdPojo>>
 }
 
 class ClassDaoImpl(classService: ClassService) : ClassDao(classService) {
@@ -76,5 +77,9 @@ class ClassDaoImpl(classService: ClassService) : ClassDao(classService) {
 
     override fun getSubclassClasses(id: Int): Flow<List<NameAndIdPojo>> {
         return classService.getSubclassClasses(id)
+    }
+
+    override fun getClassFeaturesNameAndId(id: Int): Flow<List<NameAndIdPojo>> {
+        return classService.getClassFeatureNameAndIds(id)
     }
 }

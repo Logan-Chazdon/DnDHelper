@@ -31,6 +31,13 @@ fun Routing.classService(db: Database, httpClient: HttpClient) {
         )
     }
 
+    webSocket("class/getClassFeatures") {
+        sendCollectedDatabaseConnection(
+            query = { userData, id -> db.classesQueries.selectNameIdFromFeaturesByClass(id, userData.id) },
+            executionStrategy = { executeAsList() },
+        )
+    }
+
     get("class/getUnfilledClass/{id}") {
         withUserInfo { userInfo: UserInfo ->
             try {

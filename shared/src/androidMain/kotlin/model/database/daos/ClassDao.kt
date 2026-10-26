@@ -146,4 +146,7 @@ WHERE classId IS :classId"""
 
     @Query("SELECT * FROM classes WHERE isHomebrew")
     abstract fun classTable(): List<ClassEntity>
+
+    @Query("SELECT features.name, features.featureId AS id FROM features JOIN ClassFeatureCrossRef ON ClassFeatureCrossRef.featureId IS features.featureId WHERE ClassFeatureCrossRef.id IS :id ")
+    actual abstract fun getClassFeaturesNameAndId(id: Int): Flow<List<NameAndIdPojo>>
 }

@@ -178,6 +178,14 @@ class ClassRepository {
         }
     }
 
+    fun getUnfilledClass(id: Int) : Flow<ClassEntity> {
+        return classDao.getUnfilledClass(id)
+    }
+
+    fun getClassFeaturesNameAndId(id: Int) : Flow<List<NameAndIdPojo>> {
+        return classDao.getClassFeaturesNameAndId(id)
+    }
+
     fun getAllClassNameAndIds(): Flow<List<NameAndIdPojo>> {
         return classDao.allClassesNamesAndIds()
     }

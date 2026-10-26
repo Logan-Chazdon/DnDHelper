@@ -28,7 +28,9 @@ fun HomebrewClassView(
     navController: NavController
 ) {
     val scope = rememberCoroutineScope { Dispatchers.IO }
-    val clazz = viewModel.clazz?.collectAsState()
+    val clazz = viewModel.clazz.collectAsState()
+    val features = viewModel.features.collectAsState(emptyList())
+
 
     AutoSave(
         "homebrewClassView",
@@ -396,22 +398,21 @@ fun HomebrewClassView(
                     }
                 }
 
-                //Features
-                clazz?.value?.levelPath?.let {
-                    if (it.isNotEmpty()) {
-                        item {
-                            FeaturesView(
-                                features = it,
-                                onDelete = { id ->
-                                    viewModel.removeFeature(id)
-                                },
-                                onClick = { id ->
-                                    navController.navigate("homebrewView/homebrewFeature/$id")
-                                }
-                            )
-                        }
+                // Features
+                if (features.value.isNotEmpty()) {
+                    item {
+                        FeaturesView(
+                            features = features.value,
+                            onDelete = { id ->
+                                viewModel.removeFeature(id)
+                            },
+                            onClick = { id ->
+                                navController.navigate("homebrewView/homebrewFeature/$id")
+                            }
+                        )
                     }
                 }
+
 
                 //Subclasses
                 item {
@@ -436,7 +437,7 @@ fun HomebrewClassView(
                                 onClick = {
                                     var id = 0
                                     scope.launch {
-                                        id =  viewModel.subclasses!!.lastOrNull()!![it].subclassId
+                                        id = viewModel.subclasses!!.lastOrNull()!![it].subclassId
                                     }.invokeOnCompletion {
                                         navController.navigate("homebrewView/homebrewSubclassView/${id}")
                                     }

@@ -398,6 +398,29 @@ private fun HomebrewItem(
     onClick: () -> Unit,
     onDelete: () -> Unit
 ) {
+    val dialogIsOpen = remember { mutableStateOf(false) }
+
+    if(dialogIsOpen.value) {
+        AlertDialog(
+            onDismissRequest = { dialogIsOpen.value = false },
+            confirmButton = {
+                Button(
+                    onClick = { onDelete() },
+                ) {
+                    Text("DELETE")
+                }
+            },
+            dismissButton = {
+                Button(
+                    onClick = { dialogIsOpen.value = false }
+                ) {
+                    Text("CANCEL")
+                }
+            },
+            title = { Text("Would you like to delete ${name}?") }
+        )
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -415,7 +438,7 @@ private fun HomebrewItem(
             )
 
             IconButton(
-                onClick = onDelete
+                onClick = { dialogIsOpen.value = true }
             ) {
                 Icon(
                     Icons.Default.Delete,

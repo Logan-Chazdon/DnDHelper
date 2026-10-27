@@ -29,7 +29,16 @@ fun Database.fillOutFeatureList(
     features.forEachIndexed { i, feature ->
         val json = JSONObject(gsonInstance.toJson(feature))
 
-        json.put("spells", featureSpellCrossRefQueries.selectSpellsForFeature(owner, feature.featureId).executeAsList())
+        json.put(
+            "spells",
+            JSONArray(
+                gsonInstance.toJson(
+                    featureSpellCrossRefQueries.selectSpellsForFeature(owner, feature.featureId).executeAsList()
+                )
+            )
+        )
+
+
         json.put(
             "choices",
             featureChoiceEntityQueries.selectAllFor(owner, feature.featureId).executeAsList().let { choiceEntities ->

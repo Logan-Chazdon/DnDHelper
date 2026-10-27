@@ -121,7 +121,7 @@ fun HomebrewFeatureView(
     GenericSelectionPopupView(
         isExpanded = spellsIsExpanded,
         onItemClick = {
-            scope.launch(/*Dispatchers.IO*/) {
+            scope.launch {
                 if (spells.value.contains(it)) {
                     viewModel.removeSpell(it)
                 } else {
@@ -136,8 +136,8 @@ fun HomebrewFeatureView(
         getName = {
             it.name
         },
-        isSelected = {
-            spells.value.contains(it)
+        isSelected = { spell ->
+            spells.value.firstOrNull { it.id == spell.id  } != null
         },
         checkFilter = { string, spell ->
             spell.name.contains(string, true) || spell.desc.contains(string, true)

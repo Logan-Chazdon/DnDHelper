@@ -158,19 +158,24 @@ class HomebrewFeatureViewModel(
             }!!
 
 
-
-            featureRepository.getLiveFeature(id).collect {
-                feature.value = it
-            }
-
-            featureRepository.getFeatureSpells(id).collect {
-                if (it != null) {
-                    spells.value = it
+            viewModelScope.launch {
+                featureRepository.getLiveFeature(id).collect {
+                    feature.value = it
                 }
             }
 
-            featureRepository.getFeatureChoiceEntities(id).collect {
-                featureChoices.emit(it)
+            viewModelScope.launch {
+                featureRepository.getFeatureSpells(id).collect {
+                    if (it != null) {
+                        spells.value = it
+                    }
+                }
+            }
+
+            viewModelScope.launch {
+                featureRepository.getFeatureChoiceEntities(id).collect {
+                    featureChoices.emit(it)
+                }
             }
         }
     }

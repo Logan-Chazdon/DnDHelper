@@ -9,6 +9,7 @@ import model.Background
 import model.BackgroundEntity
 import model.database.daos.BackgroundDao
 import model.database.daos.FeatureDao
+import model.pojos.NameAndIdPojo
 import model.sync.BackgroundSyncManager
 
 
@@ -42,6 +43,10 @@ class BackgroundRepository {
             background.spells = backgroundDao.getBackgroundSpells(id)
             emit(background)
         }
+    }
+
+    fun getUnfilledBackground(id: Int) : Flow<BackgroundEntity> {
+        return backgroundDao.getUnfilledBackground(id)
     }
 
     suspend fun insertBackground(backgroundEntity: BackgroundEntity) {
@@ -78,5 +83,14 @@ class BackgroundRepository {
     suspend fun deleteBackground(id: Int) {
         backgroundSyncManager.deleteBackground(id)
         backgroundDao.deleteBackground(id)
+    }
+
+    suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int) {
+        backgroundSyncManager.deleteFeatureFromBackground(featureId, backgroundId)
+        backgroundDao.deleteFeatureFromBackground(featureId, backgroundId)
+    }
+
+    fun getBackgroundFeaturesNameId(id: Int) : Flow<List<NameAndIdPojo>> {
+        return backgroundDao.getBackgroundFeaturesNameId(id)
     }
 }

@@ -14,6 +14,7 @@ import model.BackgroundEntity
 import model.Feature
 import model.Spell
 import model.choiceEntities.BackgroundChoiceEntity
+import model.pojos.NameAndIdPojo
 
 class BackgroundService(client: HttpClient) : Service(client = client) {
     enum class Paths(val path: String) {
@@ -27,6 +28,8 @@ class BackgroundService(client: HttpClient) : Service(client = client) {
         BackgroundChoiceData("$PATH/backgroundChoiceData"),
         BackgroundEntity("$PATH/backgroundEntity"),
         InsertBackgroundFeature("$PATH/insertBackgroundFeature"),
+        DeleteBackgroundFeature("$PATH/deleteBackgroundFeature"),
+        BackgroundFeatureNameId("$PATH/backgroundFeatureNameId"),
     }
 
     companion object {
@@ -143,6 +146,20 @@ class BackgroundService(client: HttpClient) : Service(client = client) {
             put("backgroundId", backgroundId)
             put("featureId", featureId)
         }
+    }
+
+    suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int) {
+        deleteFrom(Paths.DeleteBackgroundFeature.path) {
+            append("backgroundId", backgroundId.toString())
+            append("featureId", featureId.toString())
+        }
+    }
+
+    fun getBackgroundFeaturesNameId(id: Int) : Flow<List<NameAndIdPojo>> {
+        return getWebsocketFlow(
+            id = id,
+            path = Paths.BackgroundFeatureNameId.path
+        )
     }
 
 }

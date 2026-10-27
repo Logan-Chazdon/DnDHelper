@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.transform
 import model.*
 import model.choiceEntities.BackgroundChoiceEntity
+import model.pojos.NameAndIdPojo
 
 
 @Dao
@@ -120,5 +121,11 @@ WHERE backgroundId IS :id
 
     @Query("SELECT * FROM backgrounds WHERE isHomebrew")
     abstract fun backgroundTable(): List<BackgroundEntity>
+
+    @Query("DELETE FROM BackgroundFeatureCrossRef WHERE backgroundId IS :backgroundId AND featureId IS :featureId")
+    actual abstract suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int)
+
+    @Query("SELECT name, features.featureId AS id FROM features JOIN BackgroundFeatureCrossRef ON BackgroundFeatureCrossRef.featureId IS features.featureId WHERE backgroundId IS :id ")
+    actual abstract fun getBackgroundFeaturesNameId(id: Int): Flow<List<NameAndIdPojo>>
 
 }

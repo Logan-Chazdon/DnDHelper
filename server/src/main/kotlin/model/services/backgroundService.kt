@@ -5,6 +5,7 @@ import gmail.loganchazdon.database.Backgrounds
 import gmail.loganchazdon.database.Database
 import gmail.loganchazdon.dndhelper.model.database.*
 import gmail.loganchazdon.dndhelper.model.database.utils.fillOutFeatureList
+import gmail.loganchazdon.dndhelper.model.services.utils.sendCollectedDatabaseConnection
 import io.ktor.client.*
 import io.ktor.http.*
 import io.ktor.server.request.*
@@ -55,12 +56,12 @@ fun Routing.backgroundService(db: Database, httpClient: HttpClient) {
         withUserInfo { userInfo ->
             val response = call.receiveText()
             val background = gson.fromJson(response, Backgrounds::class.java)
-            val newId = if(background.id <= 0) {
+            val newId = if (background.id <= 0) {
                 (db.backgroundsQueries.selectHighestIdForOwner(userInfo.id).executeAsOne().max ?: 0).orMinimum() + 1
             } else {
                 background.id
             }
-            db.backgroundsQueries.insert(background.copy(owner = userInfo.id, id =newId))
+            db.backgroundsQueries.insert(background.copy(owner = userInfo.id, id = newId))
             call.respondText(newId.toString(), status = HttpStatusCode.OK)
         }
     }
@@ -105,7 +106,28 @@ fun Routing.backgroundService(db: Database, httpClient: HttpClient) {
         }
     }
 
+    delete("background/deleteBackgroundFeature") {
+        withUserInfo { userInfo ->
+            db.backgroundFeatureCrossRefQueries.delete(
+                owner = userInfo.id,
+                featureId = call.parameters["featureId"]!!.toLong(),
+                backgroundId = call.parameters["backgroundId"]!!.toLong(),
+            )
+            call.respond(HttpStatusCode.OK, "Connection deleted")
+        }
+    }
 
+    webSocket("background/backgroundFeatureNameId") {
+        sendCollectedDatabaseConnection(
+            query = { userInfo, id ->
+                db.backgroundFeatureCrossRefQueries.selectFeaturesNameIdForBackground(
+                    owner = userInfo.id,
+                    backgroundId = id
+                )
+            },
+            executionStrategy = { executeAsList() }
+        )
+    }
 
     webSocket("background/homebrewBackgrounds") {
         getSession(call)?.let { session ->
@@ -134,12 +156,12 @@ fun Routing.backgroundService(db: Database, httpClient: HttpClient) {
                 try {
                     val id = receivedText.toLong()
                     db.backgroundsQueries.selectBackground(
-                        owner= userInfo.id,
+                        owner = userInfo.id,
                         id = id
                     ).asFlow().collect { x ->
                         send(Frame.Text(gson.toJson(x.executeAsOne()).clean()))
                     }
-                } catch(e: NumberFormatException) {
+                } catch (e: NumberFormatException) {
                     send(Frame.Text("Invalid Id"))
                 }
             }

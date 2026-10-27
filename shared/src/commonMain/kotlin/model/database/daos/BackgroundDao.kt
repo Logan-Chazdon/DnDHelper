@@ -6,6 +6,7 @@ import model.BackgroundEntity
 import model.Feature
 import model.Spell
 import model.choiceEntities.BackgroundChoiceEntity
+import model.pojos.NameAndIdPojo
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")
 expect abstract class BackgroundDao {
@@ -19,4 +20,6 @@ expect abstract class BackgroundDao {
     suspend fun insertBackground(backgroundEntity: BackgroundEntity): Int
     suspend fun insertBackgroundSpellCrossRef(backgroundId: Int, spellId: Int)
     abstract fun getUnfilledBackground(id: Int): Flow<BackgroundEntity>
+    abstract suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int)
+    abstract fun getBackgroundFeaturesNameId(id: Int): Flow<List<NameAndIdPojo>>
 }

@@ -88,9 +88,9 @@ class NewCharacterConfirmBackgroundViewModel constructor(
                 )
 
                 value.features?.forEach { feature ->
-                    feature.choices?.forEach {
+                    feature.choices?.forEachIndexed { index, it ->
                         it.chosen =
-                            featureDropDownStates[feature.name + feature.grantedAtLevel]?.getSelected()
+                            featureDropDownStates[index.toString() + feature.name + feature.grantedAtLevel]?.getSelected()
                     }
                 }
                 saveFeatures(value.features!!)

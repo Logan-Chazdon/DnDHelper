@@ -11,4 +11,7 @@ actual class BackgroundSyncManager {
 
     actual suspend fun deleteBackground(id: Int) {
     }
+
+    actual suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int) {
+    }
 }

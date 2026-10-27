@@ -3,6 +3,7 @@ package model.sync
 import android.content.Context
 import model.BackgroundEntity
 import model.sync.workers.DeleteBackgroundWorker
+import model.sync.workers.DeleteFeatureFromBackgroundWorker
 import model.sync.workers.PostBackgroundFeatureCrossRefWorker
 import model.sync.workers.PostBackgroundWorker
 import services.PreferenceCookiesStorage
@@ -24,5 +25,11 @@ actual class BackgroundSyncManager(context: Context, cookieStorage: PreferenceCo
 
     actual suspend fun deleteBackground(id: Int) {
         pushSync<DeleteBackgroundWorker>(gson.toJson(id))
+    }
+
+    actual suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int) {
+        pushSync<DeleteFeatureFromBackgroundWorker>(gson.toJson(
+            Pair(backgroundId, featureId)
+        ))
     }
 }

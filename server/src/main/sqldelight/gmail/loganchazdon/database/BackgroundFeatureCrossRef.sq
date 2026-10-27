@@ -16,9 +16,19 @@ DELETE FROM BackgroundFeatureCrossRef WHERE backgroundId = :backgroundId AND fea
 
 selectFeaturesForBackground:
 SELECT features.* FROM features
-LEFT JOIN BackgroundFeatureCrossRef ON BackgroundFeatureCrossRef.owner IS :owner
+JOIN BackgroundFeatureCrossRef ON
+(BackgroundFeatureCrossRef.owner IS :owner OR BackgroundFeatureCrossRef.owner IS NULL)
 AND BackgroundFeatureCrossRef.featureId IS features.featureId
-WHERE BackgroundFeatureCrossRef.backgroundId IS :backgroundId AND features.owner IS :owner;
+WHERE BackgroundFeatureCrossRef.backgroundId IS :backgroundId AND
+(features.owner IS :owner OR features.owner IS NULL);
+
+selectFeaturesNameIdForBackground:
+SELECT features.featureId AS id, name FROM features
+JOIN BackgroundFeatureCrossRef ON
+(BackgroundFeatureCrossRef.owner IS :owner OR BackgroundFeatureCrossRef.owner IS NULL)
+AND BackgroundFeatureCrossRef.featureId IS features.featureId
+WHERE BackgroundFeatureCrossRef.backgroundId IS :backgroundId AND
+(features.owner IS :owner OR features.owner IS NULL);
 
 selectRefsFor:
 SELECT featureId, backgroundId FROM BackgroundFeatureCrossRef WHERE owner IS :owner;

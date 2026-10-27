@@ -25,3 +25,12 @@ class DeleteBackgroundWorker : SyncWorker<Int>(TypeToken.get(Int::class.java)) {
         )
     }
 }
+
+class DeleteFeatureFromBackgroundWorker : SyncWorker<Pair<Int, Int>>(intIdPairToken) {
+    override suspend fun sync(it: Pair<Int, Int>) {
+        backgroundService.deleteFeatureFromBackground(
+            backgroundId = it.first,
+            featureId = it.second
+        )
+    }
+}

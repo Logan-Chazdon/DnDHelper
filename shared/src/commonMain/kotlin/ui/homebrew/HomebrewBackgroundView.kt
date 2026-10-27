@@ -24,6 +24,7 @@ fun HomebrewBackgroundView(
     navController: NavController
 ) {
     val background = viewModel.background.collectAsState(null)
+    val features = viewModel.features.collectAsState(emptyList())
     val scope = rememberCoroutineScope { Dispatchers.IO }
 
     LaunchedEffect(background.value?.id) {
@@ -127,6 +128,21 @@ fun HomebrewBackgroundView(
                     onDelete = { viewModel.equipment.removeAt(it) },
                     onExpanded = { itemsExpanded = true }
                 )
+            }
+
+
+            if (features.value.isNotEmpty()) {
+                item {
+                    FeaturesView(
+                        features = features.value,
+                        onDelete = { id ->
+                            viewModel.removeFeature(id)
+                        },
+                        onClick = { id ->
+                            navController.navigate("homebrewView/homebrewFeature/$id")
+                        }
+                    )
+                }
             }
         }
     }

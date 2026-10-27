@@ -6,6 +6,7 @@ import model.BackgroundEntity
 import model.Feature
 import model.Spell
 import model.choiceEntities.BackgroundChoiceEntity
+import model.pojos.NameAndIdPojo
 import services.BackgroundService
 
 actual abstract class BackgroundDao {
@@ -38,6 +39,8 @@ actual abstract class BackgroundDao {
     }
 
     actual abstract fun getUnfilledBackground(id: Int): Flow<BackgroundEntity>
+    actual abstract suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int)
+    actual abstract fun getBackgroundFeaturesNameId(id: Int): Flow<List<NameAndIdPojo>>
 }
 
 
@@ -67,4 +70,11 @@ class BackgroundDaoImpl(backgroundService: BackgroundService) : BackgroundDao(ba
         return backgroundService.getUnfilledBackground(id)
     }
 
+    override suspend fun deleteFeatureFromBackground(featureId: Int, backgroundId: Int) {
+        backgroundService.deleteFeatureFromBackground(featureId, backgroundId)
+    }
+
+    override fun getBackgroundFeaturesNameId(id: Int): Flow<List<NameAndIdPojo>> {
+        return backgroundService.getBackgroundFeaturesNameId(id)
+    }
 }

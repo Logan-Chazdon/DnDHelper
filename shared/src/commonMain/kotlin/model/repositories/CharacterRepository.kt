@@ -664,13 +664,10 @@ class CharacterRepository {
         }
 
         character.background?.let { background ->
-            characterDao.getBackgroundChoiceData(charId = character.id)?.let { data ->
-                val features = backgroundDao.getBackgroundFeatures(background.id)
-                fillOutFeatureList(features, character.id)
-                background.features = features
-
-                background.spells = backgroundDao.getBackgroundSpells(backgroundId = background.id)
-            }
+            val features = backgroundDao.getBackgroundFeatures(background.id)
+            fillOutFeatureList(features, character.id)
+            background.features = features
+            background.spells = backgroundDao.getBackgroundSpells(backgroundId = background.id)
         }
 
         val classes = characterDao.getCharactersClasses(character.id)

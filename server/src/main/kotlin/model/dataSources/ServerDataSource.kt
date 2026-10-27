@@ -367,7 +367,7 @@ class ServerDataSource(db: Database) {
                             id = it.id.toLong(),
                             name = it.name,
                             desc = it.desc,
-                            spells = gsonInstance.toJson(it.spells),
+                            spells = it.spells?.toJsonList(),
                             proficiencies = it.proficiencies.toJsonList(),
                             proficiencyChoices = it.proficiencyChoices?.toJsonList(),
                             languages = it.languages.toJsonList(),

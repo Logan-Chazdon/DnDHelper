@@ -16,10 +16,9 @@ DELETE FROM BackgroundSpellCrossRef WHERE backgroundId = :backgroundId AND spell
 
 selectSpellsForBackground:
 SELECT spells.* FROM spells
-JOIN BackgroundSpellCrossRef ON backgroundId IS :backgroundId
-AND spells.id IS BackgroundSpellCrossRef.spellId
-AND BackgroundSpellCrossRef.owner IS :owner
-WHERE spells.owner IS :owner OR spells.owner IS NULL;
+JOIN BackgroundSpellCrossRef ON spells.id IS BackgroundSpellCrossRef.spellId
+AND (BackgroundSpellCrossRef.owner IS :owner OR BackgroundSpellCrossRef.owner IS NULL)
+WHERE (spells.owner IS :owner OR spells.owner IS NULL) AND BackgroundSpellCrossRef.backgroundId IS :backgroundId;
 
 selectRefsFor:
 SELECT backgroundId, spellId FROM BackgroundSpellCrossRef WHERE owner = :owner;

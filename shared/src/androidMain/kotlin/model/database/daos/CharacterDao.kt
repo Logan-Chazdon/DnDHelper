@@ -140,8 +140,8 @@ WHERE ClassFeatureCrossRef.id IS :classId AND features.grantedAtLevel <= :maxLev
     actual abstract suspend fun getClassFeatures(classId: Int, maxLevel: Int): MutableList<Feature>
 
     @Query("SELECT * FROM BackgroundChoiceEntity WHERE characterId IS :charId")
-    abstract fun getBackgroundChoiceDataTable(charId: Int): BackgroundChoiceEntityTable
-    actual suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity {
+    abstract fun getBackgroundChoiceDataTable(charId: Int): BackgroundChoiceEntityTable?
+    actual suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity? {
         return getBackgroundChoiceDataTable(charId)
     }
 

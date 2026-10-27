@@ -117,7 +117,8 @@ fun Application.configureDatabases() {
             languagesAdapter = jsonListAdapter,
             languageChoicesAdapter = jsonListAdapter,
             equipmentAdapter = jsonListAdapter,
-            equipmentChoicesAdapter = jsonListAdapter
+            equipmentChoicesAdapter = jsonListAdapter,
+            spellsAdapter = jsonListAdapter
         ),
         spellsAdapter = Spells.Adapter(
             componentsAdapter = jsonListAdapter,

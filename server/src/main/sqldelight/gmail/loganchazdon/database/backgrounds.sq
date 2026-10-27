@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS backgrounds (
     `id` INTEGER NOT NULL,
     `name` TEXT NOT NULL,
     `desc` TEXT NOT NULL,
-    `spells` TEXT,
+    `spells` TEXT AS JsonArray,
     `proficiencies` TEXT AS JsonArray NOT NULL,
     `proficiencyChoices` TEXT AS JsonArray,
     `languages` TEXT AS JsonArray NOT NULL,

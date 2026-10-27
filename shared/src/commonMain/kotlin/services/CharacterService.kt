@@ -546,7 +546,7 @@ class CharacterService(client: HttpClient) : Service(client = client) {
         }.bodyAsText())
     }
 
-    suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity {
+    suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity? {
         return format.decodeFromString(getFrom(Paths.BackgroundChoice.path) {
             append("characterId", charId.toString())
         }.bodyAsText())

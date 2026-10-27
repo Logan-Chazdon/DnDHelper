@@ -56,7 +56,7 @@ expect abstract class CharacterDao {
     fun findLiveCharacterWithoutListChoices(id: Int) : Flow<Character>
     suspend fun getRaceChoiceData(raceId: Int, charId: Int) : RaceChoiceEntity
     suspend fun getSubraceChoiceData(subraceId: Int, charId: Int) : SubraceChoiceEntity
-    suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity
+    suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity?
     suspend fun getCharactersClasses(characterId: Int): MutableMap<String, Class>
     abstract suspend fun getCharacterPactSlots(classId: Int, characterId: Int): Int
     abstract suspend fun getPactMagicSpells(characterId: Int, classId: Int): MutableList<Spell>

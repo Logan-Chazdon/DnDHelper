@@ -35,14 +35,12 @@ class BackgroundRepository {
 
     fun getBackground(id: Int): Flow<Background> {
         return (backgroundDao.getUnfilledBackground(id)).transform {
-            if (it != null) {
-                val background = Background(
-                    it,
-                    featureDao.getFilledBackgroundFeatures(id)
-                )
-                background.spells = backgroundDao.getBackgroundSpells(id)
-                emit(background)
-            }
+            val background = Background(
+                it,
+                featureDao.getFilledBackgroundFeatures(id)
+            )
+            background.spells = backgroundDao.getBackgroundSpells(id)
+            emit(background)
         }
     }
 

@@ -156,7 +156,7 @@ actual abstract class CharacterDao {
         return characterService.getSubraceChoiceData(subraceId, charId)
     }
 
-    actual suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity {
+    actual suspend fun getBackgroundChoiceData(charId: Int): BackgroundChoiceEntity? {
         return characterService.getBackgroundChoiceData(charId)
     }
 

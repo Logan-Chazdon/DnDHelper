@@ -15,8 +15,6 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.websocket.*
 import io.ktor.websocket.*
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -102,8 +100,7 @@ private fun serializeUnfilledCharacter(sqlResponse: CharacterView): JSONObject {
             put("name", sqlResponse.backgroundname)
             put("desc", sqlResponse.backgrounddesc)
             put(
-                "spells", if (sqlResponse.backgroundspells == null) null else
-                    Json.parseToJsonElement(sqlResponse.backgroundspells).jsonArray
+                "spells", sqlResponse.backgroundspells?.let { arrayConverter(it) }
             )
             put("proficiencies", sqlResponse.backgroundproficiencies?.let { arrayConverter(it) })
             put("languages", sqlResponse.backgroundlanguages?.let { arrayConverter(it) })
@@ -443,7 +440,7 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
             val value = db.backgroundChoiceEntityQueries.select(
                 owner = it.id,
                 id = call.parameters["characterId"]!!.toLong(),
-            ).executeAsOne()
+            ).executeAsOneOrNull()
             call.respondText(gson.toJson(value))
         }
     }

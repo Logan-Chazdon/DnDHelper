@@ -168,13 +168,10 @@ fun ConfirmRaceView(
             race.value?.abilityBonuses?.let { bonuses ->
                 RaceAbilityBonusesView(bonuses, viewModel, viewModel.customRaceStatsMap)
             }
-            val features = produceState(emptyList<Feature>(), race.value, viewModel.subraceIndex) {
-                viewModel.filterRaceFeatures(race.value)
-            }
 
             RaceFeaturesView(
                 character = viewModel.character.collectAsState().value,
-                features = features.value,
+                features = viewModel.filterRaceFeatures(race.value),
                 dropDownStates = viewModel.raceFeaturesDropdownStates,
                 proficiencies = viewModel.proficiencies,
                 assumedSpells = assumedSpells.value,

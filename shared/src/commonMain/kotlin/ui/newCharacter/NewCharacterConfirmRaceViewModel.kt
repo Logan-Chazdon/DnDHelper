@@ -45,7 +45,12 @@ public class NewCharacterConfirmRaceViewModel constructor(
     val customizeStats = mutableStateOf(false)
     val customRaceStatsMap = mutableStateMapOf<String, String>()
     val race = raceRepository.getLiveRaceById(savedStateHandle.get<String>("raceId")!!.toInt())
-    val subraces = raceRepository.getSubracesByRaceId(savedStateHandle.get<String>("raceId")!!.toInt())
+    val subraces = raceRepository.getSubracesByRaceId(savedStateHandle.get<String>("raceId")!!.toInt()).stateIn(
+        viewModelScope,
+        started = SharingStarted.Lazily,
+        initialValue = listOf()
+    )
+
     private val selectedSubraceASIs = mutableStateOf<List<Pair<String, Int>>>(emptyList())
 
     init {
@@ -60,14 +65,14 @@ public class NewCharacterConfirmRaceViewModel constructor(
 
         viewModelScope.launch {
             selectedSubraceASIs.value = (subraceASIDropdownState.value?.getSelected(
-                subraces.last()?.get(subraceIndex.value)
-                    ?.abilityBonusChoice?.from.let { from ->
+                subraces.value[subraceIndex.value]
+                    .abilityBonusChoice?.from.let { from ->
                         val names = mutableListOf<Pair<String, Int>>()
-                        from?.forEach { it ->
+                        from?.forEach {
                             names.add(Pair(it.ability, it.bonus))
                         }
                         names
-                    }) ?: listOf<Pair<String, Int>>()) as List<Pair<String, Int>>
+                    }) ?: listOf())
         }
     }
 
@@ -108,7 +113,7 @@ public class NewCharacterConfirmRaceViewModel constructor(
             storeFeatureChoices(filterRaceFeatures(value), raceFeaturesDropdownStates)
 
 
-            subraces.firstOrNull()?.getOrNull(subraceIndex.value)?.let { subrace ->
+            subraces.value.getOrNull(subraceIndex.value)?.let { subrace ->
                 characterRepository.insertCharacterSubraceCrossRef(
                     characterId = id.value,
                     subraceId = subrace.id
@@ -228,7 +233,7 @@ public class NewCharacterConfirmRaceViewModel constructor(
                 (result[name.substring(0, 3)] ?: 0) + amount
         }
         val value = race.last()
-        val subracesValue = subraces.last()
+
         getStateBonuses(
             value?.abilityBonuses ?: emptyList(),
             customRaceStatsMap
@@ -236,7 +241,7 @@ public class NewCharacterConfirmRaceViewModel constructor(
             applyBonus(it.ability, it.bonus)
         }
 
-        subracesValue?.getOrNull(subraceIndex.value)?.abilityBonuses?.let { list ->
+        subraces.value.getOrNull(subraceIndex.value)?.abilityBonuses?.let { list ->
             getStateBonuses(
                 list,
                 customSubraceStatsMap
@@ -253,11 +258,10 @@ public class NewCharacterConfirmRaceViewModel constructor(
         return result
     }
 
-    suspend fun filterRaceFeatures(
+    fun filterRaceFeatures(
         race: Race?,
     ): List<Feature> {
-        val value = subraces.first()
-        race?.subrace = value.getOrNull(subraceIndex.value)
+        race?.subrace = subraces.value.getOrNull(subraceIndex.value)
         return race?.filterRaceFeatures() ?: listOf()
     }
 

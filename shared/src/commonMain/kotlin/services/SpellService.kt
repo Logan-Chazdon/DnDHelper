@@ -8,7 +8,6 @@ import io.ktor.http.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.put
 import model.Spell
 import model.pojos.NameAndIdPojo
@@ -88,7 +87,7 @@ class SpellService(client: HttpClient) : Service(client = client) {
 
     fun getLiveSpell(id: Int): Flow<Spell> {
         return flow {
-            client.webSocket(method = HttpMethod.Get, host = apiUrl, port = targetPort, path = Paths.LiveSpell.path) {
+            client.wss(method = HttpMethod.Get, host = apiUrl, port = targetPort, path = Paths.LiveSpell.path) {
                 send(id.toString())
                 while (true) {
                     val othersMessage = incoming.receive() as? Frame.Text

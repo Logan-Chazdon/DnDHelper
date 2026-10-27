@@ -35,6 +35,7 @@ class RaceService (client: HttpClient) : Service(client = client) {
         GetLiveRace("$PATH/getLiveRace"),
         GetAllRaceNameIds("$PATH/getAllRaceNameIds"),
         GetLiveRaceSubraceNameIds("$PATH/getLiveRaceSubraceNameIds"),
+        LiveRaceFeatures("$PATH/liveRaceFeatures"),
     }
 
     suspend fun insertRace(newRace: RaceEntity): Int {
@@ -168,6 +169,10 @@ class RaceService (client: HttpClient) : Service(client = client) {
                 }
             }
         }
+    }
+
+    fun getLiveRaceFeatureNameAndIds(id: Int) : Flow<List<NameAndIdPojo>> {
+        return getWebsocketFlow(id, Paths.LiveRaceFeatures.path)
     }
 
 

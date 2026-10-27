@@ -23,4 +23,5 @@ expect abstract class RaceDao {
     suspend fun insertRaceSubraceCrossRef(subraceId: Int, raceId: Int)
     abstract fun getRaceSubraces(id: Int): Flow<List<NameAndIdPojo>>
     abstract fun getAllRaceIdsAndNames(): Flow<List<NameAndIdPojo>>
+    abstract fun getLiveRaceFeatureNameAndIds(id: Int): Flow<List<NameAndIdPojo>>
 }

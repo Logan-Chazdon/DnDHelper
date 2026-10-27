@@ -108,4 +108,11 @@ WHERE raceId is :raceId"""
 
     @Query("SELECT * FROM races WHERE isHomebrew")
     abstract fun raceTable(): List<RaceEntity>
+
+    @Query("""
+        SELECT features.featureId AS id, features.name FROM features 
+        JOIN RaceFeatureCrossRef ON features.featureId IS RaceFeatureCrossRef.featureId
+        WHERE RaceFeatureCrossRef.raceId IS :id
+    """)
+    actual abstract fun getLiveRaceFeatureNameAndIds(id: Int): Flow<List<NameAndIdPojo>>
 }

@@ -28,7 +28,7 @@ fun Routing.raceService(db: Database, httpClient: HttpClient) {
                 race.raceId
             }
             db.racesQueries.insertRace(race.copy(owner = userInfo.id, raceId = newId))
-            call.respondText(race.raceId.toString(), status = HttpStatusCode.OK)
+            call.respondText(newId.toString(), status = HttpStatusCode.OK)
         }
     }
 
@@ -139,6 +139,13 @@ fun Routing.raceService(db: Database, httpClient: HttpClient) {
         }
     }
 
+
+    webSocket("race/liveRaceFeatures") {
+        sendCollectedDatabaseConnection(
+            query = { userInfo, id -> db.racesQueries.selectRaceFeaturesNameAndId(userInfo.id, id) },
+            executionStrategy = { executeAsList() },
+        )
+    }
 
     webSocket("race/homebrewRaces") {
         sendCollectedDatabaseConnection(

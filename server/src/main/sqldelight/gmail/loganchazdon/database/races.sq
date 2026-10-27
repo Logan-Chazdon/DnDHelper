@@ -56,8 +56,15 @@ VALUES ?;
 selectRaceFeatures:
 SELECT features.* FROM features
 JOIN RaceFeatureCrossRef ON features.featureId IS RaceFeatureCrossRef.featureId
-AND RaceFeatureCrossRef.owner =:owner
+AND (RaceFeatureCrossRef.owner =:owner OR RaceFeatureCrossRef.owner IS NULL)
 WHERE raceId = :raceId AND (features.owner IS NULL OR features.owner IS :owner);
+
+selectRaceFeaturesNameAndId:
+SELECT features.featureId AS id, features.name FROM features
+JOIN RaceFeatureCrossRef ON features.featureId IS RaceFeatureCrossRef.featureId
+AND (RaceFeatureCrossRef.owner =:owner OR RaceFeatureCrossRef.owner IS NULL)
+WHERE raceId = :raceId AND (features.owner IS NULL OR features.owner IS :owner);
+
 
 selectHighestIdForOwner:
 SELECT max(raceId) FROM races

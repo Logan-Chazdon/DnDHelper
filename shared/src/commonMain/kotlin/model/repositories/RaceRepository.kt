@@ -58,6 +58,14 @@ class RaceRepository {
         }
     }
 
+    fun getUnfilledLiveRaceById(id: Int): Flow<Race> {
+        return raceDao.findUnfilledLiveRaceById(id)
+    }
+
+    fun getLiveRaceTraits(id: Int) : Flow<List<NameAndIdPojo>> {
+        return raceDao.getLiveRaceFeatureNameAndIds(id)
+    }
+
     suspend fun insertRaceFeatureCrossRef(
         featureId: Int,
         raceId: Int

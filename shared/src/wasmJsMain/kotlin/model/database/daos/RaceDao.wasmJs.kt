@@ -39,6 +39,7 @@ actual abstract class RaceDao {
 
     actual abstract fun getRaceSubraces(id: Int): Flow<List<NameAndIdPojo>>
     actual abstract fun getAllRaceIdsAndNames(): Flow<List<NameAndIdPojo>>
+    actual abstract fun getLiveRaceFeatureNameAndIds(id: Int): Flow<List<NameAndIdPojo>>
 }
 
 class RaceDaoImpl(raceService: RaceService) : RaceDao(raceService) {
@@ -76,6 +77,10 @@ class RaceDaoImpl(raceService: RaceService) : RaceDao(raceService) {
 
     override fun getAllRaceIdsAndNames(): Flow<List<NameAndIdPojo>> {
         return raceService.getAllRaceIdsAndNames()
+    }
+
+    override fun getLiveRaceFeatureNameAndIds(id: Int): Flow<List<NameAndIdPojo>> {
+        return raceService.getLiveRaceFeatureNameAndIds(id)
     }
 
 }

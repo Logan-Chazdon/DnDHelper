@@ -26,7 +26,7 @@ fun HomebrewRaceView(
     viewModel: HomebrewRaceViewModel
 ) {
     val scope = rememberCoroutineScope { Dispatchers.IO }
-    val race = viewModel.race.collectAsState()
+    val features = viewModel.traits.collectAsState()
 
     AutoSave(
         "homebrewRaceView",
@@ -106,22 +106,19 @@ fun HomebrewRaceView(
                     )
                 }
 
-                //Features
-                race.value?.traits?.let {
-                    if (it.isNotEmpty()) {
-                        item {
-                            FeaturesView(
-                                features = it,
-                                onDelete = { id ->
-                                    scope.launch {
-                                        viewModel.removeFeature(id)
-                                    }
-                                },
-                                onClick = { id ->
-                                    navController?.navigate("homebrewView/homebrewFeature/$id")
+                if (features.value.isNotEmpty()) {
+                    item {
+                        FeaturesView(
+                            features = features.value,
+                            onDelete = { id ->
+                                scope.launch {
+                                    viewModel.removeFeature(id)
                                 }
-                            )
-                        }
+                            },
+                            onClick = { id ->
+                                navController.navigate("homebrewView/homebrewFeature/$id")
+                            }
+                        )
                     }
                 }
 

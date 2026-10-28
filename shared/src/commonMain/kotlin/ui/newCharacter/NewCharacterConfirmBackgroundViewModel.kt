@@ -8,7 +8,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import model.*
+import model.Character
+import model.Currency
+import model.Feature
 import model.repositories.BackgroundRepository
 import model.repositories.CharacterRepository
 import org.koin.core.annotation.KoinViewModel
@@ -56,10 +58,10 @@ class NewCharacterConfirmBackgroundViewModel constructor(
                 )
 
                 value.languageChoices?.forEach {
-                    it.chosen = dropDownStates[it.name]?.getSelected(it.from) as List<Language>
+                    it.chosen = dropDownStates[it.name]?.getSelected(it.from) ?: emptyList()
                 }
                 value.equipmentChoices.forEach {
-                    it.chosen = dropDownStates[it.name]?.getSelected(it.from) as List<List<Item>>
+                    it.chosen = dropDownStates[it.name]?.getSelected(it.from)
                 }
 
                 val backgroundCurrencyMap = Currency.getEmptyCurrencyMap()

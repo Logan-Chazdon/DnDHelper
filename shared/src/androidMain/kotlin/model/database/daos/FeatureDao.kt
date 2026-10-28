@@ -2,10 +2,19 @@ package model.database.daos
 
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.transform
 import model.*
+import model.pojos.NameAndIdPojo
 
 @Dao
-actual abstract class FeatureDao  : FilledFeatureDao() {
+actual abstract class FeatureDao : FilledFeatureDao() {
+
+    actual fun getFeatureChoiceOptionsLive(featureChoiceId: Int): Flow<List<NameAndIdPojo>> {
+        return getFeatureChoiceOptionsLiveAsFull(featureChoiceId).transform {
+            emit(it.map { NameAndIdPojo(name = it.name, id = it.featureId) })
+        }
+    }
+
     actual suspend fun insertFeature(feature: FeatureEntity): Int {
         val id = insertFeatureOrIgnore(feature.asTable()).toInt()
         if (id == -1) {
@@ -96,15 +105,12 @@ actual abstract class FeatureDao  : FilledFeatureDao() {
     abstract fun removeFeatureChoice(id: Int)
 
 
-
     @Query(
         """SELECT * FROM FeatureChoiceEntity
 JOIN FeatureOptionsCrossRef ON FeatureOptionsCrossRef.id IS FeatureChoiceEntity.id
 WHERE FeatureOptionsCrossRef.featureId IS :featureId"""
     )
     actual abstract fun getLiveFeatureChoices(featureId: Int): Flow<List<FeatureChoiceEntity>>
-
-
 
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -124,8 +130,6 @@ WHERE FeatureOptionsCrossRef.featureId IS :featureId"""
             FeatureSpellCrossRef(spellId, featureId)
         )
     }
-
-
 
 
     /**This checks if a IndexRef exists in the database.
@@ -208,7 +212,7 @@ WHERE name LIKE :index
     actual abstract fun returnGetAllIndexes(): Flow<List<String>>
 
     @Query("DELETE FROM FeatureChoiceIndexCrossRef WHERE choiceId = :id")
-    actual abstract  suspend fun clearFeatureChoiceIndexRefs(id: Int)
+    actual abstract suspend fun clearFeatureChoiceIndexRefs(id: Int)
 
     @Query("""SELECT featureId FROM FeatureSpellCrossRef WHERE spellId IS :id""")
     actual abstract suspend fun getFeatureIdOr0FromSpellId(id: Int): Int
@@ -259,9 +263,8 @@ WHERE ClassFeatureCrossRef.id IS :id"""
     abstract suspend fun getUnfilledRaceTraits(id: Int): List<Feature>
 
 
-
     /**Fetch a classes features*/
-    actual suspend fun getFilledLevelPath(id: Int): MutableList<Feature> {2
+    actual suspend fun getFilledLevelPath(id: Int): MutableList<Feature> {
         val features = getUnfilledLevelPath(id)
         fillOutFeatureListWithoutChosen(features)
         return features

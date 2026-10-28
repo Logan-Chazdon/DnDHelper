@@ -4,10 +4,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ArmorClass(
-    private val base : Int,
-    private val dexMax: Int,
-    private val wisMax: Int,
-    private val conMax: Int
+    val base : Int,
+    val dexMax: Int,
+    val wisMax: Int,
+    val conMax: Int
 ) {
     fun calculate(
         dex: Int,

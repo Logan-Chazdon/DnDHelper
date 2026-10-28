@@ -5,6 +5,7 @@ import model.Feature
 import model.FeatureChoiceEntity
 import model.FeatureEntity
 import model.Spell
+import model.pojos.NameAndIdPojo
 import services.*
 
 actual abstract class FeatureDao {
@@ -64,6 +65,10 @@ actual abstract class FeatureDao {
 
     actual abstract fun getLiveFeatureChoices(featureId: Int): Flow<List<FeatureChoiceEntity>>
     actual abstract suspend fun getFeatureChoiceOptions(featureChoiceId: Int): List<Feature>
+    actual fun getFeatureChoiceOptionsLive(featureChoiceId: Int): Flow<List<NameAndIdPojo>> {
+        return featureService.getFeatureChoiceOptionsLive(featureChoiceId)
+    }
+
     actual abstract suspend fun clearFeatureChoiceIndexRefs(id: Int)
     actual suspend fun insertFeatureChoiceIndexCrossRef(
         choiceId: Int,

@@ -5,6 +5,7 @@ import model.Feature
 import model.FeatureChoiceEntity
 import model.FeatureEntity
 import model.Spell
+import model.pojos.NameAndIdPojo
 
 @Suppress("NO_ACTUAL_FOR_EXPECT")
 expect abstract class FeatureDao {
@@ -19,6 +20,7 @@ expect abstract class FeatureDao {
     suspend fun removeOptionsFeatureCrossRef(featureId: Int, choiceId: Int)
     abstract fun getLiveFeatureChoices(featureId: Int): Flow<List<FeatureChoiceEntity>>
     abstract suspend fun getFeatureChoiceOptions(featureChoiceId: Int): List<Feature>
+    fun getFeatureChoiceOptionsLive(featureChoiceId: Int): Flow<List<NameAndIdPojo>>
     abstract suspend fun clearFeatureChoiceIndexRefs(id: Int)
     suspend fun insertFeatureChoiceIndexCrossRef(
         choiceId: Int,

@@ -8,13 +8,13 @@ import io.ktor.http.*
 import io.ktor.websocket.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.put
 import model.Feature
 import model.FeatureChoiceEntity
 import model.FeatureEntity
 import model.Spell
+import model.pojos.NameAndIdPojo
 
 
 class FeatureService(client: HttpClient) : Service(client = client) {
@@ -34,6 +34,7 @@ class FeatureService(client: HttpClient) : Service(client = client) {
         FeatureChoices("$PATH/featureChoices"),
         FeatureSpells("$PATH/featureSpells"),
         FeatureChoiceOptions("$PATH/featureChoiceOptions"),
+        FeatureChoiceOptionsLive("$PATH/featureChoiceOptionsLive"),
         ClearFeatureChoiceIndexRefs("$PATH/clearFeatureChoiceIndexRefs"),
         GetFeatureIdFromSpell("$PATH/getFeatureIdFromSpell"),
         LiveFeature("$PATH/liveFeature"),
@@ -207,6 +208,11 @@ class FeatureService(client: HttpClient) : Service(client = client) {
             append("featureChoiceId", featureChoiceId.toString())
         }.bodyAsText())
     }
+
+    fun getFeatureChoiceOptionsLive(featureChoiceId: Int): Flow<List<NameAndIdPojo>> {
+        return getWebsocketFlow(featureChoiceId, Paths.FeatureChoiceOptionsLive.path)
+    }
+
 
     suspend fun clearFeatureChoiceIndexRefs(id: Int) {
         deleteFrom(Paths.ClearFeatureChoiceIndexRefs.path) {

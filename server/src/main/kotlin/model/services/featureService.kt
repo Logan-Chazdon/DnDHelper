@@ -5,6 +5,7 @@ import gmail.loganchazdon.database.Database
 import gmail.loganchazdon.database.FeatureChoiceEntity
 import gmail.loganchazdon.database.Features
 import gmail.loganchazdon.dndhelper.model.database.*
+import gmail.loganchazdon.dndhelper.model.services.utils.sendCollectedDatabaseConnection
 import io.ktor.client.*
 import io.ktor.http.*
 import io.ktor.server.request.*
@@ -106,9 +107,11 @@ fun Routing.featureService(db: Database, httpClient: HttpClient) {
         withUserInfo { userInfo ->
             val response = call.receiveText()
             val feature = gson.fromJson(response, Features::class.java)
-            val newId = if(feature.featureId <= 0) {
+            val newId = if (feature.featureId <= 0) {
                 (db.featuresQueries.selectHighestIdForOwner(userInfo.id).executeAsOne().max ?: 0).orMinimum() + 1
-            } else { feature.featureId }
+            } else {
+                feature.featureId
+            }
             db.featuresQueries.insert(feature.copy(owner = userInfo.id, featureId = newId))
             call.respondText(newId.toString())
         }
@@ -139,8 +142,16 @@ fun Routing.featureService(db: Database, httpClient: HttpClient) {
     }
 
     post("feature/insertFeatureChoice") {
+        // This needs to generate an id if it does not get one that is greater than 0
         withUserInfo { userInfo ->
             val body = JSONObject(call.receiveText()).put("owner", userInfo.id)
+
+            // If the id is below 1 generate a new id.
+            if(body.getLong("id") < 1) {
+                val newID = (db.featureChoiceEntityQueries.selectHighestIdForOwner(userInfo.id).executeAsOne().max  ?: 0).orMinimum() + 1
+                body.put("id",newID)
+            }
+
             db.featureChoiceEntityQueries.insert(
                 gson.fromJson(body.toString(), FeatureChoiceEntity::class.java)
             )
@@ -255,6 +266,28 @@ fun Routing.featureService(db: Database, httpClient: HttpClient) {
         }
     }
 
+    webSocket("feature/featureChoiceOptionsLive") {
+        sendCollectedDatabaseConnection(
+            query = { userInfo, id ->
+                db.featuresQueries.selectFeatureOptions(
+                    owner = userInfo.id,
+                    featureChoiceId = id
+                )
+            },
+            executionStrategy = { executeAsList() },
+            // Custom serializer to convert full features into NameAndIdPojo.
+            serializer = { list ->
+                val jsonList = JSONArray()
+                list.forEach {
+                    val obj = JSONObject()
+                    obj.put("name", it.name)
+                    obj.put("id", it.featureId)
+                    jsonList.put(obj)
+                }
+                jsonList.toString()
+            }
+        )
+    }
 
 
 

@@ -1,6 +1,7 @@
 package model.database.daos
 
 import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
 import model.Feature
 import model.FeatureChoice
 import model.FeatureChoiceEntity
@@ -36,9 +37,10 @@ WHERE FeatureOptionsCrossRef.featureId IS :featureId"""
     )
     abstract suspend fun getFeatureChoices(featureId: Int): List<FeatureChoiceEntity>
 
-    /**This returns all features which belong in the options field of a featureChoice.*/
-    @Query(
-        """
+
+    companion object {
+        /**This returns all features which belong in the options field of a featureChoice.*/
+        private const val OptionFeaturesSql = """
 WITH spellDetails AS (SELECT classes, school, level, id FROM spells)        
 SELECT DISTINCT features.* FROM features
 LEFT JOIN OptionsFeatureCrossRef ON OptionsFeatureCrossRef.featureId IS features.featureId
@@ -58,8 +60,16 @@ OR FeatureChoiceIndexCrossRef.schools  LIKE '%' || spellDetails.school || '%' )
 AND (FeatureChoiceIndexCrossRef.classes LIKE 'null' OR FeatureChoiceIndexCrossRef.classes IS NULL
 OR spellDetails.classes LIKE '%' || SUBSTR(FeatureChoiceIndexCrossRef.classes, 3, LENGTH(FeatureChoiceIndexCrossRef.classes) - 4) || '%')
 """
-    )
+    }
+
+
+    @Query(OptionFeaturesSql)
+    /**This returns all features which belong in the options field of a featureChoice.*/
     abstract suspend fun getFeatureChoiceOptions(featureChoiceId: Int): List<Feature>
+
+    @Query(OptionFeaturesSql)
+    //** This function returns full feature objects for the sole purpose of mapping them to name and id pojos. This is hacky but keeps the SQL the same to reduce bugs. Consider refactoring in the future. */
+    protected abstract fun getFeatureChoiceOptionsLiveAsFull(featureChoiceId: Int): Flow<List<Feature>>
 
     @Query(
         """SELECT * FROM spells
@@ -69,9 +79,11 @@ WHERE featureId IS :featureId
     )
     abstract suspend fun getFeatureSpells(featureId: Int): List<Spell>?
 
-    @Query("""SELECT features.* FROM features
+    @Query(
+        """SELECT features.* FROM features
 JOIN FeatFeatureCrossRef ON FeatFeatureCrossRef.featureId IS features.featureId
 WHERE featId IS :featId
-    """)
-    abstract suspend fun getUnfilledFeatFeatures(featId: Int) : List<Feature>
+    """
+    )
+    abstract suspend fun getUnfilledFeatFeatures(featId: Int): List<Feature>
 }

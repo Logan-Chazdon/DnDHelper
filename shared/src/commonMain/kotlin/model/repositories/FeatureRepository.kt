@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import model.*
 import model.database.daos.FeatureDao
 import model.localDataSources.DataSource
+import model.pojos.NameAndIdPojo
 import model.sync.FeatureSyncManager
 
 
@@ -114,8 +115,8 @@ class FeatureRepository {
         return featureDao.getLiveFeatureChoices(id)
     }
 
-    suspend fun getFeatureChoiceOptions(id: Int): List<Feature> {
-        return featureDao.getFeatureChoiceOptions(id)
+    fun getFeatureChoiceOptionsLive(id: Int): Flow<List<NameAndIdPojo>> {
+        return featureDao.getFeatureChoiceOptionsLive(id)
     }
 
     suspend fun clearFeatureChoiceIndexRefs(id: Int) {
@@ -146,9 +147,9 @@ class FeatureRepository {
         )
     }
 
-    suspend fun insertFeatureChoice(choice: FeatureChoiceEntity) {
+    suspend fun insertFeatureChoice(choice: FeatureChoiceEntity) : Int {
         featureSyncManager.postFeatureChoice(choice)
-        featureDao.insertFeatureChoice(choice)
+        return featureDao.insertFeatureChoice(choice)
     }
 
     suspend fun updateIndexRef(

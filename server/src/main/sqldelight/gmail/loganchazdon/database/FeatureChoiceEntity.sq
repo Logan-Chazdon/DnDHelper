@@ -22,3 +22,6 @@ AND (FeatureOptionsCrossRef.owner IS :owner OR FeatureOptionsCrossRef.owner IS N
 WHERE FeatureOptionsCrossRef.featureId IS :featureId AND (FeatureChoiceEntity.owner IS :owner OR FeatureChoiceEntity.owner IS NULL);
 
 
+selectHighestIdForOwner:
+SELECT max(id) FROM FeatureChoiceEntity
+WHERE owner IS :owner;

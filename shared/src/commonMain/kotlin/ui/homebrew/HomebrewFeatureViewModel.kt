@@ -7,10 +7,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
 import model.*
+import model.pojos.NameAndIdPojo
 import model.repositories.FeatureRepository
 import model.repositories.ProficiencyRepository
 import model.repositories.SpellRepository
@@ -88,16 +90,16 @@ class HomebrewFeatureViewModel(
         )
     }
 
-    suspend fun getOptions(id: Int): List<Feature> {
-        return featureRepository.getFeatureChoiceOptions(id)
+    fun getOptions(id: Int): Flow<List<NameAndIdPojo>> {
+        return featureRepository.getFeatureChoiceOptionsLive(id)
     }
 
-    suspend fun updateChoice(id: Int, choose: Choose) {
+    suspend fun updateChoice(id: Int, choose: Choose): Int {
         val choice = FeatureChoiceEntity(
             choose = choose,
         )
         choice.id = id
-        featureRepository.insertFeatureChoice(
+        return featureRepository.insertFeatureChoice(
             choice
         )
     }
@@ -159,8 +161,47 @@ class HomebrewFeatureViewModel(
 
 
             viewModelScope.launch {
-                featureRepository.getLiveFeature(id).collect {
-                    feature.value = it
+                featureRepository.getLiveFeature(id).collect { newValue ->
+                    feature.value = newValue
+
+                    // Apply data from the feature to the UI.
+                    if(featureName.value.isBlank()) {
+                        featureName.value = newValue.name
+                    }
+
+                    if(featureDesc.value.isBlank()) {
+                        featureDesc.value = newValue.description
+                    }
+
+                    if(newValue.grantsInfusions) grantsInfusions.value = true
+
+                    // Replacement ac
+                    newValue.ac?.let { ac ->
+                        replacesAc.value = true
+                        baseAc.value = ac.base.toString()
+                        dexMax.value = ac.dexMax.toString()
+                        wisMax.value = ac.wisMax.toString()
+                        conMax.value = ac.conMax.toString()
+                    }
+
+                    newValue.acBonus?.let {
+                        grantsAcBonus.value = true
+                        acBonus.value = it.toString()
+                    }
+
+                    if(newValue.expertises?.isNotEmpty() == true) {
+                        grantsExpertise.value = true
+                    }
+
+
+                    if(!newValue.languages.isNullOrEmpty()) {
+                        grantsLanguages.value = true
+                    }
+
+                    if(!newValue.proficiencies.isNullOrEmpty()) {
+                        grantsProficiencies.value = true
+                    }
+
                 }
             }
 
@@ -168,6 +209,11 @@ class HomebrewFeatureViewModel(
                 featureRepository.getFeatureSpells(id).collect {
                     if (it != null) {
                         spells.value = it
+
+                        // Update switch.
+                        if(it.isNotEmpty()) {
+                            grantsSpells.value = true
+                        }
                     }
                 }
             }
@@ -175,6 +221,10 @@ class HomebrewFeatureViewModel(
             viewModelScope.launch {
                 featureRepository.getFeatureChoiceEntities(id).collect {
                     featureChoices.emit(it)
+                    // Update switch.
+                    if(it.isNotEmpty()) {
+                        containsChoices.value = true
+                    }
                 }
             }
         }

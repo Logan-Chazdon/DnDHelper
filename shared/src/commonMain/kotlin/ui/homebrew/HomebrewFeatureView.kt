@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalFocusManager
@@ -29,9 +28,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import model.Choose
-import model.Feature
 import model.FeatureChoiceEntity
 import model.Proficiency
+import model.pojos.NameAndIdPojo
 import ui.SpellDetailsView
 import ui.newCharacter.AutoSave
 import ui.platformSpecific.IO
@@ -95,17 +94,18 @@ fun HomebrewFeatureView(
         viewModel.grantsSpells.value = !viewModel.spells.value.isNullOrEmpty()
     }
 
-    navController?.let {
-        AutoSave(
-            "homebrewFeature",
-            { id ->
-                viewModel.saveFeature()
-                id.value = viewModel.id
-            },
-            it,
-            true,
-        )
-    }
+
+    // Uses the id of the current feature to ensure that it triggers when we go to or from sub features.
+    AutoSave(
+        "homebrewFeature/$viewModel.id",
+        { id ->
+            viewModel.saveFeature()
+            id.value = viewModel.id
+        },
+        navController,
+        true,
+    )
+
     val spellsIsExpanded = remember {
         mutableStateOf(false)
     }
@@ -137,7 +137,7 @@ fun HomebrewFeatureView(
             it.name
         },
         isSelected = { spell ->
-            spells.value.firstOrNull { it.id == spell.id  } != null
+            spells.value.firstOrNull { it.id == spell.id } != null
         },
         checkFilter = { string, spell ->
             spell.name.contains(string, true) || spell.desc.contains(string, true)
@@ -462,7 +462,6 @@ class FeatureChoiceIndexCrossRef(
 )
 
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun FeatureChoiceView(
     choice: FeatureChoiceEntity,
@@ -470,7 +469,7 @@ private fun FeatureChoiceView(
     onNavigate: (Int) -> Unit,
     onNew: () -> Unit,
     onRemove: (Int) -> Unit,
-    getOptions: suspend (Int) -> List<Feature>,
+    getOptions: (Int) -> Flow<List<NameAndIdPojo>>,
     indexes: List<String>,
     selectedIndexes: SnapshotStateList<FeatureChoiceIndexCrossRef>,
     updateChoice: (Int, Choose) -> Unit
@@ -523,13 +522,7 @@ private fun FeatureChoiceView(
         }
 
         Column {
-            val options =
-                produceState(initialValue = emptyList<Feature>()) {
-                    launch(Dispatchers.IO) {
-                        value = getOptions(choice.id)
-                    }
-                }
-            options.value.forEach {
+            getOptions(choice.id).collectAsState(emptyList()).value.forEach {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -537,10 +530,10 @@ private fun FeatureChoiceView(
                     Text(
                         it.name.ifBlank { "Unnamed feature" },
                         modifier = Modifier.clickable {
-                            onNavigate(it.featureId)
+                            onNavigate(it.id)
                         }
                     )
-                    IconButton(onClick = { onDelete(it.featureId) }) {
+                    IconButton(onClick = { onDelete(it.id) }) {
                         Icon(Icons.Default.Delete, "Delete feature")
                     }
                 }

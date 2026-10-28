@@ -55,7 +55,7 @@ class NewCharacterConfirmBackgroundViewModel constructor(
                     characterId = id.value
                 )
 
-                value.languageChoices!!.forEach {
+                value.languageChoices?.forEach {
                     it.chosen = dropDownStates[it.name]?.getSelected(it.from) as List<Language>
                 }
                 value.equipmentChoices.forEach {

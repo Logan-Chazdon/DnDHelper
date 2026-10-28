@@ -190,9 +190,9 @@ fun Routing.featureService(db: Database, httpClient: HttpClient) {
                 owner = userInfo.id,
                 choiceId = body.getLong("choiceId"),
                 index = body.getString("index"),
-                levels = body.getString("levels"),
-                classes = body.getString("classes"),
-                schools = body.getString("schools"),
+                levels = body.optString("levels", null),
+                classes = body.optString("classes", null),
+                schools = body.optString("schools", null),
             )
             call.respondText(body.getLong("choiceId").toString())
         }

@@ -194,7 +194,7 @@ fun Routing.featureService(db: Database, httpClient: HttpClient) {
                 classes = body.getString("classes"),
                 schools = body.getString("schools"),
             )
-            call.respondText(body.getLong("id").toString())
+            call.respondText(body.getLong("choiceId").toString())
         }
     }
 

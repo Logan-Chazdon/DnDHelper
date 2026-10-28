@@ -382,7 +382,9 @@ fun HomebrewFeatureView(
                                             return@FeatureChoiceView viewModel.getOptions(id)
                                         },
                                         indexes = viewModel.featureIndexes.collectAsState(listOf()).value,
-                                        selectedIndexes = viewModel.selectedIndexes,
+                                        selectedIndexes = viewModel.selectedIndexes.getOrPut(
+                                            choice.id
+                                        ) { SnapshotStateList() },
                                         updateChoice = { id, choose ->
                                             scope.launch {
                                                 viewModel.updateChoice(id, choose)

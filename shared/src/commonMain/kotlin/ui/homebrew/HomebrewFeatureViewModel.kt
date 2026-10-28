@@ -1,15 +1,16 @@
 package ui.homebrew
 
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
 import model.*
 import model.pojos.NameAndIdPojo
@@ -42,11 +43,9 @@ class HomebrewFeatureViewModel(
             featureRepository.insertFeature(newFeature)
 
 
-            featureChoices.lastOrNull()?.forEach { entity ->
+            featureChoices.value.forEach { entity ->
                 featureRepository.clearFeatureChoiceIndexRefs(entity.id)
-                selectedIndexes.filter {
-                    it.choiceId == entity.id
-                }.forEach {
+                selectedIndexes[entity.id]?.forEach {
                     featureRepository.insertFeatureChoiceIndexCrossRef(
                         choiceId = it.choiceId,
                         index = it.index,
@@ -118,7 +117,8 @@ class HomebrewFeatureViewModel(
         )
     }
 
-    val selectedIndexes: SnapshotStateList<FeatureChoiceIndexCrossRef> = mutableStateListOf()
+    /**Map of choice ids to relevant indexes. */
+    val selectedIndexes: SnapshotStateMap<Int, SnapshotStateList<FeatureChoiceIndexCrossRef>> = mutableStateMapOf()
     val featureIndexes = featureRepository.getAllIndexes()
     val infusion = mutableStateOf<Infusion?>(null)
     val spells = mutableStateOf<List<Spell>>(emptyList())

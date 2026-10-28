@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 class Choose{
-    private var dynamicByLevel: List<Int>? = null
-    private var static: Int? = null
+    var dynamicByLevel: List<Int>? = null
+    var static: Int? = null
 
     constructor(dynamicByLevel: List<Int>) {
         this.dynamicByLevel = dynamicByLevel

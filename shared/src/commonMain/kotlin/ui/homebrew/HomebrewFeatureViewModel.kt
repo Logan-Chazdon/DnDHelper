@@ -1,5 +1,6 @@
 package ui.homebrew
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,7 +55,16 @@ class HomebrewFeatureViewModel(
                         schools = it.schools,
                     )
                 }
+
+                // Update the feature choice.
+                entity.choose = Choose(
+                    static = chooseStrings[entity.id]?.value?.toIntOrNull() ?: 1
+                )
+                featureRepository.insertFeatureChoice(entity)
             }
+
+
+
         }
     }
 
@@ -119,6 +129,9 @@ class HomebrewFeatureViewModel(
 
     /**Map of choice ids to relevant indexes. */
     val selectedIndexes: SnapshotStateMap<Int, SnapshotStateList<FeatureChoiceIndexCrossRef>> = mutableStateMapOf()
+    /**Map of choice id to choice choose string */
+    val chooseStrings: SnapshotStateMap<Int, MutableState<String>> = mutableStateMapOf()
+
     val featureIndexes = featureRepository.getAllIndexes()
     val infusion = mutableStateOf<Infusion?>(null)
     val spells = mutableStateOf<List<Spell>>(emptyList())

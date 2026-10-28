@@ -35,6 +35,7 @@ import ui.SpellDetailsView
 import ui.newCharacter.AutoSave
 import ui.platformSpecific.IO
 
+@OptIn(ExperimentalStdlibApi::class)
 @Composable
 fun HomebrewFeatureView(
     viewModel: HomebrewFeatureViewModel,
@@ -389,7 +390,8 @@ fun HomebrewFeatureView(
                                             scope.launch {
                                                 viewModel.updateChoice(id, choose)
                                             }
-                                        }
+                                        },
+                                        choose = viewModel.chooseStrings.getOrPutIfMissing(choice.id) { mutableStateOf((choice.choose.static ?: 1).toString()) }
                                     )
                                 }
                             }
@@ -474,12 +476,10 @@ private fun FeatureChoiceView(
     getOptions: (Int) -> Flow<List<NameAndIdPojo>>,
     indexes: List<String>,
     selectedIndexes: SnapshotStateList<FeatureChoiceIndexCrossRef>,
-    updateChoice: (Int, Choose) -> Unit
+    updateChoice: (Int, Choose) -> Unit,
+    choose: MutableState<String>
 ) {
     val focusManager = LocalFocusManager.current
-    val choose = remember {
-        mutableStateOf(choice.choose.num(1).toString())
-    }
     val expanded = remember {
         mutableStateOf(false)
     }

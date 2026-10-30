@@ -26,7 +26,9 @@ CREATE TABLE IF NOT EXISTS races (
 );
 
 CREATE TRIGGER IF NOT EXISTS cascade_delete_races AFTER DELETE
-ON races FOR EACH ROW BEGIN
+ON races FOR EACH ROW
+WHEN old.owner IS NOT NULL
+ BEGIN
     DELETE FROM CharacterRaceCrossRef WHERE CharacterRaceCrossRef.raceId = old.raceId AND CharacterRaceCrossRef.owner IS old.owner;
     DELETE FROM RaceChoiceEntity WHERE RaceChoiceEntity.raceId = old.raceId AND RaceChoiceEntity.owner IS old.owner;
     DELETE FROM RaceChoiceEntity WHERE RaceChoiceEntity.raceId = old.raceId AND RaceChoiceEntity.owner IS old.owner;

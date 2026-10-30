@@ -22,7 +22,9 @@ CREATE TABLE IF NOT EXISTS classes (
 );
 
 CREATE TRIGGER IF NOT EXISTS cascade_delete_classes AFTER DELETE
-ON classes FOR EACH ROW BEGIN
+ON classes FOR EACH ROW
+ WHEN old.owner IS NOT NULL
+    BEGIN
     DELETE FROM CharacterClassCrossRef WHERE CharacterClassCrossRef.characterId = old.id AND CharacterClassCrossRef.owner IS old.owner;
     DELETE FROM ClassChoiceEntity WHERE ClassChoiceEntity.characterId = old.id AND ClassChoiceEntity.owner IS old.owner;
     DELETE FROM ClassFeatCrossRef WHERE ClassFeatCrossRef.characterId = old.id AND ClassFeatCrossRef.owner IS old.owner;

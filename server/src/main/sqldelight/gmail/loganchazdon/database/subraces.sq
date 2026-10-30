@@ -20,7 +20,9 @@ CREATE TABLE IF NOT EXISTS subraces (
 );
 
 CREATE TRIGGER IF NOT EXISTS cascade_delete_subraces AFTER DELETE
-ON subraces FOR EACH ROW BEGIN
+ON subraces FOR EACH ROW
+WHEN old.owner IS NOT NULL
+ BEGIN
     DELETE FROM CharacterSubraceCrossRef WHERE CharacterSubraceCrossRef.subraceId = old.id AND CharacterSubraceCrossRef.owner IS old.owner;
     DELETE FROM RaceSubraceCrossRef WHERE RaceSubraceCrossRef.subraceId = old.id AND RaceSubraceCrossRef.owner IS old.owner;
     DELETE FROM SubraceChoiceEntity WHERE SubraceChoiceEntity.subraceId = old.id AND SubraceChoiceEntity.owner IS old.owner;

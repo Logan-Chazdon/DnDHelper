@@ -121,10 +121,10 @@ setHp:
 UPDATE characters SET currentHp = :hp WHERE id IS :id AND characterOwner IS :owner;
 
 updateDeathSaveSuccesses:
-UPDATE characters SET positiveDeathSaves = :successes WHERE id IS :id AND characterOwner IS :owner;
+UPDATE characters SET positiveDeathSaves = positiveDeathSaves +:successes WHERE id IS :id AND characterOwner IS :owner;
 
 updateDeathSaveFailures:
-UPDATE characters SET negativeDeathSaves = :failures WHERE id IS :id AND characterOwner IS :owner;
+UPDATE characters SET negativeDeathSaves = negativeDeathSaves + :failures WHERE id IS :id AND characterOwner IS :owner;
 
 updateSpellSlots:
 UPDATE characters SET spellSlots = :spellSlots WHERE id IS:id AND characterOwner IS :owner;

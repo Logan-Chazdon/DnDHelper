@@ -35,11 +35,11 @@ class CombatViewModel(
     }
 
     suspend fun updateDeathSaveSuccesses(it: Boolean) {
-        repository.updateDeathSaveSuccesses(character.value?.id, it)
+        repository.updateDeathSaveSuccesses(character.value.id, it)
     }
 
     suspend fun updateDeathSaveFailures(it: Boolean) {
-        repository.updateDeathSaveFailures(character.value?.id, it)
+        repository.updateDeathSaveFailures(character.value.id, it)
     }
 
     fun getCastingOptions(spell: Spell): List<Pair<Int, String>> {

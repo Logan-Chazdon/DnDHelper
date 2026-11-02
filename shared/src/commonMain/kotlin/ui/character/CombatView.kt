@@ -280,7 +280,7 @@ fun CombatView(viewModel: CombatViewModel) {
 
                 DeathSavesView(
                     type = "Success",
-                    num = viewModel.character.collectAsState().value?.positiveDeathSaves,
+                    num = viewModel.character.collectAsState().value.positiveDeathSaves,
                     onClick = {
                         scope.launch(Dispatchers.IO) {
                             viewModel.updateDeathSaveSuccesses(it)
@@ -290,7 +290,7 @@ fun CombatView(viewModel: CombatViewModel) {
 
                 DeathSavesView(
                     type = "Fail",
-                    num = viewModel.character.collectAsState().value?.negativeDeathSaves,
+                    num = viewModel.character.collectAsState().value.negativeDeathSaves,
                     onClick = {
                         scope.launch(Dispatchers.IO) {
                             viewModel.updateDeathSaveFailures(it)

@@ -773,18 +773,18 @@ class CharacterRepository {
         }
     }
 
-    suspend fun updateDeathSaveSuccesses(id: Int?, it: Boolean) {
+    suspend fun updateDeathSaveSuccesses(id: Int, it: Boolean) {
         val sign = if (it) 1 else -1
 
-        characterSyncManager.postDeathSaveSuccess(id!!, sign)
+        characterSyncManager.postDeathSaveSuccess(id, sign)
         characterDao.updateDeathSaveSuccesses(id, sign)
     }
 
-    suspend fun updateDeathSaveFailures(id: Int?, it: Boolean) {
+    suspend fun updateDeathSaveFailures(id: Int, it: Boolean) {
         val sign = if (it) 1 else -1
 
-        characterSyncManager.postDeathSaveFailures(id!!, sign)
-        characterDao.updateDeathSaveFailures(id, -sign)
+        characterSyncManager.postDeathSaveFailures(id, sign)
+        characterDao.updateDeathSaveFailures(id, sign)
     }
 
     suspend fun insertSpellSlots(spellSlots: List<Resource>, id: Int) {

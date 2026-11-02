@@ -878,7 +878,7 @@
         },
         {
             "type" : "item",
-            "name" : "Case, Crowwbow Bolt",
+            "name" : "Case, Crossbow Bolt",
             "desc" : "This wooden case can hold up to twenty crossbow bolts.",
             "weight" : 1,
             "cost": {

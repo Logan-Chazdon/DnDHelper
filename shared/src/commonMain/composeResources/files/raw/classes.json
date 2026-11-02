@@ -325,6 +325,33 @@
                             "index": "simple_weapons"
                         }
                     ]
+                },
+                {
+                    "name": "A light crossbow",
+                    "index": "Crossbow, Light"
+                },
+                {
+                    "name": "20 bolts"
+                },
+                {
+                    "name": "Studded leather armor or scale mail.",
+                    "choose": 1,
+                    "from": [
+                        {
+                            "name": "Studded leather",
+                            "index": "studded leather"
+                        },
+                        {
+                            "name": "scale mail",
+                            "index": "scale mail"
+                        }
+                    ]
+                },
+                {
+                    "index" : "Thieve's Tools"
+                },
+                {
+                    "index" : "Dungeoneer's Pack"
                 }
             ],
             "subclasses": [
@@ -771,13 +798,50 @@
             ],
             "equipment": [
                 {
-                    "name": "Any two simple weapons",
+                    "name": "A greataxe or any martial melee weapon",
+                    "choose" : 1,
+                    "from" :  [
+                        {
+                            "index" : "Greataxe"
+                        },
+                        {
+                            "index": "martial_weapons"
+                        }
+                    ]
+                },
+                {
+                    "name": "Two handaxes or any two simple weapons",
                     "choose": 2,
                     "from": [
                         {
                             "index": "simple_weapons"
-                        }
+                        },
+                        [
+                            {
+                                "name": "Handaxe",
+                                "index": "Handaxe"
+                            },
+                            {
+                                "name": "Handaxe",
+                                "index": "Handaxe"
+                            }
+                        ]
                     ]
+                },
+                {
+                    "index" : "Explorer's Pack"
+                },
+                {
+                    "index": "Javelin"
+                },
+                {
+                    "index": "Javelin"
+                },
+                {
+                    "index": "Javelin"
+                },
+                {
+                    "index": "Javelin"
                 }
             ],
             "features": [
@@ -2147,16 +2211,25 @@
                     ]
                 },
                 {
-                    "name": "A priest\u2019s pack or an explorer\u2019s pack",
+                    "name": "A priest's pack or an explorer's pack",
                     "choose": 1,
                     "from": [
                         {
-                            "name": "priest\u2019s pack"
+                            "name": "priest's pack",
+                            "index": "priest's pack"
                         },
                         {
-                            "name": "explorer\u2019s pack"
+                            "name": "explorer's pack",
+                            "index": "explorer's pack"
                         }
                     ]
+                },
+                {
+                    "index" : "Shield"
+                },
+                {
+                    "name" : "A holy symbol",
+                    "index": "holy symbol"
                 }
             ],
             "features": [
@@ -6014,7 +6087,8 @@
                     ]
                 },
                 {
-                    "name": "10 darts"
+                    "name": "10 Darts",
+                    "index": "Dart"
                 }
             ],
             "subclasses": [
@@ -6659,17 +6733,8 @@
             ],
             "equipment": [
                 {
-                    "name": "A martial weapon of your choice.",
-                    "choose": 1,
-                    "from": [
-                        {
-                            "index": "martial_weapons"
-                        }
-                    ]
-                },
-                {
-                    "name": "A martial weapon or a shield.",
-                    "choose": 1,
+                    "name": "A martial weapon and a shield or two martial weapons",
+                    "choose": 2,
                     "from": [
                         {
                             "index": "martial_weapons"
@@ -6684,7 +6749,8 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "Five javalins"
+                            "name": "Five javalins",
+                            "index" : "Javelin"
                         },
                         {
                             "index": "simple_weapons",
@@ -6697,10 +6763,12 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "A priest's pack"
+                            "name": "A priest's pack",
+                            "index": "priest's pack"
                         },
                         {
-                            "name": "An explorer's pack"
+                            "name": "An explorer's pack",
+                            "index": "explorer's pack"
                         }
                     ]
                 },
@@ -7678,7 +7746,8 @@
                             }
                         ],
                         {
-                            "index": "simple_melee_weapons"
+                            "index": "simple_weapons",
+                            "bound": "melee"
                         }
                     ]
                 },
@@ -7687,10 +7756,12 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "A dungeoneer's pack"
+                            "name": "A dungeoneer's pack",
+                            "index": "dungeoneer's pack"
                         },
                         {
-                            "name": "An explorer's pack"
+                            "name": "An explorer's pack",
+                            "index": "explorer's pack"
                         }
                     ]
                 },
@@ -8552,13 +8623,16 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "A burglar's pack"
+                            "name": "A burglar's pack",
+                            "index": "burglar's pack"
                         },
                         {
-                            "name": "A dungeoneer's pack"
+                            "name": "A dungeoneer's pack",
+                            "index": "dungeoneer's pack"
                         },
                         {
-                            "name": "An explorer's pack"
+                            "name": "An explorer's pack",
+                            "index": "explorer's pack"
                         }
                     ]
                 },
@@ -8575,7 +8649,8 @@
                     "index": "dagger"
                 },
                 {
-                    "name": "Thieves' tools"
+                    "name": "Thieve's tools",
+                    "index": "Thieve's tools"
                 }
             ],
             "subclasses": [
@@ -9445,10 +9520,12 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "A dungeoneer's pack"
+                            "name": "A dungeoneer's pack",
+                            "index": "dungeoneer's pack"
                         },
                         {
-                            "name": "An explorer's pack"
+                            "name": "An explorer's pack",
+                            "index": "explorer's pack"
                         }
                     ]
                 },
@@ -10240,15 +10317,18 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "A scholar's pack"
+                            "name": "A scholar's pack",
+                            "index": "scholar's pack"
                         },
                         {
-                            "name": "A dungeoneer's pack"
+                            "name": "A dungeoneer's pack",
+                            "index": "dungeoneer's pack"
                         }
                     ]
                 },
                 {
-                    "index": "Leather armor"
+                    "name": "Leather armor",
+                    "index" : "Leather"
                 },
                 {
                     "name": "Any simple weapon",
@@ -11327,12 +11407,17 @@
                     "choose": 1,
                     "from": [
                         {
-                            "name": "A scholar's pack"
+                            "name": "A scholar's pack",
+                            "index": "scholar's pack"
                         },
                         {
-                            "name": "An explorer's pack"
+                            "name": "An explorer's pack",
+                            "index": "explorer's pack"
                         }
                     ]
+                },
+                {
+                    "index": "Spellbook"
                 }
             ],
             "subclasses": [

@@ -57,7 +57,7 @@ class ServerDataSource(db: Database) {
         val dataSource = SharedDataSource(
             res = StringFileResolver(
                 getString = { path ->
-                    File("shared/src/androidMain/res/raw/$path").readText()
+                    File("shared/src/commonMain/composeResources/files/raw/$path").readText()
                 }
             ),
             featureManager = FeatureManager(

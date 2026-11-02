@@ -57,6 +57,8 @@ class NewCharacterConfirmClassViewModel constructor(
     val maxGoldRolled = mutableStateOf(1)
     val minGoldRolled = mutableStateOf(1)
 
+    /** Used to avoid overriding new changes if the user causes a database emission.  */
+    var hasAppliedOldChoices = false
 
     init {
         viewModelScope.launch {
@@ -76,14 +78,20 @@ class NewCharacterConfirmClassViewModel constructor(
             }
         }
 
+
         viewModelScope.launch {
-            character.asSharedFlow().collect {
-                hasBaseClass.value = if (it.hasBaseClass) {
+            character.asSharedFlow().collect { char ->
+                hasBaseClass.value = if (char.hasBaseClass) {
                     //If the baseclass is the current class return false.
-                    it.classes[clazz.first().name]
+                    char.classes[clazz.first().name]
                         ?.isBaseClass != true
                 } else {
                     false
+                }
+
+
+                if (char.id != 0 && !hasAppliedOldChoices) {
+                    applyAlreadySelectedChoices(char)
                 }
             }
         }
@@ -119,7 +127,9 @@ class NewCharacterConfirmClassViewModel constructor(
                 // This allows one featureChoice to have the same feature chosen multiple times.
                 // We then propogate this index down the choice tree so that we can match the following choices and features correcty.
                 // Note that this does not work with nested indexes.
-                val index = if(index == 0) choice.chosen?.subList(0, max(i, 0))?.count { it.featureId == chosen.featureId } ?: 0 else index
+                val index =
+                    if (index == 0) choice.chosen?.subList(0, max(i, 0))?.count { it.featureId == chosen.featureId }
+                        ?: 0 else index
 
                 characterRepository.insertFeatureChoiceChoiceEntity(
                     featureId = chosen.featureId,
@@ -505,189 +515,189 @@ class NewCharacterConfirmClassViewModel constructor(
         return profs
     }
 
-    suspend fun applyAlreadySelectedChoices() {
-        val value = clazz.lastOrNull()
-        val featNamesValue = featNames.lastOrNull()
-        if (value != null) {
-            character.value?.classes
-                ?.get(value?.name)?.let { clazzWithChoices ->
-                    //Apply level choice.
-                    levels.value = TextFieldValue(clazzWithChoices.level.toString())
+    suspend fun applyAlreadySelectedChoices(char: Character) {
+        val value = clazz.first { it.id != 0}
+        val featNamesValue = featNames.first { it.isNotEmpty() }
 
-                    //Apply feature choices.
-                    clazzWithChoices.levelPath?.filter { it.grantedAtLevel <= clazzWithChoices.level }
-                        ?.forEachIndexed { index, feature ->
-                            feature.choices?.forEachIndexed { choiceIndex, choice ->
-                                val featureToPass =
-                                    clazzWithChoices.levelPath?.filter { it.grantedAtLevel <= clazzWithChoices.level }
-                                        ?.get(index)
-                                        ?.copy()?.run {
-                                            val featureWithOptions =
-                                                value!!.levelPath!!.first { it.featureId == this.featureId }
-                                            this.choices?.forEachIndexed { choiceIndex, it ->
-                                                it.chosen = feature.choices!![choiceIndex].chosen
-                                                it.options = featureWithOptions.choices?.get(choiceIndex)?.options
-                                            }
-                                            this
-                                        }
+        char.classes[value.name]?.let { clazzWithChoices ->
+            //Apply level choice.
+            levels.value = TextFieldValue(clazzWithChoices.level.toString())
 
-                                featureToPass?.let {
-                                    featureDropdownStates.getDropDownState(
-                                        choiceIndex = choiceIndex,
-                                        feature = it,
-                                        character = character.value,
-                                        level = clazzWithChoices.level,
-                                        assumedClass = null,
-                                        assumedSpells = listOf(),
-                                        assumedFeatures = listOf(),
-                                        assumedProficiencies = listOf(),
-                                        assumedStatBonuses = null
-                                    )
-                                }
-                            }
-                        }
-
-
-                    //Apply base class choice
-                    isBaseClass.value = clazzWithChoices.isBaseClass
-                    if (isBaseClass.value) {
-                        //Apply proficiency choices
-                        clazzWithChoices.proficiencyChoices.forEach { choice ->
-                            //Get or create the drop down state for the choice.
-                            val names = mutableListOf<String>()
-                            for (item in choice.from) {
-                                names.add(item.name.toString())
-                            }
-                            val state = dropDownStates.getDropDownState(
-                                key = choice.name,
-                                maxSelections = choice.choose,
-                                names = names,
-                                choiceName = choice.name
-                            )
-
-                            //Apply data from the choice.
-                            val selectedNames = mutableListOf<String>()
-                            choice.chosen.forEach {
-                                selectedNames.add(it.name.toString())
-                            }
-                            state.setSelected(selectedNames)
-                        }
-
-                        if (clazzWithChoices.tookGold == true) {
-                            //Apply gold choices.
-                            takeGold.value = true
-                            goldRolled.value = clazzWithChoices.totalNumOnGoldDie.toString()
-                        } else {
-                            //Apply equipment choices.
-                            clazzWithChoices.equipmentChoices.forEach { choice ->
-                                //Get or create the drop down state for the choice.
-                                val names = mutableListOf<String>()
-                                for (item in choice.from) {
-                                    item.allNames.let { names.add(it) }
-                                }
-
-                                val state = dropDownStates.getDropDownState(
-                                    key = choice.name,
-                                    maxSelections = choice.choose,
-                                    names = names,
-                                    choiceName = choice.name
-                                )
-                                //Apply data from the choice.
-                                val selectedIndexes = mutableListOf<Int>()
-                                choice.chosen?.forEach {
-                                    selectedIndexes.add(choice.from.indexOf(it))
-                                }
-                                state.setSelected(selectedIndexes)
-                            }
-                        }
-                    }
-
-                    //Apply spell class choices.
-                    if (clazzWithChoices.spellCasting?.type != 0.0) {
-                        clazzWithChoices.spellCasting?.known?.let { pairs -> classSpells.addAll(pairs.map { it.first }) }
-                    }
-                    clazzWithChoices.pactMagic?.let {
-                        classSpells.addAll(it.known)
-                    }
-
-                    //Apply feat and asi choices.
-                    clazzWithChoices.featsGranted?.forEachIndexed { i, it ->
-                        isFeat.add(i, true)
-                        featNamesValue?.let { featNames ->
-                            featDropDownStates
-                                .getDropDownState(
-                                    key = i,
-                                    maxSelections = 1,
-                                    names = featNames as MutableList<String>,
-                                    choiceName = "Feat"
-                                )
-                        }?.setSelected(mutableListOf(it.name))
-
-                        it.features?.forEach { feature ->
-                            feature.choices?.forEachIndexed { index, choice ->
-                                val selected = choice.chosen.run {
-                                    val result = mutableListOf<Int>()
-                                    this?.forEach {
-                                        result.add(it.featureId)
+            //Apply feature choices.
+            clazzWithChoices.levelPath?.filter { it.grantedAtLevel <= clazzWithChoices.level }
+                ?.forEachIndexed { index, feature ->
+                    feature.choices?.forEachIndexed { choiceIndex, choice ->
+                        val featureToPass =
+                            clazzWithChoices.levelPath?.filter { it.grantedAtLevel <= clazzWithChoices.level }
+                                ?.get(index)
+                                ?.copy()?.run {
+                                    val featureWithOptions =
+                                        value!!.levelPath!!.first { it.featureId == this.featureId }
+                                    this.choices?.forEachIndexed { choiceIndex, it ->
+                                        it.chosen = feature.choices!![choiceIndex].chosen
+                                        it.options = featureWithOptions.choices?.get(choiceIndex)?.options
                                     }
-                                    result
+                                    this
                                 }
 
-                                featChoiceDropDownStates.getDropDownState(
-                                    choiceIndex = it.id,
-                                    feature = feature,
-                                    character = null,
-                                    assumedProficiencies = emptyList(),
-                                    level = 1,
-                                    assumedClass = null,
-                                    assumedSpells = emptyList(),
-                                    assumedStatBonuses = emptyMap(),
-                                    assumedFeatures = emptyList(),
-                                    overrideKey = null
-                                ).selectedList.addAll(selected)
-                            }
-                        }
-                    }
-                    val offset = isFeat.size
-                    clazzWithChoices.abilityImprovementsGranted.forEachIndexed { i, it ->
-                        isFeat.add(i + offset, false)
-                        val state = absDropDownStates
-                            .getDropDownState(
-                                key = i,
-                                maxSelections = 2,
-                                names = CharacterRepository.statNames as MutableList<String>,
-                                choiceName = "Ability Score Improvement",
-                                maxOfSameSelection = 2
+                        featureToPass?.let {
+                            featureDropdownStates.getDropDownState(
+                                choiceIndex = choiceIndex,
+                                feature = it,
+                                character = character.value,
+                                level = clazzWithChoices.level,
+                                assumedClass = null,
+                                assumedSpells = listOf(),
+                                assumedFeatures = listOf(),
+                                assumedProficiencies = listOf(),
+                                assumedStatBonuses = null
                             )
-                        val selectedList = mutableListOf<Pair<String, Int>>()
-                        it.forEach { entry ->
-                            val key = CharacterRepository.statNames.first {
-                                it.substring(0..2) == entry.key
-                            }
-                            selectedList.add(
-                                Pair(key, entry.value)
-                            )
-                        }
-                        state.setSelected(selectedList)
-                    }
-
-                    //Apply subclass choices.
-                    clazzWithChoices.subclass?.let { subclass ->
-                        //Set the subclass
-                        val state = mSubclassDropDownState
-                        state?.setSelected(listOf(subclass.name))
-
-                        //Apply subclass spell choices.
-                        if (clazzWithChoices.spellCasting?.type != 0.0) {
-                            clazzWithChoices.spellCasting?.known?.let { pairs -> subclassSpells.addAll(pairs.map { it.first }) }
-                        }
-                        clazzWithChoices.pactMagic?.let {
-                            subclassSpells.addAll(it.known)
                         }
                     }
                 }
+
+
+            //Apply base class choice
+            isBaseClass.value = clazzWithChoices.isBaseClass
+            if (isBaseClass.value) {
+                //Apply proficiency choices
+                clazzWithChoices.proficiencyChoices.forEach { choice ->
+                    //Get or create the drop down state for the choice.
+                    val names = mutableListOf<String>()
+                    for (item in choice.from) {
+                        names.add(item.name.toString())
+                    }
+                    val state = dropDownStates.getDropDownState(
+                        key = choice.name,
+                        maxSelections = choice.choose,
+                        names = names,
+                        choiceName = choice.name
+                    )
+
+                    //Apply data from the choice.
+                    val selectedNames = mutableListOf<String>()
+                    choice.chosen.forEach {
+                        selectedNames.add(it.name.toString())
+                    }
+                    state.setSelected(selectedNames)
+                }
+
+                if (clazzWithChoices.tookGold == true) {
+                    //Apply gold choices.
+                    takeGold.value = true
+                    goldRolled.value = clazzWithChoices.totalNumOnGoldDie.toString()
+                } else {
+                    //Apply equipment choices.
+                    clazzWithChoices.equipmentChoices.forEach { choice ->
+                        //Get or create the drop down state for the choice.
+                        val names = mutableListOf<String>()
+                        for (item in choice.from) {
+                            item.allNames.let { names.add(it) }
+                        }
+
+                        val state = dropDownStates.getDropDownState(
+                            key = choice.name,
+                            maxSelections = choice.choose,
+                            names = names,
+                            choiceName = choice.name
+                        )
+                        //Apply data from the choice.
+                        val selectedIndexes = mutableListOf<Int>()
+                        choice.chosen?.forEach {
+                            selectedIndexes.add(choice.from.indexOf(it))
+                        }
+                        state.setSelected(selectedIndexes)
+                    }
+                }
+            }
+
+            //Apply spell class choices.
+            if (clazzWithChoices.spellCasting?.type != 0.0) {
+                clazzWithChoices.spellCasting?.known?.let { pairs -> classSpells.addAll(pairs.map { it.first }) }
+            }
+            clazzWithChoices.pactMagic?.let {
+                classSpells.addAll(it.known)
+            }
+
+            //Apply feat and asi choices.
+            clazzWithChoices.featsGranted?.forEachIndexed { i, it ->
+                isFeat.add(i, true)
+                featNamesValue?.let { featNames ->
+                    featDropDownStates
+                        .getDropDownState(
+                            key = i,
+                            maxSelections = 1,
+                            names = featNames as MutableList<String>,
+                            choiceName = "Feat"
+                        )
+                }?.setSelected(mutableListOf(it.name))
+
+                it.features?.forEach { feature ->
+                    feature.choices?.forEachIndexed { index, choice ->
+                        val selected = choice.chosen.run {
+                            val result = mutableListOf<Int>()
+                            this?.forEach {
+                                result.add(it.featureId)
+                            }
+                            result
+                        }
+
+                        featChoiceDropDownStates.getDropDownState(
+                            choiceIndex = it.id,
+                            feature = feature,
+                            character = null,
+                            assumedProficiencies = emptyList(),
+                            level = 1,
+                            assumedClass = null,
+                            assumedSpells = emptyList(),
+                            assumedStatBonuses = emptyMap(),
+                            assumedFeatures = emptyList(),
+                            overrideKey = null
+                        ).selectedList.addAll(selected)
+                    }
+                }
+            }
+            val offset = isFeat.size
+            clazzWithChoices.abilityImprovementsGranted.forEachIndexed { i, it ->
+                isFeat.add(i + offset, false)
+                val state = absDropDownStates
+                    .getDropDownState(
+                        key = i,
+                        maxSelections = 2,
+                        names = CharacterRepository.statNames as MutableList<String>,
+                        choiceName = "Ability Score Improvement",
+                        maxOfSameSelection = 2
+                    )
+                val selectedList = mutableListOf<Pair<String, Int>>()
+                it.forEach { entry ->
+                    val key = CharacterRepository.statNames.first {
+                        it.substring(0..2) == entry.key
+                    }
+                    selectedList.add(
+                        Pair(key, entry.value)
+                    )
+                }
+                state.setSelected(selectedList)
+            }
+
+            //Apply subclass choices.
+            clazzWithChoices.subclass?.let { subclass ->
+                //Set the subclass
+                val state = mSubclassDropDownState
+                state?.setSelected(listOf(subclass.name))
+
+                //Apply subclass spell choices.
+                if (clazzWithChoices.spellCasting?.type != 0.0) {
+                    clazzWithChoices.spellCasting?.known?.let { pairs -> subclassSpells.addAll(pairs.map { it.first }) }
+                }
+                clazzWithChoices.pactMagic?.let {
+                    subclassSpells.addAll(it.known)
+                }
+            }
+            hasAppliedOldChoices = true
         }
     }
+
 
     fun toNumber(textFieldValue: MutableState<TextFieldValue>): Int {
         return try {

@@ -24,7 +24,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavController
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.launch
 import model.Feature
 import model.Proficiency
@@ -89,15 +88,6 @@ fun ConfirmClassView(
     ) {
         launch(Dispatchers.IO) {
             value = viewModel.calculateAssumedSpells()
-        }
-    }
-
-    LaunchedEffect(
-        viewModel.character.collectAsState().value.id,
-        viewModel.featNames.collectAsState(emptyList()).value
-    ) {
-        if (viewModel.character.value.id != 0 && viewModel.featNames.lastOrNull() != null) {
-            viewModel.applyAlreadySelectedChoices()
         }
     }
 

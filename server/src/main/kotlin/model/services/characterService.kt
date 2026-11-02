@@ -219,7 +219,7 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
         }
     }
 
-    delete("character/deleteClass/{characterId}/{classId}") {
+    delete("character/deleteClass") {
         getSession(call)?.let { session ->
             val userInfo = getUserInfo(httpClient, session, call)
             db.characterClassCrossRefQueries.delete(
@@ -227,6 +227,13 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
                 classId = call.parameters["classId"]!!.toLong(),
                 owner = userInfo.id
             )
+
+            db.classChoiceEntityQueries.delete(
+                characterId = call.parameters["characterId"]!!.toLong(),
+                classId = call.parameters["classId"]!!.toLong(),
+                owner = userInfo.id
+            )
+
             call.respond(HttpStatusCode.OK, "Item deleted")
         }
     }
@@ -494,7 +501,7 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
                 frame as? Frame.Text ?: continue
                 val receivedText = frame.readText()
                 try {
-                    db.characterViewQueries.getById(receivedText.toLong(), owner = userInfo.id).asFlow().collect {
+                    db.characterViewQueries.getById(id = receivedText.toLong(), owner = userInfo.id).asFlow().collect {
                         val character = serializeUnfilledCharacter(it.executeAsOne())
 
                         //Send the converted json.

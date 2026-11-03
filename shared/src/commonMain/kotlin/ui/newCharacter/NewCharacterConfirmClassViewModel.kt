@@ -72,9 +72,9 @@ class NewCharacterConfirmClassViewModel constructor(
 
         viewModelScope.launch {
             clazz.collect {
-                goldRolled.value = (clazz.firstOrNull()?.startingGoldD4s?.times(2) ?: 4).toString()
-                maxGoldRolled.value = clazz.lastOrNull()?.startingGoldD4s?.times(4) ?: 0
-                minGoldRolled.value = clazz.lastOrNull()?.startingGoldD4s?.times(1) ?: 0
+                goldRolled.value = it.startingGoldD4s.times(2).toString()
+                maxGoldRolled.value = it.startingGoldD4s.times(4)
+                minGoldRolled.value = it.startingGoldD4s.times(1)
             }
         }
 

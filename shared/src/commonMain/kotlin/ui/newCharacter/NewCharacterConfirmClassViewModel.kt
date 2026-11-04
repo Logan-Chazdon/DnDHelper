@@ -437,9 +437,9 @@ class NewCharacterConfirmClassViewModel constructor(
     }
 
     suspend fun calculateAssumedSpells(): List<Spell> {
-        val featValue = feats.lastOrNull() ?: emptyList()
+        val featValue = feats.drop(1).first()
         val result = mutableListOf<Spell>()
-        character.value?.let { characterRepository.getSpellsForCharacter(it) }?.let {
+        character.value.let { characterRepository.getSpellsForCharacter(it) }.let {
             it.forEach { (_, spells) ->
                 spells.forEach { (_, spell) ->
                     result.add(spell)

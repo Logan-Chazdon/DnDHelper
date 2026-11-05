@@ -2,10 +2,10 @@ package ui.newCharacter
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
-import model.Character
+import kotlinx.coroutines.flow.transform
+import model.Class
 import model.repositories.CharacterRepository
 import model.repositories.ClassRepository
 import org.koin.core.annotation.KoinViewModel
@@ -19,17 +19,9 @@ class NewCharacterClassViewModel constructor(
     val id : MutableStateFlow<Int>
 ) : ViewModel() {
     var classes = classRepository.getClasses()
-    val character =  MutableStateFlow(Character())
-
-
-    init {
-        viewModelScope.launch {
-            id.collect {
-                characterRepository.getLiveCharacterById(
-                    it,
-                    character
-                )
-            }
+    val characterClasses : Flow<List<Class>> = id.transform { id ->
+        characterRepository.getLiveCharacterClasses(id).collect {
+            emit(it)
         }
     }
 

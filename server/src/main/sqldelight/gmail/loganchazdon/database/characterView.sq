@@ -54,11 +54,8 @@ LEFT JOIN background
     ON background.backgroundid = CharacterBackgroundCrossRef.backgroundId 
     AND (background.backgroundOwner = CharacterBackgroundCrossRef.owner OR background.backgroundOwner IS NULL);
 
-/** This joins CharacterClassCrossRef for obserability.*/
 getById:
 SELECT characterView.* FROM characterView
- LEFT JOIN CharacterClassCrossRef ON characterView.id IS CharacterClassCrossRef.characterId
- AND CharacterClassCrossRef.owner IS :owner
  WHERE id = :id AND characterOwner = :owner;
 
 selectAllFor:

@@ -16,3 +16,10 @@ DELETE FROM CharacterClassCrossRef WHERE characterId = :characterId AND classId 
 
 selectRefsFor:
 SELECT characterId, classId FROM CharacterClassCrossRef WHERE owner = :owner;
+
+selectCharacterClasses:
+SELECT classes.*, ClassChoiceEntity.isBaseClass, ClassChoiceEntity.level FROM classes
+JOIN ClassChoiceEntity ON
+ClassChoiceEntity.owner IS :owner
+AND ClassChoiceEntity.classId IS classes.id
+WHERE characterId IS :id;

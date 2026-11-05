@@ -78,7 +78,8 @@ class CharacterService(client: HttpClient) : Service(client = client) {
         InsertCharacterFeatureState("$PATH/insertCharacterFeatureState"),
         InsertFeatChoiceChoice("$PATH/insertFeatChoiceChoice"),
         FeatFeaturesWithoutOptions("$PATH/featFeaturesWithoutOptions"),
-        InfusionIndex("$PATH/infusionIndex")
+        InfusionIndex("$PATH/infusionIndex"),
+        CharacterClassesLive("$PATH/characterClassesLive")
     }
 
     companion object {
@@ -588,5 +589,9 @@ class CharacterService(client: HttpClient) : Service(client = client) {
             append("characterId", characterId.toString())
             append("featureId", featureId.toString())
         }.bodyAsText().toInt()
+    }
+
+    fun getLiveCharacterClasses(id: Int) : Flow<List<Class>>{
+        return getWebsocketFlow(id, Paths.CharacterClassesLive.path)
     }
 }

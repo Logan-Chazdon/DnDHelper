@@ -1,5 +1,6 @@
 package model.database.daos
 
+import kotlinx.coroutines.flow.Flow
 import model.*
 import services.CharacterService
 
@@ -133,5 +134,9 @@ class CharacterDaoImpl(characterService: CharacterService) : CharacterDao(charac
 
     override suspend fun getInfusionIndex(characterId: Int, featureId: Int): Int {
         return characterService.getInfusionIndex(characterId, featureId)
+    }
+
+    override fun getLiveCharacterClasses(id: Int): Flow<List<Class>> {
+        return characterService.getLiveCharacterClasses(id)
     }
 }

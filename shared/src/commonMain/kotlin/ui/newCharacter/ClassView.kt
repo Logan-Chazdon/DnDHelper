@@ -48,7 +48,8 @@ fun ClassView(
         painterResource(Res.drawable.ic_class_icon___wizard)
     )
 
-    val liveCharacter = viewModel.character.collectAsState()
+    val characterClasses = viewModel.characterClasses.collectAsState(emptyList())
+
 
     LazyColumn(
         modifier = Modifier
@@ -58,9 +59,9 @@ fun ClassView(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         state = rememberLazyListState()
     ) {
-        liveCharacter.value?.let { character ->
-            if (character.classes.isNotEmpty()) {
-                character.classes.forEach { (_, clazz) ->
+        characterClasses.value.let { classes ->
+            if (classes.isNotEmpty()) {
+                classes.forEach { clazz ->
                     item {
                         Card(
                             elevation = 5.dp,
@@ -100,10 +101,10 @@ fun ClassView(
                                 Dialog(onDismissRequest = { deleteClassIsExpanded = false }) {
                                     Box(
                                         Modifier
-                                        .background(
-                                            color = MaterialTheme.colors.surface,
-                                            shape = RoundedCornerShape(10.dp)
-                                        )
+                                            .background(
+                                                color = MaterialTheme.colors.surface,
+                                                shape = RoundedCornerShape(10.dp)
+                                            )
                                     ) {
                                         Column(
                                             horizontalAlignment = Alignment.CenterHorizontally,

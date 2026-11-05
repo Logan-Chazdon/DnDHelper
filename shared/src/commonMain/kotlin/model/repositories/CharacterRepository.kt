@@ -727,6 +727,10 @@ class CharacterRepository {
         character.classes = classes
     }
 
+    fun getLiveCharacterClasses(id: Int) : Flow<List<Class>> {
+        return characterDao.getLiveCharacterClasses(id)
+    }
+
     suspend fun insertFeatChoiceChoiceEntity(characterId: Int, choiceId: Int, featId: Int) {
         characterSyncManager.postFeatChoiceChoiceEntity(
             characterId = characterId,

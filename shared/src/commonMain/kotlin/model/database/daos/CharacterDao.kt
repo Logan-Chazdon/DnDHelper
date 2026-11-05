@@ -41,6 +41,7 @@ expect abstract class CharacterDao {
     suspend fun insertSubClassSpellCastingCrossRef(subclassId: Int, spellId: Int, characterId: Int, isPrepared: Boolean?)
     abstract suspend fun getCharacterBackPack(id: Int): Backpack
     abstract suspend fun insertCharacterBackPack(backpack: Backpack, id: Int)
+    /**Deletes CharacterClassCrossRef and ClassChoiceEntity.*/
     suspend fun removeCharacterClassCrossRef(characterId: Int, classId: Int)
     suspend fun insertCharacterClassCrossRef(characterId: Int, classId: Int)
     suspend fun insertClassChoiceEntity(classChoiceEntity: ClassChoiceEntity)
@@ -81,4 +82,5 @@ expect abstract class CharacterDao {
     /** Fetch a list of features associated with a feat withs its chosen filled */
     suspend fun getFeatFeaturesWithoutOptions(featId: Int, characterId: Int) : List<Feature>
     abstract suspend fun getInfusionIndex(characterId: Int, featureId: Int): Int
+    abstract fun getLiveCharacterClasses(id: Int): Flow<List<Class>>
 }

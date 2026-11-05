@@ -8,6 +8,7 @@ import com.google.gson.reflect.TypeToken
 import gmail.loganchazdon.database.*
 import gmail.loganchazdon.dndhelper.model.database.*
 import gmail.loganchazdon.dndhelper.model.database.utils.fillOutFeatureList
+import gmail.loganchazdon.dndhelper.model.services.utils.sendCollectedDatabaseConnection
 import io.ktor.client.*
 import io.ktor.http.*
 import io.ktor.server.request.*
@@ -256,6 +257,13 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
             )
             call.respondText(serializeCharacterClasses(value).toString())
         }
+    }
+
+    webSocket("character/characterClassesLive") {
+        sendCollectedDatabaseConnection(
+            query = { it, id ->  db.characterClassCrossRefQueries.selectCharacterClasses(it.id, id) },
+            executionStrategy = { executeAsList() },
+        )
     }
 
     get("character/characterClassNameLevel") {

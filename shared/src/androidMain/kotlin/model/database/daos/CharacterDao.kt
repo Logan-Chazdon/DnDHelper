@@ -455,6 +455,11 @@ WHERE characterId IS :characterId AND classId IS :classId    """
                 classId = classId
             )
         )
+
+        removeClassChoiceEntity(
+            classId = classId,
+            characterId = characterId
+        )
     }
 
     actual suspend fun insertCharacterClassCrossRef(characterId: Int, classId: Int) {
@@ -581,4 +586,7 @@ WHERE characterId IS :characterId AND classId IS :classId    """
     """
     )
     actual abstract suspend fun getInfusionIndex(characterId: Int, featureId: Int): Int
+
+    @Query("SELECT * FROM classes JOIN ClassChoiceEntity ON ClassChoiceEntity.classId IS classes.id WHERE ClassChoiceEntity.characterId = :id")
+    actual abstract fun getLiveCharacterClasses(id: Int): Flow<List<Class>>
 }

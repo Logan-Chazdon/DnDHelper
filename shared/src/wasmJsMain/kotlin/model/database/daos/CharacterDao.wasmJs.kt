@@ -197,4 +197,5 @@ actual abstract class CharacterDao {
     actual abstract suspend fun insertFeatChoiceChoiceEntity(characterId: Int, choiceId: Int, featId: Int)
     actual suspend fun getFeatFeaturesWithoutOptions(featId: Int, characterId: Int): List<Feature> = characterService.getFeatFeaturesWithoutOptions(featId, characterId)
     actual abstract suspend fun getInfusionIndex(characterId: Int, featureId: Int): Int
+    actual abstract fun getLiveCharacterClasses(id: Int): Flow<List<Class>>
 }

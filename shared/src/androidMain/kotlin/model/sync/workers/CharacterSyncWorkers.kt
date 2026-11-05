@@ -162,7 +162,7 @@ class PostCharacterBackpackWorker : SyncWorker<CharacterEntity>(TypeToken.get(Ch
 
 class DeleteClassCharacterCrossRefWorker : SyncWorker<CharacterClassCrossRef>(TypeToken.get(CharacterClassCrossRef::class.java)) {
     override suspend fun sync(it: CharacterClassCrossRef) {
-        characterService.insertCharacterClassCrossRef(
+        characterService.removeCharacterClassCrossRef(
             characterId = it.characterId,
             classId = it.classId
         )

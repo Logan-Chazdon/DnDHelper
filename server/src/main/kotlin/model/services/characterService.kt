@@ -513,7 +513,7 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
                         val character = serializeUnfilledCharacter(it.executeAsOne())
 
                         //Send the converted json.
-                        send(Frame.Text(character.toString().clean()))
+                        send(Frame.Text(gson.toJson(character.toMap()).clean()))
                     }
 
                 } catch (e: NumberFormatException) {

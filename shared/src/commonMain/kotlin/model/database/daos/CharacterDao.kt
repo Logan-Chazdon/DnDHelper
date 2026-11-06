@@ -64,7 +64,7 @@ expect abstract class CharacterDao {
     abstract suspend fun getClassFeatures(classId: Int, maxLevel: Int = 20): MutableList<Feature>
     abstract suspend fun setTemp(id: Int, temp: Int)
     abstract suspend fun heal(id: Int, hp: Int, maxHp: Int)
-    abstract suspend fun damage(id: Int, damage: Int)
+    suspend fun damage(id: Int, damage: Int)
     abstract suspend fun setHp(id: Int, hp: Int)
     abstract suspend fun updateDeathSaveSuccesses(id: Int, it: Int)
     abstract suspend fun updateDeathSaveFailures(id: Int, it: Int)

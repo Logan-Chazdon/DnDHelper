@@ -176,7 +176,9 @@ actual abstract class CharacterDao {
 
     actual abstract suspend fun setTemp(id: Int, temp: Int)
     actual abstract suspend fun heal(id: Int, hp: Int, maxHp: Int)
-    actual abstract suspend fun damage(id: Int, damage: Int)
+    actual suspend fun damage(id: Int, damage: Int) {
+        characterService.damage(id, damage)
+    }
     actual abstract suspend fun setHp(id: Int, hp: Int)
     actual abstract suspend fun updateDeathSaveSuccesses(id: Int, it: Int)
     actual abstract suspend fun updateDeathSaveFailures(id: Int, it: Int)

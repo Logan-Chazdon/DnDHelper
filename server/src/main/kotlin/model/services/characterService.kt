@@ -778,9 +778,22 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
     post("$PATH/damage") {
         withUserInfo {
             val body = JSONObject(call.receiveText())
+            val dmg = body.getLong("damage")
+            val id = body.getLong("id")
+            val temp = db.characterQueries.selectTempHp(
+                id = id,
+                owner = it.id
+            ).executeAsOneOrNull() ?: 0
+
+            if(temp > 0) {
+                db.characterQueries.updateTempHp(id = id, hp = maxOf(0, temp - dmg), owner = it.id)
+            }
+
+
+            // This causes healing in some cases solve!!!
             db.characterQueries.damage(
-                hp = body.getLong("damage"),
-                id = body.getLong("id"),
+                hp = maxOf(0, dmg - temp),
+                id = id,
                 owner = it.id
             )
             call.respond(status = HttpStatusCode.OK, "Updated")

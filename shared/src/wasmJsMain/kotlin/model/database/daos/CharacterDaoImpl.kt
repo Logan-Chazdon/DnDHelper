@@ -68,10 +68,6 @@ class CharacterDaoImpl(characterService: CharacterService) : CharacterDao(charac
         characterService.heal(id, hp, maxHp)
     }
 
-    override suspend fun damage(id: Int, damage: Int) {
-        characterService.damage(id, damage)
-    }
-
     override suspend fun setHp(id: Int, hp: Int) {
         characterService.setHp(id, hp)
     }

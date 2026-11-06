@@ -354,8 +354,23 @@ WHERE FeatureChoiceChoiceEntity.characterId IS :characterId AND FeatureChoiceCho
     @Query("UPDATE characters SET currentHp =:hp WHERE id = :id")
     actual abstract suspend fun setHp(id: Int, hp: Int)
 
+
+    actual suspend fun damage(id: Int, damage: Int) {
+        val temp = getTemp(id)
+        if(temp > 0) {
+            setTemp(id, maxOf(temp - damage, 0))
+        }
+
+        damageHealth(id, maxOf(0, damage - temp))
+    }
+
+    @Query("SELECT tempHp FROM characters WHERE id = :id")
+    protected abstract suspend fun getTemp(id: Int) : Int
+
+
+
     @Query("UPDATE characters SET currentHp = MAX(currentHp - :damage, 0) WHERE id = :id")
-    actual abstract suspend fun damage(id: Int, damage: Int)
+    protected abstract suspend fun damageHealth(id: Int, damage: Int)
 
     @Query("UPDATE characters SET positiveDeathSaves = positiveDeathSaves + :it WHERE id = :id")
     actual abstract suspend fun updateDeathSaveSuccesses(id: Int, it: Int)

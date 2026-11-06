@@ -235,3 +235,6 @@ WHERE (classes.owner IS :owner OR classes.owner IS NULL) AND characterId IS :id;
 selectInfusionIndex:
 SELECT `index` FROM FeatureChoiceChoiceEntity
 WHERE featureId IS :featureId AND characterId IS :characterId AND owner IS:owner;
+
+selectTempHp:
+SELECT tempHp FROM  characters WHERE id IS :id AND characterOwner IS :owner;

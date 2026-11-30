@@ -317,10 +317,14 @@ class PullSyncWorker(
                         a.featId == b.featId &&
                         a.choiceId == b.choiceId
             },
-            insert = { featDao.insertFeatChoiceChoiceEntity(it.asTable()) },
-            delete = { },
+            insert = { characterDao.insertFeatChoiceChoiceEntity(
+                characterId = it.characterId,
+                choiceId = it.choiceId,
+                featId = it.featId
+            ) },
+            delete = { /* characterDao.removeFeatChoiceChoiceEntity(it.asTable()) */  },
             post = {
-                // TODO
+
             }
         )
 

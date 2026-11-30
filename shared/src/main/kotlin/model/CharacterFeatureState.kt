@@ -32,5 +32,5 @@ data class CharacterFeatureState(
     val featureId : Int,
     val isActive: Boolean,
     @ColumnInfo(defaultValue = "0")
-    val featureIndex: Int
+    val featureIndex: Int = 0
 )

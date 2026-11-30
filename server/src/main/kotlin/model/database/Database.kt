@@ -174,7 +174,9 @@ fun Application.configureDatabases() {
             abilityBonusOverridesAdapter = jsonListAdapter
         ),
         SubraceChoiceEntityAdapter = SubraceChoiceEntity.Adapter(
-            abilityBonusOverridesAdapter = jsonListAdapter
+            abilityBonusOverridesAdapter = jsonListAdapter,
+            abcchosenByStringAdapter = jsonListAdapter,
+            languageChoiceAdapter = jsonListAdapter
         )
     )
 

@@ -1,10 +1,10 @@
 import com.google.gson.JsonArray;
 
 CREATE TABLE IF NOT EXISTS SubraceChoiceEntity (
-    `abcchosenByString` TEXT NOT NULL,
+    `abcchosenByString` TEXT AS JsonArray NOT NULL,
     `subraceId` INTEGER NOT NULL,
     `characterId` INTEGER NOT NULL,
-    `languageChoice` TEXT NOT NULL,
+    `languageChoice` TEXT AS JsonArray NOT NULL ,
     `abilityBonusOverrides` TEXT AS JsonArray,
     owner TEXT,
     FOREIGN KEY (owner) REFERENCES users(id),

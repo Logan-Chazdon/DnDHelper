@@ -885,8 +885,8 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
                 characterId = body.getLong("characterId"),
                 subraceId = body.getLong("subraceId"),
                 owner = it.id,
-                abcchosenByString = body.getString("abilityBonusChoice"),
-                languageChoice = body.getString("languageChoice"),
+                abcchosenByString = jsonListAdapter.decode(body.getString("abilityBonusChoice")),
+                languageChoice = jsonListAdapter.decode(body.getString("languageChoice")),
                 abilityBonusOverrides = jsonListAdapter.decode(body.getString("abilityBonusOverrides"))
             )
         }

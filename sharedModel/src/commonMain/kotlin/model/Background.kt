@@ -11,14 +11,14 @@ class Background() : BackgroundEntity() {
     constructor(
         name: String,
         desc: String,
-        spells: List<Spell>?,
-        proficiencies: List<Proficiency>,
+        spells: List<Spell>? = null,
+        proficiencies: List<Proficiency> = listOf(),
         proficiencyChoices: List<ProficiencyChoice>? = null,
         features: List<Feature>? = null,
-        languages: List<Language>,
+        languages: List<Language> = listOf(),
         languageChoices: List<LanguageChoice>? = null,
-        equipment: List<ItemInterface>,
-        equipmentChoices: List<ItemChoice>
+        equipment: List<ItemInterface> = listOf(),
+        equipmentChoices: List<ItemChoice> = listOf()
     ) : this() {
         this.name = name
         this.desc = desc

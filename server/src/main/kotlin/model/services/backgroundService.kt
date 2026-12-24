@@ -17,11 +17,13 @@ import org.json.JSONObject
 
 fun Routing.backgroundService(db: Database, httpClient: HttpClient) {
     get("background/allBackgrounds") {
-        val session = getSession(call)
-        val userInfo = session?.let { getUserInfo(httpClient, it, call) }
-        val query = db.backgroundsQueries.selectBackgroundsFor(userInfo?.id).executeAsList()
-
-        call.respondText(gson.toJson(query).clean())
+        withUserInfo {  userInfo ->
+            call.respondText(
+                gson.toJson(
+                    db.backgroundsQueries.selectBackgroundsFor(userInfo.id).executeAsList()
+                )
+            )
+        }
     }
 
     get("background/backgroundSpells") {

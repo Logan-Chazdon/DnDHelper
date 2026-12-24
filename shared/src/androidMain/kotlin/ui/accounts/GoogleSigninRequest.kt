@@ -1,9 +1,11 @@
 package ui.accounts
 
 
-import android.app.Application
 import android.content.Context
 import android.util.Log
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialException
@@ -23,15 +25,21 @@ import services.ApiUrl
 
 private const val webClientId = "257942461839-fta2f7lbg6tcmuvm0ofq5fkct2d3ql5g.apps.googleusercontent.com"
 
-actual class SignInManager : KoinComponent {
+@Composable
+actual fun rememberSignInManager() : SignInManager {
+    val context = LocalContext.current
+    return remember {
+        SignInManager(context)
+    }
+}
+
+actual class SignInManager(private val context: Context) : KoinComponent {
     private val googleIdOption: GetGoogleIdOption = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(true)
         .setServerClientId(webClientId)
         .build()
 
     val client: HttpClient by inject()
-    val context: Context = getKoin().get(Application::class)
-
     private val syncManager: PullSyncManager by inject()
 
     @OptIn(DelicateCoroutinesApi::class)
@@ -68,8 +76,7 @@ actual class SignInManager : KoinComponent {
                     .addOnSuccessListener {
                         if (it.serverAuthCode != null && it.serverAuthCode != "null") {
                             GlobalScope.launch {
-                                // TODO : Ensure https for prod.
-                                val r = client.post("http://${ApiUrl}:8080/session") {
+                                val r = client.post("https://${ApiUrl}:8080/session") {
                                     setBody(it.serverAuthCode)
                                 }.status
                                 Log.i("TAG", "requestSignIn: $r")

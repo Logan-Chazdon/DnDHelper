@@ -4,7 +4,6 @@ import org.koin.core.annotation.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import services.*
-import ui.accounts.SignInManager
 import ui.character.*
 import ui.homebrew.*
 import ui.newCharacter.*
@@ -81,6 +80,5 @@ class SharedModule {
         single { SubraceService(get()) }
 
         single { AccountService(get()) }
-        single { SignInManager() }
     }
 }

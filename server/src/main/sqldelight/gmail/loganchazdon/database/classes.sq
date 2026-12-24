@@ -52,6 +52,9 @@ SELECT * FROM classes;
 getAllClassesFor:
 SELECT * FROM classes WHERE owner = :owner OR owner IS NULL ORDER BY classes.id;
 
+selectNameIdHitDieFromClassesByOwner:
+SELECT name, id, hitDie FROM classes WHERE owner = :owner OR owner IS NULL ORDER BY classes.id;
+
 selectIdNameFor:
 SELECT id, name FROM classes WHERE owner = :owner OR owner IS NULL;
 

@@ -17,11 +17,13 @@ import org.json.JSONObject
 
 fun Routing.classService(db: Database, httpClient: HttpClient) {
     get("class/getAllClasses") {
-        val session = getSession(call)
-        val userInfo = session?.let { getUserInfo(httpClient, it, call) }
-        val query = db.classesQueries.getAllClassesFor(userInfo?.id).executeAsList()
-
-        call.respondText(gson.toJson(query).clean())
+        withUserInfo { userInfo ->
+            call.respond(
+                gson.toJson(
+                    db.classesQueries.selectNameIdHitDieFromClassesByOwner(userInfo.id).executeAsList()
+                )
+            )
+        }
     }
 
     webSocket("class/homebrewClasses") {
@@ -132,9 +134,11 @@ fun Routing.classService(db: Database, httpClient: HttpClient) {
         withUserInfo { userInfo ->
             val response = call.receiveText()
             val clazz = gson.fromJson(response, Classes::class.java)
-            val newId = if(clazz.id <= 0) {
+            val newId = if (clazz.id <= 0) {
                 (db.classesQueries.selectHighestIdForOwner(userInfo.id).executeAsOne().max ?: 0).orMinimum() + 1
-            } else { clazz.id }
+            } else {
+                clazz.id
+            }
             db.classesQueries.insertClass(clazz.copy(owner = userInfo.id, id = newId))
             call.respondText(newId.toString(), status = HttpStatusCode.OK)
         }

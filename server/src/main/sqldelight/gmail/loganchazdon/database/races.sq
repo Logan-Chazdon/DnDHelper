@@ -37,7 +37,7 @@ WHEN old.owner IS NOT NULL
 END;
 
 getRacesFor:
-SELECT * FROM races WHERE owner IS :owner OR owner IS NULL ORDER BY raceId;
+SELECT raceName, raceId, languages, size, groundSpeed FROM races WHERE owner IS :owner OR owner IS NULL ORDER BY raceId;
 
 selectNameIdFor:
 SELECT raceName AS name, raceId AS id FROM races WHERE owner IS :owner OR owner IS NULL;

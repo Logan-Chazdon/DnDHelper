@@ -60,3 +60,6 @@ SELECT characterView.* FROM characterView
 
 selectAllFor:
 SELECT * FROM characterView WHERE characterOwner =:owner;
+
+selectLimitedFor:
+SELECT id, name, raceName, backgroundname FROM characterView WHERE characterOwner = :owner;

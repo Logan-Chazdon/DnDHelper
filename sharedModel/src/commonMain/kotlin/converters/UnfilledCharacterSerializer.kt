@@ -1,10 +1,7 @@
 package converters
 
 import kotlinx.serialization.json.*
-import model.Character
-import model.Language
-import model.Proficiency
-import model.Resource
+import model.*
 
 object UnfilledCharacterSerializer {
     fun deserialize(input: String, format: Json): Character {
@@ -44,8 +41,11 @@ object UnfilledCharacterSerializer {
                 ?: mutableListOf()
         }
 
-        fun getJsonObject(key: String) : String {
-            return json[key]?.jsonObject.toString()
+        fun getJsonObject(key: String) : String? {
+            return json.getOrElse(
+                key,
+                defaultValue = { return null }
+            ).jsonObject.toString()
         }
 
         try {
@@ -62,8 +62,8 @@ object UnfilledCharacterSerializer {
                 resistances = getStringList("resistances"),
                 id = getInt("id"),
                 statGenerationMethodIndex = getInt("statGenerationMethodIndex"),
-                baseStats = format.decodeFromString(getJsonObject("baseStats")),
-                backpack = format.decodeFromString(getJsonObject("backpack")),
+                baseStats = getJsonObject("baseStats")?.let { format.decodeFromString(it) } ?: mutableMapOf(),
+                backpack = getJsonObject("backpack")?.let { format.decodeFromString(it) } ?: Backpack(),
                 inspiration = getBool("inspiration"),
                 positiveDeathSaves = getInt("positiveDeathSaves"),
                 negativeDeathSaves = getInt("negativeDeathSaves"),
@@ -72,11 +72,11 @@ object UnfilledCharacterSerializer {
                 addedProficiencies = getProfs("addedProficiencies")
             ).apply {
                 race =  if(json.keys.contains("race")) {
-                    format.decodeFromString(getJsonObject("race"))
+                    format.decodeFromString(getJsonObject("race")!!)
                 } else null
 
                 background = if(json.keys.contains("background"))
-                    format.decodeFromString(getJsonObject("background"))
+                    format.decodeFromString(getJsonObject("background")!!)
                 else null
             }
         }catch(e: Exception) {

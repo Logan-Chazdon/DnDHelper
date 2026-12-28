@@ -493,10 +493,39 @@ fun Routing.characterService(db: Database, httpClient: HttpClient) {
     webSocket("character/getLiveCharacters") {
         getSession(call)?.let { session ->
             val userInfo = getUserInfo(httpClient, session, call)
-            db.characterViewQueries.selectAllFor(userInfo.id).asFlow().collect { x ->
-                val characters = x.executeAsList().map {
-                    serializeUnfilledCharacter(it)
+            db.characterViewQueries.selectLimitedFor(userInfo.id).asFlow().collect { x ->
+                // Modified code from unfilled character serializer to allow for fetching less data.
+                // Used to prevent unnecessary querying and sending of data as the UI does not currently display any of the
+                // data that the default serializer requires.
+                val characters = x.executeAsList().map { sqlResponse ->
+                    val character = JSONObject()
+
+                    //Add character data.
+                    character.put("id", sqlResponse.id)
+                    character.put("name", sqlResponse.name)
+
+                    //Add Race data
+                    val raceName = sqlResponse.raceName
+                    if (raceName != null) {
+                        val race = JSONObject()
+                        race.apply {
+                            put("raceName", raceName)
+                        }
+                        character.put("race", race)
+                    }
+
+                    val backgroundName = sqlResponse.backgroundname
+                    if (backgroundName != null) {
+                        //Add background data
+                        val background = JSONObject()
+                        background.apply {
+                            put("name", backgroundName)
+                        }
+                        character.put("background", background)
+                    }
+                    character
                 }
+
                 send(Frame.Text(characters.toString()))
             }
         }

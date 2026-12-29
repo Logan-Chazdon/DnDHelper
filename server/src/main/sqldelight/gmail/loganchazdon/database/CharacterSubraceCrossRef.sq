@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS CharacterSubraceCrossRef (
 );
 
 insert:
-INSERT INTO CharacterSubraceCrossRef (subraceId, characterId, owner) VALUES (?, ?, ?);
+INSERT OR REPLACE INTO CharacterSubraceCrossRef (subraceId, characterId, owner) VALUES (?, ?, ?);
 
 delete:
 DELETE FROM CharacterSubraceCrossRef WHERE characterId = :characterId AND subraceId = :subraceId AND owner =:owner;

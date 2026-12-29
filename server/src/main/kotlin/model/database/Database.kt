@@ -184,6 +184,51 @@ fun Application.configureDatabases() {
     val dataSource = ServerDataSource(db)
 
     routing {
+        post("/session") {
+            val authCode = call.receiveText()
+
+            val response = applicationHttpClient.post("https://oauth2.googleapis.com/token") {
+                setBody(buildJsonObject {
+                    put("code", authCode)
+                    put("client_id", System.getenv("webClientId"))
+                    put("client_secret", System.getenv("webClientSecret"))
+                    put("grant_type", "authorization_code")
+                }.toString())
+            }.bodyAsText()
+
+            val tokens = JSONObject(response)
+
+            call.sessions.set(
+                name = "USER_SESSION",
+                value = UserSession(
+                    accessToken = tokens.getString("access_token"),
+                    refreshToken = tokens.optString("refresh_token")
+                )
+            )
+
+            val verifier = GoogleIdTokenVerifier.Builder(
+                ApacheHttpTransport(),
+                GsonFactory()
+            ).setAudience(listOf("257942461839-fta2f7lbg6tcmuvm0ofq5fkct2d3ql5g.apps.googleusercontent.com"))
+                .build()
+
+
+            val idToken: GoogleIdToken = verifier.verify(tokens.getString("id_token"))
+            val payload = idToken.payload
+
+            // Cache the token locally.
+            tokenCache[tokens.getString("access_token")] = tokens.getString("id_token")
+
+            db.usersQueries.insertUsers(
+                id = payload.subject,
+                name = payload["name"] as String,
+                email = payload["email"] as String?
+            )
+
+            call.respond(HttpStatusCode.OK)
+        }
+
+
         authenticate("auth-oauth-google") {
             get("/login") {
 
@@ -224,49 +269,6 @@ fun Application.configureDatabases() {
 
 
             dataSourceService(dataSource, applicationHttpClient)
-
-
-            post("/session") {
-                val authCode = call.receiveText()
-
-                val response = applicationHttpClient.post("https://oauth2.googleapis.com/token") {
-                    setBody(buildJsonObject {
-                        put("code", authCode)
-                        put("client_id", System.getenv("webClientId"))
-                        put("client_secret", System.getenv("webClientSecret"))
-                        put("grant_type", "authorization_code")
-                    }.toString())
-                }.bodyAsText()
-
-                val tokens = JSONObject(response)
-
-                call.sessions.set(
-                    name = "USER_SESSION",
-                    value = UserSession(
-                        accessToken = tokens.getString("access_token"),
-                        refreshToken = tokens.optString("refresh_token")
-                    )
-                )
-
-                val verifier = GoogleIdTokenVerifier.Builder(
-                    ApacheHttpTransport(),
-                    GsonFactory()
-                ).setAudience(listOf("257942461839-fta2f7lbg6tcmuvm0ofq5fkct2d3ql5g.apps.googleusercontent.com"))
-                    .build()
-
-
-                val idToken: GoogleIdToken = verifier.verify(tokens.getString("id_token"))
-                val payload = idToken.payload
-
-
-                db.usersQueries.insertUsers(
-                    id = payload.subject,
-                    name = payload["name"] as String,
-                    email = payload["email"] as String?
-                )
-
-                call.respond(HttpStatusCode.OK)
-            }
 
         }
 

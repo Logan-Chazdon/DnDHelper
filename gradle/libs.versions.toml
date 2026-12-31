@@ -1,54 +1,124 @@
 [versions]
-activityCompose = "1.13.0"
-credentials = "1.6.0"
-googleid = "1.5.0"
-gradle = "9.1.1"
-kotlinxCoroutinesCore = "1.11.0"
-ktx = "1.19.1"
-androidGradlePlugin = "9.1.1"
-kotlin = "2.4.20"
-compose-plugin = "1.12.1"
-foundationAndroid = "1.12.1"
-lifecycleLivedataCore = "2.11.0"
+activityCompose = "1.13.1"
+appcompat = "1.8.0"
+coroutinesExtensions = "2.4.1"
+googleApiClient = "2.9.4"
+gson = "2.15.0"
+json = "20261213"
+junitVersion = "1.3.0"
+koinAndroidxWorkmanager = "4.2.2"
+koinAnnotationsJvm = "4.2.2"
+koinKspCompiler = "2.3.1"
+kotlinTestJunit = "2.4.0"
+kotlinxSerializationJson = "1.13.0"
+ktorServer = "3.6.3"
+ktx = "1.20.0"
+gradle = "9.9.4"
+androidGradlePlugin = "9.4.0"
+kotlin = "2.5.0"
+compose-plugin = "1.13.0"
+foundationAndroid = "1.13.1"
+lifecycleLivedataCore = "2.11.1"
+lifecycleLivedataCoreKtx = "2.11.1"
+logbackClassic = "1.6.10"
+material = "1.14.0"
+material3Android = "1.5.0"
+materialAndroid = "1.13.1"
+roomKtx = "2.8.5"
+runner = "1.7.0"
+rules = "1.7.0"
+runtimeAndroid = "1.13.1"
+roomRuntime = "2.8.5"
 runtimeLivedataVersion = "1.12.1"
 lifecycleLivedata = "2.8.6"
-roomRuntime = "2.7.0-alpha01"
-roomRuntimeJvm = "2.7.0-alpha09"
+roomRuntimeJvm = "2.8.5"
 annotationExperimental = "1.6.0"
 material3Jvmstubs = "1.2.1"
 androidx-lifecycle = "2.8.0"
 koin = "4.2.2"
-sqlite = "2.5.0-SNAPSHOT"
-composeprefs = "1.0.0"
-navigationCompose = "2.10.2"
-playServicesBase = "18.0.0"
-playServicesBaseVersion = "18.5.0"
-playServicesAuth = "22.0.0"
-junitJupiter = "5.11.1"
+navigationCompose = "2.10.0"
+junitJupiter = "6.1.3"
 junit = "4.13.2"
 googleidVersion = "1.2.1"
 playServicesAuthVersion = "22.0.0"
-roomExternalAntlr = "2.7.1"
-foundationJvmstubs = "1.12.1"
-foundationAndroidVersion = "1.12.1"
+roomExternalAntlr = "2.8.5"
 roomTesting = "2.8.5"
 junitKtx = "1.3.0"
-
-
+uiAndroid = "1.13.1"
+uiToolingPreviewAndroid = "1.13.1"
+sqldelight = "2.4.1"
+kotlinxCoroutinesCore = "1.11.0"
+foundationJvmstubs = "1.11.3"
+ktor = "3.0.3"
+credentials = "1.5.0"
+coroutines = "1.11.0"
+datastore = "1.3.0"
+androidLifeCycle = "2.2.0"
+kapt = "2.5.0"
 
 [libraries]
-androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
-androidx-credentials-play-services-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
-androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
-googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleid" }
-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
+androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin" }
+koin-annotations-compiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koin" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-foundation-layout-android = { module = "androidx.compose.foundation:foundation-layout-android", version.ref = "foundationAndroid" }
+androidx-junit = { module = "androidx.test.ext:junit", version.ref = "junitVersion" }
+androidx-lifecycle-livedata-core-ktx = { module = "androidx.lifecycle:lifecycle-livedata-core-ktx", version.ref = "lifecycleLivedataCoreKtx" }
+androidx-lifecycle-livedata-extentsions = { module = "androidx.lifecycle:lifecycle-extensions", version.ref = "androidLifeCycle" }
+androidx-material-android = { module = "androidx.compose.material:material-android", version.ref = "materialAndroid" }
+androidx-material3-android = { module = "androidx.compose.material3:material3-android", version.ref = "material3Android" }
+androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomKtx" }
+androidx-rules = { module = "androidx.test:rules", version.ref = "rules" }
+androidx-runner = { module = "androidx.test:runner", version.ref = "runner" }
+androidx-ui-android = { module = "androidx.compose.ui:ui-android", version.ref = "foundationAndroid" }
+androidx-runtime-android = { module = "androidx.compose.runtime:runtime-android", version.ref = "runtimeAndroid" }
+androidx-ui-tooling-preview-android = { module = "androidx.compose.ui:ui-tooling-preview-android", version.ref = "uiToolingPreviewAndroid" }
+ch-logback-classic = { module = "ch.qos.logback:logback-classic" }
+coroutines-extensions1 = { module = "app.cash.sqldelight:coroutines-extensions", version.ref = "coroutinesExtensions" }
+google-api-client = { module = "com.google.api-client:google-api-client", version.ref = "googleApiClient" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+jetbrains-kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test" }
+json = { module = "org.json:json", version.ref = "json" }
+koin-androidx-workmanager = { module = "io.insert-koin:koin-androidx-workmanager", version.ref = "koinAndroidxWorkmanager" }
+koin-annotations-jvm = { module = "io.insert-koin:koin-annotations-jvm", version.ref = "koinAnnotationsJvm" }
+koin-ksp-compiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koinKspCompiler" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlinTestJunit" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+ktor-client-apache-jvm = { module = "io.ktor:ktor-client-apache-jvm" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-core-jvm = { module = "io.ktor:ktor-client-core-jvm" }
+ktor-client-websockets = { module = "io.ktor:ktor-client-websockets", version.ref = "ktor" }
+ktor-ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation" }
+ktor-ktor-server-core-jvm = { module = "io.ktor:ktor-server-core-jvm" }
+ktor-network-tls-certificates = { module = "io.ktor:ktor-network-tls-certificates" }
+ktor-serialization-kotlinx-json-jvm = { module = "io.ktor:ktor-serialization-kotlinx-json-jvm" }
+ktor-server-auth-jvm = { module = "io.ktor:ktor-server-auth-jvm" }
+ktor-server-auth-jwt = { module = "io.ktor:ktor-server-auth-jwt" }
+ktor-server-config-yaml = { module = "io.ktor:ktor-server-config-yaml" }
+ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation" }
+ktor-server-core-jvm = { module = "io.ktor:ktor-server-core-jvm" }
+ktor-server-cors = { module = "io.ktor:ktor-server-cors" }
+ktor-server-sessions = { module = "io.ktor:ktor-server-sessions" }
+ktor-server-netty = { module = "io.ktor:ktor-server-netty" }
+ktor-server-test-host-jvm = { module = "io.ktor:ktor-server-test-host-jvm" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logbackClassic" }
+ktor-server-netty-jvm = { module = "io.ktor:ktor-server-netty-jvm" }
+ktor-server-websockets-jvm = { module = "io.ktor:ktor-server-websockets-jvm" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+primitive-adapters = { module = "app.cash.sqldelight:primitive-adapters", version.ref = "coroutinesExtensions" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "ktx" }
 androidx-room-common = { module = "androidx.room:room-common", version.ref = "roomRuntime" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomRuntime" }
 gradle = { module = "com.android.tools.build:gradle", version.ref = "gradle" }
 androidx-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundationAndroid" }
-androidx-lifecycle-livedata-core = { group = "androidx.lifecycle", name = "lifecycle-livedata-core", version.ref = "lifecycleLivedataCore" }
+androidx-lifecycle-livedata-core = { group = "androidx.lifecycle", name = "lifecycle-livedata-core", version.ref = "androidLifeCycle" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
 runtime-livedata = { module = "androidx.compose.runtime:runtime-livedata", version.ref = "runtimeLivedataVersion" }
 androidx-lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycleLivedata" }
@@ -64,23 +134,32 @@ koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-compose = { module = "io.insert-koin:koin-compose", version.ref = "koin" }
 koin-composeVM = { module = "io.insert-koin:koin-compose-viewmodel", version.ref = "koin" }
 koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
-composeprefs = { group = "com.github.JamalMulla", name = "ComposePrefs", version.ref = "composeprefs" }
-play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
+play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuthVersion" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junitJupiter" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 google-googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleidVersion" }
 gms-play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuthVersion" }
 androidx-room-external-antlr = { group = "androidx.room", name = "room-external-antlr", version.ref = "roomExternalAntlr" }
 androidx-foundation-jvmstubs = { group = "androidx.compose.foundation", name = "foundation-jvmstubs", version.ref = "foundationJvmstubs" }
-foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundationAndroidVersion" }
+foundation-android = { group = "androidx.compose.foundation", name = "foundation-android", version.ref = "foundationAndroid" }
 androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "roomTesting" }
 androidx-junit-ktx = { group = "androidx.test.ext", name = "junit-ktx", version.ref = "junitKtx" }
+kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+sqlite-driver = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "sqldelight" }
+androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
+androidx-datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "datastore" }
 
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
-org-jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 jetbrainsCompose = { id = "org.jetbrains.compose", version.ref = "compose-plugin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-room = { id = "androidx.room", version.ref = "roomRuntime" }
+room = { id = "androidx.room", version.ref = "roomTesting" }
+jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+seralization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kapt" }
+sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
+ktor = { id = "io.ktor.plugin", version.ref = "ktorServer" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

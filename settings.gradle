@@ -9,17 +9,11 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        def kotlinVersion = '2.4.20' //extra["kotlin.version"] as String
-        //def agpVersion = //extra["agp.version"] as String
-        def composeVersion = '1.12.1'//extra["compose.wasm.version"] as String
-        id("jvm").version(kotlinVersion)
-        id("multiplatform").version(kotlinVersion)
-        id("plugin.serialization").version(kotlinVersion)
-        id("com.android.application").version(kotlinVersion)
-        //id("com.android.base").version(agpVersion)
-        //id("com.android.application").version(agpVersion)
-        //id("com.android.library").version(agpVersion)
-        id("org.jetbrains.compose").version(composeVersion)
+        id("jvm")
+        id("multiplatform")
+        id("plugin.serialization")
+        id("com.android.application")
+        id("org.jetbrains.compose")
     }
 }
 plugins {
@@ -40,7 +34,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "DnDHelper"
-include (':app')
+include(':app')
 include(':shared')
 include(':server')
 include(':data')

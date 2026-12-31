@@ -1,8 +1,8 @@
 plugins {
-    id 'org.jetbrains.kotlin.jvm'
-    id "app.cash.sqldelight" version "2.4.1"
-    id 'io.ktor.plugin' version '3.6.0'
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.20'
+    alias projectLibs.plugins.jvm
+    alias projectLibs.plugins.sqldelight
+    alias projectLibs.plugins.ktor
+    alias projectLibs.plugins.seralization
 }
 
 
@@ -14,56 +14,43 @@ repositories {
     google()
     mavenCentral()
     maven { url "https://plugins.gradle.org/m2/" }
-    maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev"}
-    maven { url "https://maven.pkg.jetbrains.space/kotlin/p/wasm/experimental" }
-    maven { url "https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev" }
     gradlePluginPortal()
-    //maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }
 
 
 dependencies {
-    //Gson
-    implementation 'com.google.code.gson:gson:2.10.1'
+    api projectLibs.google.api.client
 
-    implementation("io.ktor:ktor-server-cors")
-    implementation "io.ktor:ktor-server-core-jvm"
-    implementation "io.ktor:ktor-serialization-kotlinx-json-jvm"
-    implementation "io.ktor:ktor-server-websockets-jvm"
-    //implementation "io.ktor:ktor-server-content-negotiation-jvm"
-    //implementation "org.jetbrains.exposed:exposed-core:$exposed_version"
-    //implementation "org.jetbrains.exposed:exposed-jdbc:$exposed_version"
-    //implementation "com.h2database:h2:$h2_version"
-    implementation "io.ktor:ktor-server-netty-jvm"
-    implementation "ch.qos.logback:logback-classic:1.6.5"
-    implementation "io.ktor:ktor-server-config-yaml"
+    implementation projectLibs.gson
+    implementation projectLibs.ktor.server.cors
+    implementation projectLibs.ktor.server.core.jvm
+    implementation projectLibs.ktor.serialization.kotlinx.json.jvm
+    implementation projectLibs.ktor.server.websockets.jvm
+    implementation projectLibs.ktor.server.netty.jvm
+    implementation projectLibs.logback.classic
+    implementation projectLibs.ktor.server.config.yaml
+    testImplementation projectLibs.ktor.server.test.host.jvm
+    testImplementation projectLibs.kotlin.test.junit
+    implementation projectLibs.sqlite.driver
+    implementation projectLibs.coroutines.extensions1
+    implementation projectLibs.primitive.adapters
+    implementation projectLibs.ktor.server.auth.jvm
+    implementation projectLibs.ktor.ktor.server.core.jvm
+    implementation projectLibs.ktor.client.core.jvm
+    implementation projectLibs.ktor.client.apache.jvm
+    implementation projectLibs.ktor.server.content.negotiation
+    implementation projectLibs.ktor.server.auth.jwt
+    implementation projectLibs.ktor.network.tls.certificates
+    implementation projectLibs.ktor.server.netty
+    implementation projectLibs.ktor.server.sessions
+    implementation projectLibs.ch.logback.classic
+    implementation projectLibs.ktor.ktor.server.content.negotiation
+    implementation projectLibs.kotlinx.serialization.json
+    implementation projectLibs.json
+
+
     implementation project(':sharedModel')
-    testImplementation "io.ktor:ktor-server-test-host-jvm"
-    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version"
-
-    implementation "app.cash.sqldelight:sqlite-driver:2.4.1"
-    implementation("app.cash.sqldelight:coroutines-extensions:2.4.1")
-    implementation 'app.cash.sqldelight:primitive-adapters:2.0.2'
-
-    implementation "io.ktor:ktor-server-auth-jvm"
-    implementation "io.ktor:ktor-server-core-jvm"
-    implementation "io.ktor:ktor-client-core-jvm"
-    implementation "io.ktor:ktor-client-apache-jvm"
-    implementation "io.ktor:ktor-server-content-negotiation"
-    implementation "io.ktor:ktor-server-auth-jwt"
-    implementation "io.ktor:ktor-network-tls-certificates"
-
-    implementation("io.ktor:ktor-server-netty")
-    implementation("io.ktor:ktor-server-sessions")
-    implementation("ch.qos.logback:logback-classic")
-    implementation "io.ktor:ktor-server-content-negotiation"
-    implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3"
-
-    implementation('org.json:json:20231013')
     implementation project(':data')
-
-    api 'com.google.api-client:google-api-client:2.9.1'
-    //testImplementation project(':shared')
 }
 
 

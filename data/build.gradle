@@ -1,12 +1,13 @@
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '2.4.20'
+    alias projectLibs.plugins.jvm
 }
 
 group = 'gmail.loganchazdon.dndhelper'
-version = 'unspecified'
+version = '1.0.0'
 
 repositories {
     mavenCentral()
+    google()
 }
 
 java {
@@ -15,9 +16,10 @@ java {
 }
 
 dependencies {
-    implementation('org.json:json:20260814')
+    implementation projectLibs.json
+    testImplementation projectLibs.jetbrains.kotlin.test
+
     implementation project(':sharedModel')
-    testImplementation 'org.jetbrains.kotlin:kotlin-test'
 }
 
 test {

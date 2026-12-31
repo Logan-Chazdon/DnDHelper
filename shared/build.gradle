@@ -1,16 +1,13 @@
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
-    id 'org.jetbrains.kotlin.multiplatform'
-    id("com.android.library")
-    id "org.jetbrains.compose" version "1.12.1"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20"
-    id("androidx.room") version "2.8.5"
-    id "org.jetbrains.kotlin.kapt" version "2.4.20"
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.20'
-    //id("com.google.devtools.ksp") version "2.1.21-2.0.1"
-    //alias(libs.plugins.jetbrainsCompose)
-    //alias(libs.plugins.compose.compiler)
+    alias projectLibs.plugins.kotlinMultiplatform
+    alias projectLibs.plugins.android.library
+    alias projectLibs.plugins.jetbrainsCompose
+    alias projectLibs.plugins.compose.compiler
+    alias projectLibs.plugins.room
+    alias projectLibs.plugins.kapt
+    alias projectLibs.plugins.seralization
 }
 
 group = 'gmail.loganchazdon.dndhelper'
@@ -22,14 +19,15 @@ repositories {
     mavenCentral()
     maven { url "https://plugins.gradle.org/m2/" }
     maven { url = uri("https://jitpack.io") }
-    maven { url "https://maven.pkg.jetbrains.space/public/p/compose/dev" }
-    maven { url "https://maven.pkg.jetbrains.space/kotlin/p/wasm/experimental" }
-    maven { url "https://maven.pkg.jetbrains.space/kotlin/p/kotlin/dev" }
     gradlePluginPortal()
 }
 
 android {
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     sourceSets["main"].res.srcDirs("src/androidMain/res")
     sourceSets["main"].resources.srcDirs("src/commonMain/res")
@@ -71,24 +69,15 @@ kapt {
 
 
 dependencies {
-    testImplementation 'org.jetbrains.kotlin:kotlin-test'
-    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test'
+    testImplementation projectLibs.kotlin.test
+    testImplementation projectLibs.kotlinx.coroutines.test
     testImplementation projectLibs.junit
     testImplementation projectLibs.junit.jupiter
 }
 
-/*test {
-    useJUnitPlatform()
-}*/
-
 kotlin {
     androidTarget()
     jvm("desktop")
-/*
-    js(IR) {
-        browser()
-    }
-*/
 
     wasmJs {
         browser {
@@ -113,52 +102,32 @@ kotlin {
         binaries.executable()
     }
 
-    def ktorVersion = '3.0.0'
     sourceSets {
         commonMain.dependencies {
-            implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0"
-
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.components.resources)
+            implementation projectLibs.kotlinx.serialization.json
+            implementation compose.runtime
+            implementation compose.foundation
+            implementation compose.components.resources
             implementation projectLibs.kotlinx.coroutines.core
-            implementation(compose.components.resources)
-            implementation(compose.material)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
-            implementation(projectLibs.androidx.lifecycle.viewmodel)
-            implementation(projectLibs.androidx.lifecycle.runtime.compose)
-            implementation("org.jetbrains.androidx.navigation:navigation-compose:2.9.2")
+            implementation compose.material
+            implementation compose.ui
+            implementation compose.components.uiToolingPreview
+            implementation projectLibs.androidx.lifecycle.viewmodel
+            implementation projectLibs.androidx.lifecycle.runtime.compose
+            implementation projectLibs.androidx.navigation.compose
+            api projectLibs.koin.annotations
+            implementation projectLibs.koin.annotations
+            api projectLibs.koin.core
+            implementation projectLibs.ktor.client.websockets
+            implementation projectLibs.koin.core
+            implementation projectLibs.koin.compose
+            implementation projectLibs.koin.composeVM
+            implementation projectLibs.androidx.datastore.core
+            implementation projectLibs.androidx.datastore.preferences.core
+            implementation compose.materialIconsExtended
 
-            api "io.insert-koin:koin-annotations:4.2.2"
-            implementation "io.insert-koin:koin-annotations:4.2.2"
-            api(projectLibs.koin.core)
-
-
-            def coroutinesVersion = '1.5.2-native-mt'
-            implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion"
-
-
-            implementation "io.ktor:ktor-client-core:$ktorVersion"
-            implementation "io.ktor:ktor-client-websockets:$ktorVersion"
-
-
-
-            def koin_version = "4.2.2"
-            implementation("io.insert-koin:koin-core:$koin_version")
-            implementation("io.insert-koin:koin-compose:$koin_version")
-            implementation("io.insert-koin:koin-compose-viewmodel:$koin_version")
-            implementation("io.insert-koin:koin-compose-viewmodel-navigation:$koin_version")
 
             implementation(project(':sharedModel'))
-
-
-            implementation("androidx.datastore:datastore-core:1.3.0-alpha11")
-            implementation("androidx.datastore:datastore-preferences-core:1.3.0-alpha11")
-
-            implementation(compose.materialIconsExtended)
-
         }
 
 
@@ -169,7 +138,7 @@ kotlin {
         jsMain {
             dependsOn(jsWasmMain)
             dependencies {
-                implementation "io.ktor:ktor-client-core:$ktorVersion"
+
             }
         }
 
@@ -178,86 +147,61 @@ kotlin {
         }
 
         androidMain {
-            def variantName = name
             dependsOn(commonMain)
             resources.srcDirs("res")
 
 
-            //java.srcDir(File("build/generated/ksp/$variantName/kotlin")) TODO
             dependencies {
                 api projectLibs.androidx.activity.compose
-                // api "androidx.appcompat:appcompat:1.7.0"
-                // api "androidx.core:core-ktx:1.13.1"
-                implementation "io.ktor:ktor-client-okhttp:$ktorVersion"
+
+                implementation projectLibs.ktor.client.okhttp
                 implementation projectLibs.androidx.room.common
                 implementation projectLibs.androidx.room.runtime
-                //implementation 'androidx.activity:activity-compose:1.9.2'
-                //implementation project(':shared')
-
-                //Room
-                //implementation "androidx.room:room-runtime:2.6.1"
-                implementation project(':data')
-
                 implementation projectLibs.androidx.credentials
                 implementation projectLibs.androidx.credentials.play.services.auth
                 implementation projectLibs.google.googleid
                 implementation projectLibs.androidx.credentials
                 implementation projectLibs.androidx.credentials.play.services.auth
-                api 'com.google.api-client:google-api-client:2.9.1'
+                api projectLibs.google.api.client
+
+
+                implementation project(':data')
             }
         }
 
         def desktopMain = getting {
             dependencies {
-                implementation(compose.desktop.common)
-                implementation "org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.7.2"
-                implementation "io.ktor:ktor-client-cio:$ktorVersion"
+                implementation compose.desktop.common
+                implementation projectLibs.kotlinx.coroutines.swing
+                implementation projectLibs.ktor.client.cio
             }
-        }
+          }
     }
 }
 
 dependencies {
     implementation projectLibs.androidx.room.external.antlr
     implementation projectLibs.gms.play.services.auth
-    implementation 'androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.6'
-    implementation 'com.google.android.material:material:1.12.0'
-    implementation 'androidx.compose.runtime:runtime-android:1.7.2'
-    implementation 'androidx.compose.ui:ui-android:1.7.2'
-    implementation 'androidx.compose.foundation:foundation-layout-android:1.7.2'
-    implementation 'androidx.compose.foundation:foundation-android:1.7.2'
-    implementation 'androidx.compose.material3:material3-android:1.2.1'
-    implementation 'androidx.compose.material:material-android:1.7.2'
-    implementation 'androidx.compose.runtime:runtime-livedata:1.7.2'
-    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
-    implementation 'androidx.compose.ui:ui-tooling-preview-android:1.7.2'
-    implementation(projectLibs.androidx.navigation.compose)
-
-    //koin
-    implementation "io.insert-koin:koin-androidx-workmanager:4.2.2"
-    implementation "io.insert-koin:koin-annotations-jvm:4.2.2"
-    implementation "io.insert-koin:koin-ksp-compiler:2.3.1"
-    implementation 'io.insert-koin:koin-androidx-compose:4.2.2'
-
-
-    //Gson
-    implementation 'com.google.code.gson:gson:2.14.0'
+    implementation projectLibs.androidx.lifecycle.livedata.core.ktx
+    implementation projectLibs.material
+    implementation projectLibs.androidx.runtime.android
+    implementation projectLibs.androidx.ui.android
+    implementation projectLibs.androidx.foundation.layout.android
+    implementation projectLibs.androidx.foundation.android
+    implementation projectLibs.androidx.material3.android
+    implementation projectLibs.androidx.material.android
+    implementation projectLibs.androidx.lifecycle.livedata.extentsions
+    implementation projectLibs.androidx.lifecycle.livedata.core
+    implementation projectLibs.androidx.ui.tooling.preview.android
+    implementation projectLibs.androidx.navigation.compose
+    implementation projectLibs.koin.androidx.workmanager
+    implementation projectLibs.koin.annotations.jvm
+    implementation projectLibs.koin.ksp.compiler
+    implementation projectLibs.koin.androidx.compose
+    implementation projectLibs.gson
     implementation projectLibs.androidx.activity.compose
     implementation projectLibs.androidx.annotation.experimental
-    // implementation projectLibs.androidx.material3.jvmstubs
-    //implementation 'androidx.activity:activity-compose:1.9.2'
-
-    //Room
-    def room_version = "2.7.1"
-
-    implementation "androidx.room:room-ktx:$room_version"
-    kapt "androidx.room:room-compiler:$room_version"
-
-    //implementation "androidx.room:room-gradle-plugin:2.6.1"
-    //implementation "androidx.sqlite:sqlite-android:2.5.0-alpha08"
-    //implementation "androidx.sqlite:sqlite-framework-android:2.5.0-alpha08"
-    //kapt "androidx.room:room-compiler:2.6.1"
-    //implementation "android.arch.persistence.room:compiler:1.1.1"
-    //kapt "androidx.room:room-runtime:2.7.0-alpha08"
+    implementation projectLibs.androidx.room.ktx
+    kapt projectLibs.androidx.room.compiler
 }
 
